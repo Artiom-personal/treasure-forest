@@ -522,6 +522,20 @@ button.mlink{background:none;border:0;padding:0;font:inherit;color:var(--berry);
 .vols{display:flex;flex-direction:column;gap:calc(var(--u)*2);margin:calc(var(--u)*1.6) 0 calc(var(--u)*2.6);min-width:calc(var(--u)*52)}
 .sech{font:700 calc(var(--u)*1.4)/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:#a08f7c;text-align:left;margin:calc(var(--u)*1.2) 0 0}
 .vp.wide{grid-column:1/-1}
+.vpick2{display:flex;flex-direction:column;gap:calc(var(--u)*.7);margin:calc(var(--u)*.6) 0 calc(var(--u)*1)}
+.vchoose{display:grid;grid-template-columns:calc(var(--u)*17) 1fr auto;align-items:center;gap:calc(var(--u)*1);text-align:left}
+.vchoose b{font:700 calc(var(--u)*1.7)/1.1 var(--display);color:var(--ink)}
+.vcur{display:flex;justify-content:space-between;align-items:center;gap:.5em;font:700 calc(var(--u)*1.6)/1.2 var(--body);padding:.55em .8em;border-radius:.7em;
+  border:calc(var(--u)*.3) solid #e8dcc6;background:#fff;color:var(--ink);cursor:pointer;text-align:left;min-width:0}
+.vchoose.open .vcur{border-color:var(--berry);background:#fff0f4}
+.vcur i{font-style:normal;color:#9a8a7c;font-size:.8em}
+.vlist{max-height:calc(var(--u)*22);overflow-y:auto;border:calc(var(--u)*.3) solid var(--berry);border-radius:calc(var(--u)*1);background:#fff;margin:0 0 calc(var(--u)*.6) calc(var(--u)*18)}
+.vopt{display:flex;align-items:center;gap:calc(var(--u)*.6);padding:calc(var(--u)*.3) calc(var(--u)*.6);border-bottom:1px solid #f0e6d4}
+.vopt:last-child{border-bottom:0}
+.vopt>button:first-child{flex:1;display:flex;align-items:center;gap:.6em;text-align:left;background:none;border:0;font:700 calc(var(--u)*1.6)/1.25 var(--body);color:var(--ink);padding:.45em .3em;cursor:pointer;min-width:0}
+.vopt>button:first-child i{font-style:normal;width:1.2em;color:#fff;background:#e8dcc6;border-radius:50%;text-align:center;flex:none;height:1.2em;line-height:1.2em}
+.vopt.on{background:#fff0f4}.vopt.on>button:first-child{color:var(--berry)}.vopt.on>button:first-child i{background:var(--berry)}
+.vopt .splay{font-size:calc(var(--u)*1.3)}
 .vpick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--u)*1.2);margin:calc(var(--u)*.6) 0 calc(var(--u)*.8)}
 .vp{display:flex;flex-direction:column;gap:.35em;text-align:left;font:700 calc(var(--u)*1.7)/1 var(--display);color:var(--ink);min-width:0}
 .vp div{display:flex;gap:.35em;align-items:center;min-width:0}
@@ -726,15 +740,25 @@ function voicePicker(){
   const fem=v=>FEMALE.test(v.name)&&!/\bmale\b/i.test(v.name.replace(/female/i,''));
   en=en.slice().sort((a,b)=>(fem(b)-fem(a))||a.name.localeCompare(b.name));
   if(!en.length)return `<p class="vnote">This tablet hasn't loaded its voices yet. Close and reopen Settings in a moment.</p>`;
-  const sel=who=>{const nm=who==='teacher'?'📚 Learning games':PEOPLE[who].name;return `<div class="vp${who==='teacher'?' wide':''}"><span>${nm}</span><div><select id="voice-${who}" data-voice="${who}" aria-label="${nm} voice">
-    <option value="">${who==='teacher'?"Each game's helper (Amelia, Mum or Dad)":'Automatic'}</option>${en.map(v=>`<option value="${esc(v.name)}"${state.voices[who]===v.name?' selected':''}>${esc(v.name.replace(/^(Microsoft|Google|Apple)\s+/,''))}${/GB/i.test(v.lang)?' 🇬🇧':/US/i.test(v.lang)?' 🇺🇸':''}</option>`).join('')}
-    </select><button class="splay" data-tryv="${who}" aria-label="Hear ${nm} voice">▶</button></div></div>`;};
-  return `<div class="vpick">${sel('amelia')}${sel('mum')}${sel('dad')}${sel('teacher')}</div>`;
+  const label=v=>esc(v.name.replace(/^(Microsoft|Google|Apple)\s+/,''))+(/GB/i.test(v.lang)?' 🇬🇧':/US/i.test(v.lang)?' 🇺🇸':/AU/i.test(v.lang)?' 🇦🇺':'');
+  const auto=who=>who==='teacher'?"Each game's helper":'Automatic';
+  const cur=who=>{const v=en.find(x=>x.name===state.voices[who]);return v?label(v):auto(who);};
+  const row=who=>{const nm=who==='teacher'?'📚 Learning games':PEOPLE[who].name,open=VOPEN===who;
+    let h=`<div class="vchoose${open?' open':''}"><b>${nm}</b><button class="vcur" data-vopen="${who}" aria-expanded="${open}">${cur(who)} <i>${open?'▲':'▼'}</i></button><button class="splay" data-tryv="${who}" aria-label="Hear ${nm} voice">▶</button></div>`;
+    if(open)h+=`<div class="vlist">${[{name:'',lang:''},...en].map(v=>{const on=(state.voices[who]||'')===v.name;
+      return `<div class="vopt${on?' on':''}"><button data-vset="${who}" data-vname="${esc(v.name)}"><i>${on?'✓':''}</i>${v.name?label(v):auto(who)}</button>${v.name?`<button class="splay" data-vtry="${esc(v.name)}" aria-label="Hear this voice">▶</button>`:''}</div>`;}).join('')}</div>`;
+    return h;};
+  return `<div class="vpick2">${row('amelia')}${row('mum')}${row('dad')}${row('teacher')}</div>`;
 }
-$('#mcard').addEventListener('change',e=>{const s=e.target.closest('[data-voice]');if(!s)return;const who=s.dataset.voice;
-  state.voices[who]=s.value;try{localStorage.setItem('atf-voices',JSON.stringify(state.voices));}catch(err){}
-  if(who==='teacher')lspeak(SAMPLE.teacher,'mum');else speak(SAMPLE[who],vpitch(who),who);});
-$('#mcard').addEventListener('click',e=>{const b=e.target.closest('[data-tryv]');if(!b)return;const who=b.dataset.tryv;
+let VOPEN=null;
+function speakVoice(name,text){if(!state.vol.voice)return;try{const s=window.speechSynthesis;s.cancel();const u=new SpeechSynthesisUtterance(text),v=allVoices().find(x=>x.name===name);
+  if(v){u.voice=v;u.lang=v.lang;}else u.lang='en-GB';u.volume=.5*state.vol.voice*state.vol.voice;s.speak(u);}catch(e){}}
+$('#mcard').addEventListener('click',e=>{
+  const o=e.target.closest('[data-vopen]');if(o){sfx.tap();VOPEN=VOPEN===o.dataset.vopen?null:o.dataset.vopen;renderSound();return;}
+  const st=e.target.closest('[data-vset]');if(st){const who=st.dataset.vset;state.voices[who]=st.dataset.vname;try{localStorage.setItem('atf-voices',JSON.stringify(state.voices));}catch(err){}
+    sfx.ding();renderSound();if(who==='teacher')lspeak(SAMPLE.teacher,'mum');else speak(SAMPLE[who],vpitch(who),who);return;}
+  const tv=e.target.closest('[data-vtry]');if(tv){speakVoice(tv.dataset.vtry,"Hello! This is my voice.");return;}
+  const b=e.target.closest('[data-tryv]');if(!b)return;const who=b.dataset.tryv;
   if(who==='teacher')lspeak(SAMPLE.teacher,'mum');else speak(SAMPLE[who],vpitch(who),who);});
 try{if(window.speechSynthesis)speechSynthesis.addEventListener('voiceschanged',()=>{if(!$('#mpanel').hidden&&MUS.view==='sound'&&!$('#mcard select'))renderSound();});}catch(e){}
 $('#mcard').addEventListener('click',e=>{
@@ -754,7 +778,9 @@ $('#mcard').addEventListener('click',e=>{const b=e.target.closest('[data-prog]')
   else{state.confirmReset=false;PROG.done={};PROG.all=false;saveProg();}
   renderSound();if(!$('#mapPanel').hidden)renderMap();});
 function renderSound(){
-  $('#mcard').innerHTML=`<h1>Settings</h1>
+  const card=$('#mcard'),keep=card.scrollTop,vl=card.querySelector('.vlist'),vkeep=vl?vl.scrollTop:0;
+  setTimeout(()=>{card.scrollTop=keep;const nl=card.querySelector('.vlist');if(nl)nl.scrollTop=vkeep;},0);
+  card.innerHTML=`<h1>Settings</h1>
   <h2 class="sech">Sound</h2><div class="vols set">${slider('music','🎵','Music')}${slider('voice','🗣️','Voices')}${slider('fx','✨','Sound effects')}</div>
   <h2 class="sech">Voices</h2>${voicePicker()}
   <h2 class="sech">Animals</h2><div class="vols set">${aslider('count','🐇','How many',0,5,ANIM_COUNT)}${aslider('speed','🐢','Speed',1,5,ANIM_SPEED)}</div>
