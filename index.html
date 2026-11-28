@@ -273,6 +273,17 @@ button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
 .mbtn{height:calc(var(--u)*8.5)!important}
 .startbtns .big{font-size:calc(var(--u)*2.4);padding:.5em 1em}
 .big.eng{background:#2f9a6a;box-shadow:0 .18em 0 #1f7a4e}
+.big.sci{background:#e07a2e;box-shadow:0 .18em 0 #b05a18}
+.startbtns+.startbtns{margin-top:calc(var(--u)*1.2)}
+.startbtns.learn{align-items:center}.startbtns.learn span{font:700 calc(var(--u)*1.9)/1 var(--display);color:#7a6a5c}
+.startbtns.learn .big{font-size:calc(var(--u)*2.1);padding:.45em .9em}
+.subtabs{display:flex;gap:calc(var(--u)*.8);justify-content:center;margin-top:calc(var(--u)*.8)}
+.subtabs button{font:700 calc(var(--u)*1.8)/1 var(--display);padding:.45em 1em;border-radius:999px;border:calc(var(--u)*.3) solid #e8dcc6;background:#fff;color:var(--ink);cursor:pointer}
+.subtabs button.on{border-color:var(--berry);background:#fff0f4}
+.sci{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*2);flex-wrap:wrap}
+.semoji{font-family:var(--emoji);font-size:calc(var(--u)*6);line-height:1.1;white-space:nowrap}.semoji.big{font-size:calc(var(--u)*8)}
+.sq{font:700 calc(var(--u)*3.2)/1.25 var(--display);max-width:calc(var(--u)*40);text-align:left;text-wrap:balance}
+.mbtn.t-sci{background:linear-gradient(#ff9f5a,#e07a2e);font-size:calc(var(--u)*2.5);min-width:calc(var(--u)*14);padding:0 .7em}
 .marrow.swap{background:#fff;border:calc(var(--u)*.3) solid #e8dcc6;box-shadow:none;font-family:var(--emoji);font-size:calc(var(--u)*2.8)}
 .mq.eng{font-size:calc(var(--u)*3.6)}
 .mq.eng .qsmall{font-size:calc(var(--u)*2.6)}
@@ -1752,11 +1763,13 @@ function showStart(){
   card.innerHTML=`<h1><em>Amelia's</em>Treasure Forest</h1>
   <p>Help Amelia, Mum and Dad find the hidden treasure!</p>
   <div class="family">${mini('dad','wave','Reaches high and lifts rocks')}${mini('mum','','Checks the water with her net')}${mini('amelia','hop','Fits in tiny places')}</div>
-  <div class="startbtns">${PARENT.hunt?'<button class="big" id="play">Play</button>':''}<button class="big math" id="mathgo">🧮 Maths</button><button class="big eng" id="enggo">📚 English</button>${PARENT.dress?'<button class="big dress" id="dressgo">👗 Dress up</button>':''}</div>`;
+  ${PARENT.hunt||PARENT.dress?`<div class="startbtns">${PARENT.hunt?'<button class="big" id="play">Play</button>':''}${PARENT.dress?'<button class="big dress" id="dressgo">👗 Dress up</button>':''}</div>`:''}
+  <div class="startbtns learn"><span>Learn:</span><button class="big math" id="mathgo">🧮 Maths</button><button class="big eng" id="enggo">📚 English</button><button class="big sci" id="scigo">🔬 Science</button></div>`;
   panel.hidden=false;
   if($('#play'))$('#play').onclick=()=>{ac();sfx.found();state.started=true;musicPlay();showMap(firstOpenWorld());};
   $('#mathgo').onclick=()=>{ac();sfx.found();state.started=true;musicPlay();mapWorld=firstOpenWorld();openMaths('maths');};
   $('#enggo').onclick=()=>{ac();sfx.found();state.started=true;musicPlay();mapWorld=firstOpenWorld();openMaths('english');};
+  $('#scigo').onclick=()=>{ac();sfx.found();state.started=true;musicPlay();mapWorld=firstOpenWorld();openMaths('science');};
   if($('#dressgo'))$('#dressgo').onclick=()=>{ac();sfx.found();if(!state.started){state.started=true;musicPlay();}openDress('start');};
 }
 function showDone(){
@@ -1799,7 +1812,7 @@ function renderMap(){
     <div class="mtitle"><i>${Wd.icon}</i><b>${Wd.name}</b><span>${Wd.soon?'Coming soon':done+' of '+idx.length+' done'}</span></div>
     <button class="marrow" data-mw="1"${mapWorld<WORLDS.length-1?'':' disabled'} aria-label="Next world">▶</button></div>
     <div class="mpath" style="background:${Wd.map}">${deco}<svg class="route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M10 68 C20 68 20 32 29 32 S40 66 50 66 S62 30 71 30 S82 64 90 64" stroke="#fff" stroke-width="7" stroke-dasharray="3 14" stroke-linecap="round" fill="none" vector-effect="non-scaling-stroke"/></svg>${nodes}</div>
-    <div class="mdots">${WORLDS.map((w,k)=>`<button class="${k===mapWorld?'on':''}" data-mwgo="${k}" aria-label="${w.name}">${w.icon}</button>`).join('')}<button class="roomb" data-room>🏆 Treasure Room</button><button class="roomb" data-maths>🧮 Maths</button><button class="roomb" data-english>📚 English</button>${PARENT.dress?'<button class="roomb" data-dress>👗 Dress up</button>':''}</div>`;
+    <div class="mdots">${WORLDS.map((w,k)=>`<button class="${k===mapWorld?'on':''}" data-mwgo="${k}" aria-label="${w.name}">${w.icon}</button>`).join('')}<button class="roomb" data-room>🏆 Treasure Room</button><button class="roomb" data-maths>🎓 Learn</button>${PARENT.dress?'<button class="roomb" data-dress>👗 Dress up</button>':''}</div>`;
 }
 function renderRoom(){
   let total=0,got=0;
@@ -2185,7 +2198,104 @@ Object.assign(START_LEVEL,{sounds:2,tricky:1,bees:1,twins:1,words:1,punct:1,join
 const ESTRIPS=({bubble:['linear-gradient(#e6f4ff,#c4e4ff)','🔵🟣🟢🟡🟠🔴🔵🟣'],pencil:['linear-gradient(#fff6d6,#ffe9a8)','✏️✏️✏️✏️✏️✏️✏️✏️'],bee:['linear-gradient(#fff6c8,#ffe27a)','🐝🌼🐝🌼🐝🌼🐝🌼'],
   twins:['linear-gradient(#ffe3ec,#ffd0e0)','🧦🧦🧦🧦🧦🧦🧦🧦'],magnify:['linear-gradient(#efe6ff,#d6c4ff)','🔍🔍🔍🔍🔍🔍🔍🔍'],anchor:['linear-gradient(#d8f0ff,#a8d8ff)','⚓🏴‍☠️⚓🏴‍☠️⚓🏴‍☠️⚓🏴‍☠️'],
   link:['linear-gradient(#e3f7d6,#bfe8a8)','🔗🔗🔗🔗🔗🔗🔗🔗'],book:['linear-gradient(#fff3d6,#ffd98a)','📖📚📖📚📖📚📖📚']});
-const GAME=id=>MGAMES[id]||EGAMES[id];
+/* =====================================================================
+   SCIENCE ADVENTURES: Year 2 (UK National Curriculum) practice games
+   Banks: [picture, question, answer, wrong answers, level, hint]
+   ===================================================================== */
+const ALIVE=[['🐶','alive',1],['🪨','never',1],['🌻','alive',1],['🧸','never',1],['🐦','alive',1],['🚗','never',1],['🌳','alive',1],['💧','never',1],['🐛','alive',1],['⚽','never',1],
+  ['🔥','never',2],['🍂','dead',2],['🪵','dead',2],['🐚','dead',2],['🦴','dead',2],['🪶','dead',2],['🍄','alive',2],['☁️','never',2],['🌵','alive',2],['📱','never',2]];
+const ALIVE_NAME={'🐶':'a dog','🪨':'a rock','🌻':'a sunflower','🧸':'a teddy bear','🐦':'a bird','🚗':'a car','🌳':'a tree','💧':'water','🐛':'a caterpillar','⚽':'a ball','🔥':'fire',
+  '🍂':'a dry leaf','🪵':'a log','🐚':'a shell','🦴':'a bone','🪶':'a feather','🍄':'a mushroom','☁️':'a cloud','🌵':'a cactus','📱':'a phone'};
+const SB={
+ habitat:[['🐟','Where does a fish live?','in water',['in a tree','in the desert'],1,'Fish need water to breathe through their gills.'],
+  ['🐫','Where does a camel live?','the desert',['the Arctic','the ocean'],1,'Camels live in hot, dry, sandy places.'],['🐻‍❄️','Where does a polar bear live?','the icy Arctic',['the desert','the rainforest'],1,'Polar bears live where it is snowy and icy.'],
+  ['🐿️','Where does a squirrel live?','woodland',['the ocean','the desert'],1,'Squirrels live in trees in the woods.'],['🐒','Where does a monkey live?','the rainforest',['the Arctic','a pond'],1,'Monkeys swing through warm, wet rainforests.'],
+  ['🦆','Where does a duck live?','a pond',['the desert','a cave'],1,'Ducks swim on ponds and rivers.'],
+  ['🐻‍❄️','Why can a polar bear live in the cold?','it has thick fur',['it has a long tail','it has big ears'],2,'Thick fur and fat keep polar bears warm.'],
+  ['🐟','How does a fish breathe underwater?','with gills',['with a nose','with lungs'],2,'Gills take air out of the water.'],['🐫','Why can a camel live in the desert?','it needs little water',['it has gills','it has thick fur'],2,'Camels can go a long time without drinking.'],
+  ['🦆','Why do ducks have webbed feet?','to swim',['to climb trees','to dig holes'],2,'Webbed feet work like paddles.'],['🐸','Why is a frog green?','to hide in plants',['to be seen easily','to stay warm'],2,'Green helps frogs hide from animals that eat them.'],
+  ['🐞','Where would you find woodlice?','under a log',['on a sunny roof','in a pond'],3,'Woodlice like dark, damp places. That is a microhabitat.'],
+  ['🪱','Where do worms live?','in the soil',['in the sky','on a sunny wall'],3,'Worms live in damp soil.'],['🐌','Where do snails hide in the day?','under damp leaves',['on hot sand','in a nest'],3,'Snails like cool, damp places.'],
+  ['🪵','Why do woodlice live under logs?','it is dark and damp',['it is hot and dry','it is noisy'],3,'Woodlice dry out in the sun, so they hide in damp places.']],
+ food:[['🐄','What does a cow eat?','grass',['meat','fish'],1,'Cows eat plants, like grass.'],['🐛','What does a caterpillar eat?','leaves',['meat','rocks'],1,'Caterpillars munch on leaves.'],
+  ['🦁','What does a lion eat?','meat',['grass','leaves'],1,'Lions hunt other animals.'],['🐼','What does a panda eat?','bamboo',['fish','meat'],1,'Pandas eat bamboo plants.'],['🐰','What does a rabbit eat?','grass and carrots',['meat','fish'],1,'Rabbits only eat plants.'],
+  ['🌿 → 🐰 → ?','What eats the rabbit?','a fox 🦊',['grass 🌿','a carrot 🥕'],2,'The arrow means "is eaten by". Foxes eat rabbits.'],['🌿 → 🐛 → ?','What eats the caterpillar?','a bird 🐦',['a leaf 🍃','a flower 🌸'],2,'Birds eat caterpillars.'],
+  ['🌾 → 🐭 → ?','What eats the mouse?','an owl 🦉',['a cow 🐄','wheat 🌾'],2,'Owls hunt mice at night.'],['❓ → 🐌 → 🐦','What does the snail eat?','a leaf 🍃',['a bird 🐦','a fox 🦊'],2,'Every food chain starts with a plant.'],
+  ['🔗','What is at the start of every food chain?','a plant',['a lion','a rock'],2,'Plants make their own food from sunlight, so they come first.'],
+  ['🐄','A cow only eats plants. It is a…','herbivore',['carnivore','omnivore'],3,'Herbivores eat only plants.'],['🦁','A lion only eats meat. It is a…','carnivore',['herbivore','omnivore'],3,'Carnivores eat only meat.'],
+  ['🐻','A bear eats berries and fish. It is an…','omnivore',['herbivore','carnivore'],3,'Omnivores eat plants and meat.'],['🦈','A shark eats other fish. It is a…','carnivore',['herbivore','omnivore'],3,'Carnivores eat other animals.'],
+  ['🦒','A giraffe eats leaves. It is a…','herbivore',['carnivore','omnivore'],3,'Herbivores eat plants.'],['🐷','A pig eats plants and meat. It is an…','omnivore',['herbivore','carnivore'],3,'Omnivores eat both.']],
+ plants:[['🌱','What do plants need to grow?','water and light',['sweets','music'],1,'Plants need water, light and warmth.'],['🌱','Which part takes in water from the soil?','the roots',['the petals','the leaves'],1,'Roots grow down into the soil to drink.'],
+  ['🌸','Which part of a plant makes seeds?','the flower',['the roots','the stem'],1,'Flowers make seeds for new plants.'],['🌰','What grows from a seed?','a new plant',['a rock','a cake'],1,'Seeds grow into new plants.'],
+  ['🌷','A tulip grows from a…','bulb',['egg','stone'],1,'Tulips, daffodils and onions grow from bulbs.'],
+  ['🪴','Which plant will grow best?','one in the light, with water',['one in a dark cupboard','one with no water'],2,'Plants need light and water to grow well.'],
+  ['🥀','What happens to a plant with no water?','it wilts and droops',['it grows faster','it turns blue'],2,'Without water, plants droop and die.'],['☀️','Why do plants need light?','to make their food',['to keep them awake','to stay cold'],2,'Leaves use sunlight to make food.'],
+  ['🌰','A seed needs water and… to start growing.','warmth',['ice','music'],2,'Seeds need water and warmth to start growing.'],
+  ['🌿','Which part carries water up the plant?','the stem',['the petals','the flower'],3,'The stem is like a straw.'],['🌬️','Dandelion seeds are spread by…','the wind',['the moon','magnets'],3,'Light, fluffy seeds blow away in the wind.'],
+  ['🍂','Trees that lose their leaves in autumn are…','deciduous',['evergreen','frozen'],3,'Deciduous trees drop leaves. Evergreen trees keep them.']],
+ life:[['🐶','A baby dog is called a…','puppy',['kitten','calf'],1,'Baby dogs are puppies.'],['🐱','A baby cat is called a…','kitten',['puppy','foal'],1,'Baby cats are kittens.'],
+  ['🐄','A baby cow is called a…','calf',['lamb','cub'],1,'Baby cows are calves.'],['🐑','A baby sheep is called a…','lamb',['calf','kitten'],1,'Baby sheep are lambs.'],['🐴','A baby horse is called a…','foal',['puppy','lamb'],1,'Baby horses are foals.'],
+  ['🦆','A baby duck is called a…','duckling',['chick','cub'],1,'Baby ducks are ducklings.'],['🦁','A baby lion is called a…','cub',['calf','foal'],1,'Baby lions and bears are cubs.'],
+  ['🐸','A tadpole grows into a…','frog',['fish','duck'],2,'Tadpoles grow legs and become frogs.'],['🐛','A caterpillar turns into a…','butterfly',['bee','worm'],2,'Caterpillars make a chrysalis and become butterflies.'],
+  ['🐥','A chick grows into a…','chicken',['duck','cat'],2,'Chicks grow up into chickens.'],['👶','A baby grows into a…','child',['puppy','tree'],2,'People grow from babies to children to adults.'],
+  ['🥚 → 🐛 → ? → 🦋','What comes next?','chrysalis',['egg','frog'],3,'Egg, caterpillar, chrysalis, butterfly.'],['⚪ → 🐟 → ? → 🐸','Frogspawn, tadpole, ?, frog','froglet',['chick','caterpillar'],3,'A froglet is a tiny frog with a tail.'],
+  ['👶 → 🧒 → ? → 🧑','What comes next?','teenager',['baby','puppy'],3,'Baby, child, teenager, adult.'],['🥚 → ? → 🐔','What comes next?','chick',['tadpole','lamb'],3,'Egg, chick, chicken.']],
+ healthy:[['💧','What do all animals need to stay alive?','water, food and air',['toys and games','TV'],1,'Every animal, including us, needs water, food and air.'],
+  ['🍎','Which is a healthy snack?','an apple 🍎',['a lolly 🍭','a doughnut 🍩'],1,'Fruit and vegetables are healthy snacks.'],['🧼','Why do we wash our hands?','to wash away germs',['to make them warm','to grow taller'],1,'Washing with soap gets rid of germs that make us ill.'],
+  ['🏃','What helps keep your body healthy?','exercise',['sitting all day','eating sweets'],1,'Running and playing keep your heart and muscles strong.'],
+  ['👃','Which sense uses your nose?','smell',['taste','touch'],2,'We smell with our nose.'],['👂','Which sense uses your ears?','hearing',['sight','smell'],2,'We hear with our ears.'],['👅','Which sense uses your tongue?','taste',['hearing','sight'],2,'We taste with our tongue.'],
+  ['✋','Which sense uses your skin?','touch',['taste','hearing'],2,'We feel things with our skin.'],['👀','Which sense uses your eyes?','sight',['smell','touch'],2,'We see with our eyes.'],
+  ['🐟','Which foods help build strong muscles?','fish and eggs',['sweets','crisps'],3,'Protein, like fish, eggs and beans, builds muscles.'],['🍞','Which foods give us lots of energy?','bread and pasta',['water','salt'],3,'Bread, rice and pasta give us energy.'],
+  ['😴','How long should a child sleep at night?','about 10 hours',['about 2 hours','about 20 hours'],3,'Children need lots of sleep to grow and learn.']],
+ materials:[['🪟','What is a window made of?','glass',['wood','paper'],1,'Windows are glass so we can see through.'],['🥄','What is this spoon made of?','metal',['paper','glass'],1,'Shiny spoons are metal.'],
+  ['📚','What are book pages made of?','paper',['metal','glass'],1,'Pages are made of paper.'],['🧱','What is this wall made of?','brick',['paper','fabric'],1,'Houses are often built from bricks.'],
+  ['🧦','What are socks made of?','fabric',['metal','brick'],1,'Socks are soft fabric.'],['🔑','What is a key made of?','metal',['paper','fabric'],1,'Keys are strong metal.'],['🪵','Logs and tables are made of…','wood',['glass','plastic'],1,'Wood comes from trees.'],
+  ['🪟','Why are windows made of glass?','you can see through it',['it is bendy','it is soft'],2,'Glass is transparent: light goes through.'],['☔','Best material for a raincoat?','plastic',['paper','cotton wool'],2,'Plastic is waterproof.'],
+  ['🍳','Why is a frying pan made of metal?','it is strong and gets hot',['it is see-through','it is soft'],2,'Metal is strong and heats up well.'],['🍫','Why don\'t we make teapots from chocolate?','it would melt',['it is too heavy','it is see-through'],2,'Chocolate melts when it gets hot!'],
+  ['➰','Which one can you stretch?','an elastic band',['a brick','a glass'],3,'Elastic stretches and goes back.'],['🧽','Which one can you squash?','a sponge',['a stone','a metal spoon'],3,'Soft things like sponges squash.'],
+  ['🌀','Which one can you bend?','a pipe cleaner',['a brick','a rock'],3,'Bendy materials change shape when you bend them.'],['🎀','Which one can you twist?','a ribbon',['a stone','a plate'],3,'Floppy things like ribbons can be twisted.']],
+ seasons:[['🍂','In which season do leaves fall?','autumn',['summer','spring'],1,'Leaves turn brown and fall in autumn.'],['☀️','Which season is usually hottest?','summer',['winter','autumn'],1,'Summer is the warmest season.'],
+  ['❄️','In which season might it snow?','winter',['summer','spring'],1,'Winter is the coldest season.'],['🐑','When are lambs born and flowers start to grow?','spring',['autumn','winter'],1,'Spring is when new life begins.'],
+  ['🌞','When are the days longest?','summer',['winter','autumn'],2,'In summer it stays light until late.'],['🌙','When are the days shortest?','winter',['summer','spring'],2,'In winter it gets dark early.'],
+  ['📅','How many seasons are in a year?','4',['2','12'],2,'Spring, summer, autumn and winter.'],['⛄','Which season comes after winter?','spring',['autumn','summer'],2,'Winter, then spring, summer, autumn.'],['🏖️','Which season comes after summer?','autumn',['spring','winter'],2,'Summer, then autumn.'],
+  ['🌧️','Water falling from clouds is called…','rain',['wind','fog'],3,'Rain falls from clouds.'],['🌡️','What measures how hot it is?','a thermometer',['a ruler','a clock'],3,'Thermometers measure temperature.'],
+  ['🧊','Little balls of ice falling from the sky are…','hail',['fog','sunshine'],3,'Hail is frozen rain.']],
+ groups:[['🐍','A snake is a…','reptile',['bird','fish'],1,'Reptiles have dry, scaly skin.'],['🐦','A robin is a…','bird',['mammal','reptile'],1,'Birds have feathers and wings.'],
+  ['🐟','A goldfish is a…','fish',['bird','mammal'],1,'Fish live in water and have gills.'],['🐸','A frog is an…','amphibian',['reptile','fish'],1,'Amphibians live on land and in water.'],
+  ['🐶','A dog is a…','mammal',['bird','reptile'],1,'Mammals have fur and feed their babies milk.'],['🐢','A tortoise is a…','reptile',['mammal','amphibian'],1,'Tortoises have scaly skin and lay eggs.'],
+  ['🪶','Which animals have feathers?','birds',['fish','mammals'],2,'Only birds have feathers.'],['🐠','Which animals have scales and gills?','fish',['birds','mammals'],2,'Fish breathe with gills.'],
+  ['🍼','Which animals feed their babies milk?','mammals',['reptiles','fish'],2,'Mammals, like us, feed babies milk.'],['💧','Which animals have damp skin and live on land and in water?','amphibians',['birds','reptiles'],2,'Frogs and newts are amphibians.'],
+  ['🦇','A bat can fly, but it is a…','mammal',['bird','reptile'],3,'Bats have fur and feed babies milk, so they are mammals.'],['🐧','A penguin can\'t fly, but it is a…','bird',['fish','mammal'],3,'Penguins have feathers, so they are birds.'],
+  ['🐬','A dolphin lives in the sea, but it is a…','mammal',['fish','reptile'],3,'Dolphins breathe air and feed babies milk.'],['🐊','A crocodile is a…','reptile',['amphibian','fish'],3,'Crocodiles have dry, scaly skin.']]
+};
+function bankQ(L,bank){const pool=bank.filter(x=>x[4]<=L),top=pool.filter(x=>x[4]>=L-1),[e,q,a,w,,h]=rnd(top.length?top:pool.length?pool:bank);
+  return {cls:'eng sciq',show:`<div class="sci"><span class="semoji">${e}</span><div class="sq">${esc(q)}</div></div>`,say:q,ans:a,opts:shuffle([a,...w]),hint:`<p class="hsmall">${esc(h)}</p>`,hintSay:h};}
+const SGAMES={
+ alive:{name:'Alive or Not?',icon:'🌱',topic:'Living, dead and never alive',who:'amelia',theme:'sprout',btn:'sci',
+  intro:"Is it alive, was it once alive, or was it never alive? Let's find out!",
+  make(L){const pool=ALIVE.filter(x=>x[2]<=Math.max(1,L)),[e,a]=rnd(L>=2&&Math.random()<.5?ALIVE.filter(x=>x[2]===2):pool),name=ALIVE_NAME[e];
+    const opts=L<=1?['alive','never']:['alive','dead','never'];
+    return {cls:'eng sciq',show:`<div class="sci"><span class="semoji big">${e}</span><div class="sq">Is ${esc(name)} alive?</div></div>`,say:`Is ${name} alive, was it once alive, or was it never alive?`,ans:a,opts,
+      labels:{alive:'🌱 Alive',dead:'🍂 Was alive',never:'🪨 Never alive'},
+      hint:'<p class="hsmall">Living things move, grow, eat, breathe and have babies.<br>🍂 "Was alive" things came from something living.<br>🪨 Never alive things were never living.</p>',
+      hintSay:`Living things move, grow, eat and breathe. Did ${name} ever do that?`};}},
+ habitat:{name:'Habitat Homes',icon:'🏠',topic:'Habitats and microhabitats',who:'mum',theme:'home',btn:'sci',intro:"Every animal has a home that suits it. Let's match them up!",make(L){return bankQ(L,SB.habitat);}},
+ food:{name:'Food Chains',icon:'🦊',topic:'What eats what',who:'dad',theme:'chain',btn:'sci',intro:"Who eats what? Let's follow the food chains!",make(L){return bankQ(L,SB.food);}},
+ plants:{name:'Plant Lab',icon:'🌻',topic:'How plants grow',who:'mum',theme:'flower',btn:'sci',intro:"Welcome to the plant lab! Let's learn how plants grow.",make(L){return bankQ(L,SB.plants);}},
+ life:{name:'Life Cycles',icon:'🐣',topic:'Babies and growing up',who:'amelia',theme:'egg',btn:'sci',intro:"Animals grow and change. Let's see how!",make(L){return bankQ(L,SB.life);}},
+ healthy:{name:'Healthy Me',icon:'🍎',topic:'Food, exercise, hygiene and senses',who:'mum',theme:'apple',btn:'sci',intro:"Let's learn how to keep our bodies healthy and happy!",make(L){return bankQ(L,SB.healthy);}},
+ materials:{name:'Material Detective',icon:'🧱',topic:'Everyday materials',who:'dad',theme:'brick',btn:'sci',intro:"What is it made of? Let's investigate!",make(L){return bankQ(L,SB.materials);}},
+ seasons:{name:'Seasons and Weather',icon:'🌦️',topic:'The four seasons and weather',who:'amelia',theme:'season',btn:'sci',intro:"Spring, summer, autumn, winter! Let's explore the seasons.",make(L){return bankQ(L,SB.seasons);}},
+ groups:{name:'Animal Groups',icon:'🐾',topic:'Mammals, birds, fish, reptiles, amphibians',who:'dad',theme:'paw',btn:'sci',intro:"Let's sort animals into their groups!",make(L){return bankQ(L,SB.groups);}},
+ smixed:{name:'Mixed Challenge',icon:'🌟',topic:'A bit of everything',who:'mum',theme:'mixed',btn:'sci',intro:"A science mixed challenge! You can do it!",
+  make(){const ids=Object.keys(SGAMES).filter(k=>k!=='smixed'),id=rnd(ids);return SGAMES[id].make(mp(id).level);}}
+};
+Object.assign(START_LEVEL,{alive:1,habitat:1,food:1,plants:1,life:1,healthy:1,materials:1,seasons:1,groups:1,smixed:1});
+const SSTRIPS={sprout:['linear-gradient(#e3f7d6,#bfe8a8)','🌱🌱🌱🌱🌱🌱🌱🌱'],home:['linear-gradient(#fff3d6,#ffd98a)','🏠🌳🏜️🌊❄️🌴🪵🌾'],chain:['linear-gradient(#e6f4ff,#c4e4ff)','🌿🐛🐦🦊🌾🐭🦉🐌'],
+  flower:['linear-gradient(#e3f7d6,#bfe8a8)','🌱🌿🌷🌸🌻🌼🌹🪴'],egg:['linear-gradient(#fff6c8,#ffe27a)','🥚🐣🐥🐔🐛🦋🐸🐶'],apple:['linear-gradient(#ffe3ec,#ffd0e0)','🍎🥕🥦🍌💧🧼🏃😴'],
+  brick:['linear-gradient(#efe6ff,#d6c4ff)','🧱🪵🔩🪟🧦📄🥤🧽'],season:['linear-gradient(#e6f4ff,#c4e4ff)','🌸☀️🍂❄️🌸☀️🍂❄️'],paw:['linear-gradient(#fff3d6,#ffd98a)','🐶🐦🐟🐍🐸🐬🦇🐧']};
+const SUBJECTS={maths:['🧮','Maths',()=>MGAMES],english:['📚','English',()=>EGAMES],science:['🔬','Science',()=>SGAMES]};
+const GAME=id=>MGAMES[id]||EGAMES[id]||SGAMES[id];
 const STRIPS={block:['linear-gradient(#d8f0ff,#a8d8ff)','🧱🧱🧱🧱🧱🧱🧱🧱'],coin:['linear-gradient(#fff3d6,#ffd98a)','🍎🍌🥕🧀🍞🥛🍓🥚'],clock:['linear-gradient(#ffe3ec,#ffd0e0)','🌅🥣🎒🏫🍎⚽🛁🌙'],
   slice:['linear-gradient(#e3f7d6,#bfe8a8)','🧺🍓🥪🧃🍰🍇🧁🍌'],gem:['linear-gradient(#efe6ff,#d6c4ff)','🔷🔶🟣🟢🔺⭐💗🟦'],mixed:['linear-gradient(#fff6c8,#ffe27a)','🌟🌟🌟🌟🌟🌟🌟🌟']};
 const STICKERS=['🦄','🐬','🦋','🌈','🚀','🐼','🦊','🐢','🌻','🍦','🎈','🐙','🦁','🐝','🌟','🍓','🐧','🦕','🎨','🧁','🐞','🦜','🍉','🏆'];
@@ -2201,17 +2311,17 @@ function openMaths(subject){
 function closeMaths(){$('#mathPanel').hidden=true;try{speechSynthesis.cancel();}catch(e){}
   if(PARENT.hunt)showMap(mapWorld);else{stage.classList.remove('onmap');showStart();}}
 function renderHub(subject){
-  subject=subject||MS.subject||'maths';MS.subject=subject;const eng=subject==='english',SET=eng?EGAMES:MGAMES;
+  subject=SUBJECTS[subject]?subject:(MS.subject||'maths');MS.subject=subject;const [sIcon,sName,getSet]=SUBJECTS[subject],SET=getSet();
   const tiles=Object.entries(SET).map(([id,g])=>{const p=mp(id);
     return `<button class="mtile" data-mg="${id}"><i>${g.icon}</i><b>${g.name}</b><small>${g.topic}</small><span class="mlv">Level ${p.level} of 5 ${p.best?'· '+'⭐'.repeat(p.best):''}</span></button>`;}).join('')
    +MSOON.map(([i,n,t])=>`<div class="mtile soon"><i>${i}</i><b>${n}</b><small>${t}</small><span class="mlv">Coming soon</span></div>`).join('');
   $('#mathcard').innerHTML=`<div class="mhead"><button class="marrow" data-mback aria-label="Back to the map">◀</button>
-    <div class="mtitle"><i>${eng?'📚':'🧮'}</i><b>${eng?'English':'Maths'} Adventures</b><span>Year 2 practice · ${MPROG._stickers.length} stickers</span></div>
-    <button class="marrow swap" data-subject="${eng?'maths':'english'}" aria-label="Switch to ${eng?'maths':'English'}">${eng?'🧮':'📚'}</button></div>
+    <div class="mtitle"><i>${sIcon}</i><b>${sName} Adventures</b><span>Year 2 practice · ${MPROG._stickers.length} stickers</span></div><span class="mspacer"></span></div>
+    <div class="subtabs">${Object.entries(SUBJECTS).map(([k,[i,n]])=>`<button class="${k===subject?'on':''}" data-subject="${k}">${i} ${n}</button>`).join('')}</div>
     <div class="mgrid">${tiles}</div>`;
 }
 function startMaths(id){
-  const g=GAME(id);MS.subject=EGAMES[id]?'english':'maths';Object.assign(MS,{id,g,n:0,first:0,tries:0,level:mp(id).level,q:null,lock:false});
+  const g=GAME(id);MS.subject=EGAMES[id]?'english':SGAMES[id]?'science':'maths';Object.assign(MS,{id,g,n:0,first:0,tries:0,level:mp(id).level,q:null,lock:false});
   renderGame();mSay(g.who,g.intro);setTimeout(nextQ,1200);
 }
 function mSay(who,text,bub){const b=$('#mathcard .mbub');if(b){b.textContent=bub||text;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');}speak(text,PEOPLE[who].pitch,who);}
@@ -2223,7 +2333,7 @@ function stripHTML(){
     return s+`<text x="60" y="34" text-anchor="middle" font-size="30">${n>=8?'':'👨‍👩‍👧'}</text><text x="740" y="34" text-anchor="middle" font-size="30">${n>=8?'👨‍👩‍👧':'🏰'}</text></svg>`;}
   if(g.theme==='stone')return `<div class="mpond">${Array.from({length:9},(_,i)=>`<span class="pad${i<=n?' done':''}" style="left:${4+i*11.5}%"></span>`).join('')}<span class="frog" style="left:${4+Math.min(n,8)*11.5}%">🐸</span><span class="pgoal">🏝️</span></div>`;
   if(g.theme==='chest')return `<div class="mgems">${Array.from({length:8},(_,i)=>`<span class="${i<n?'on':''}${i===n-1?' new':''}">💎</span>`).join('')}</div>`;
-  const SP=STRIPS[g.theme]||ESTRIPS[g.theme];
+  const SP=STRIPS[g.theme]||ESTRIPS[g.theme]||SSTRIPS[g.theme];
   if(SP){const [bg,items]=SP;return `<div class="mgen" style="background:${bg}">${[...items].filter(c=>c.trim()).slice(0,8).map((e,i)=>`<span class="${i<n?'on':''}${i===n-1?' new':''}">${e}</span>`).join('')}</div>`;}
   return `<div class="mcroc"><span class="croc">🐊</span>${Array.from({length:8},(_,i)=>`<span class="fish${i<n?' on':''}">🐟</span>`).join('')}</div>`;
 }
@@ -2270,7 +2380,7 @@ function endMaths(){
     <h1>${stars===3?'Amazing!':stars===2?'Great job!':'Well done!'}</h1><p>${first} of 8 right first time. ${lvl}</p>
     <div class="msticker"><span>${st}</span><small>New sticker for your Treasure Room!</small></div>
     <div class="family">${mini('dad','cheer')}${mini('mum','cheer')}${mini('amelia','cheer')}</div>
-    <div class="btnrow"><button class="big alt" data-mhub>${MS.subject==='english'?'📚 English games':'🧮 Maths games'}</button><button class="big" data-mg="${MS.id}">Play again</button></div></div>`;
+    <div class="btnrow"><button class="big alt" data-mhub>${SUBJECTS[MS.subject||'maths'][0]} ${SUBJECTS[MS.subject||'maths'][1]} games</button><button class="big" data-mg="${MS.id}">Play again</button></div></div>`;
   speak(stars===3?'Amazing! You got a new sticker!':'Well done! You got a new sticker!',1.4,'amelia');
 }
 $('#mathcard').addEventListener('click',e=>{
@@ -2284,7 +2394,7 @@ $('#mathcard').addEventListener('click',e=>{
 function reportText(){
   const d=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
   let t=`📝 Amelia's learning report, ${d}\n`;const played=[];
-  for(const [title,SET] of [['🧮 MATHS',MGAMES],['📚 ENGLISH',EGAMES]]){t+=`\n${title}`;
+  for(const [title,SET] of [['🧮 MATHS',MGAMES],['📚 ENGLISH',EGAMES],['🔬 SCIENCE',SGAMES]]){t+=`\n${title}`;
     for(const [id,g] of Object.entries(SET)){const p=mp(id),pc=p.asked?Math.round(p.right/p.asked*100):0;
       if(p.asked)played.push([g.name,pc]);
       t+=`\n${g.icon} ${g.name} (${g.topic}): `+(p.asked?`level ${p.level} of 5, ${pc}% right first time, ${p.rounds} round${p.rounds===1?'':'s'}`:'not played yet');}t+='\n';}
@@ -2292,7 +2402,7 @@ function reportText(){
   t+=`\n\n🌟 Stickers collected: ${MPROG._stickers.length}\n🗺️ Treasure hunt: ${LEVELS.filter(L=>PROG.done[L.id]).length} of ${LEVELS.length} levels finished`;
   return t;}
 function waLink(){return (window.AndroidTTS?'whatsapp://send?text=':'https://wa.me/?text=')+encodeURIComponent(reportText());}
-function mathsReport(){return [MGAMES,EGAMES].map(SET=>Object.entries(SET)).flat().map(([id,g])=>{const p=mp(id),pc=p.asked?Math.round(p.right/p.asked*100):0;
+function mathsReport(){return [MGAMES,EGAMES,SGAMES].map(SET=>Object.entries(SET)).flat().map(([id,g])=>{const p=mp(id),pc=p.asked?Math.round(p.right/p.asked*100):0;
   return `<div class="mrep"><span>${g.icon} ${g.name}</span><b>Level ${p.level}</b><em>${p.asked?pc+'% right first time':'not played yet'}</em><em>${p.rounds} round${p.rounds===1?'':'s'}</em></div>`;}).join('');}
 
 /* =====================================================================
