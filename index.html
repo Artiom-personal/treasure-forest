@@ -373,7 +373,13 @@ button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
 .hpairs i{width:calc(var(--u)*1.4);aspect-ratio:1;border-radius:50%;background:#56b04a}
 .hpairs .odd i{background:#e2456b}
 .hsmall{font:700 calc(var(--u)*1.5)/1.3 var(--body)!important;margin:.5em 0 0!important;text-align:center}
-.mend{text-align:center}
+.mend{text-align:center;padding-block:calc(var(--u)*1)}
+.mendtop{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*3);margin-bottom:calc(var(--u)*2.4)}
+.mendfam .member b{display:none}
+.mendtxt{max-width:calc(var(--u)*38)}
+.mendtxt .stars{font-size:calc(var(--u)*5)}
+.mendtxt h1{font-size:calc(var(--u)*4.6)!important;margin:0 0 .2em!important}
+.mendtxt p{font-size:calc(var(--u)*1.9)!important;margin:0!important}
 .msticker{display:inline-flex;flex-direction:column;align-items:center;gap:.3em;margin:calc(var(--u)*.4) 0}
 .msticker span{font-family:var(--emoji);font-size:calc(var(--u)*7);line-height:1;animation:slotIn .7s cubic-bezier(.3,1.8,.5,1);filter:drop-shadow(0 0 calc(var(--u)*1) #ffd447)}
 .msticker small{font:700 calc(var(--u)*1.5)/1 var(--body);color:#7a6a5c}
@@ -2376,10 +2382,11 @@ function endMaths(){
   const owned=MPROG._stickers,fresh=STICKERS.filter(s=>!owned.includes(s)),st=rnd(fresh.length?fresh:STICKERS);owned.push(st);saveM();
   const unlocked=HATS.find(x=>x[3]===owned.length);if(unlocked)lvl+=` 🎁 You unlocked the ${unlocked[2]} in Dress Up!`;
   sfx.fanfare();confetti();
-  $('#mathcard').innerHTML=`<div class="mend"><div class="stars">${[1,2,3].map(k=>`<span class="${k<=stars?'':'off'}">⭐</span>`).join('')}</div>
-    <h1>${stars===3?'Amazing!':stars===2?'Great job!':'Well done!'}</h1><p>${first} of 8 right first time. ${lvl}</p>
-    <div class="msticker"><span>${st}</span><small>New sticker for your Treasure Room!</small></div>
-    <div class="family">${mini('dad','cheer')}${mini('mum','cheer')}${mini('amelia','cheer')}</div>
+  $('#mathcard').innerHTML=`<div class="mend"><div class="mendtop">
+    <div class="mendfam">${mini(MS.g.who,'cheer')}</div>
+    <div class="mendtxt"><div class="stars">${[1,2,3].map(k=>`<span class="${k<=stars?'':'off'}">⭐</span>`).join('')}</div>
+      <h1>${stars===3?'Amazing!':stars===2?'Great job!':'Well done!'}</h1><p>${first} of 8 right first time. ${lvl}</p></div>
+    <div class="msticker"><span>${st}</span><small>New sticker!</small></div></div>
     <div class="btnrow"><button class="big alt" data-mhub>${SUBJECTS[MS.subject||'maths'][0]} ${SUBJECTS[MS.subject||'maths'][1]} games</button><button class="big" data-mg="${MS.id}">Play again</button></div></div>`;
   speak(stars===3?'Amazing! You got a new sticker!':'Well done! You got a new sticker!',1.4,'amelia');
 }
