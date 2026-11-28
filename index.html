@@ -643,9 +643,12 @@ button.mlink{background:none;border:0;padding:0;font:inherit;color:var(--berry);
     /* on the start screen nothing is lost, so switch to the new version right away */
     var play=document.getElementById('play'),panel=document.getElementById('panel');
     if(play&&panel&&!panel.hidden){location.reload();return;}
+    /* otherwise switch at the next safe moment (map, learning hub or start screen); progress is already saved */
+    window.__pendingUpdate=true;
     var b=document.createElement('div');
     b.style.cssText='position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:99998;background:#2f6b3a;color:#fff;font:600 16px/1.3 sans-serif;padding:10px 18px;border-radius:999px;box-shadow:0 3px 0 rgba(0,0,0,.25)';
-    b.textContent='New update downloaded! Go back to the start screen, or reopen the game, to get it.';document.body.appendChild(b);setTimeout(function(){b.remove();},7000);}catch(e){}};
+    b.textContent='New update downloaded! It starts when you next go to the map.';document.body.appendChild(b);setTimeout(function(){b.remove();},6000);}catch(e){}};
+  window.__applyPendingUpdate=function(){if(window.__pendingUpdate){window.__pendingUpdate=false;location.reload();return true;}return false;};
 })();
 </script>
 <script>
@@ -1930,6 +1933,7 @@ let mapWorld=0;
 const DECO=[['🌲','🍄','🌳','🌼','🦔','🌲'],['🌴','🐚','⛵','🦀','🌊','🐬'],['⛄','🌲','❄️','🐧','🏔️','❄️'],['🏰','🌸','🦄','🌷','✨','🌈']];
 const PATHPTS=[[10,68],[29,32],[50,66],[71,30],[90,64]];
 function showMap(w){
+  if(window.__applyPendingUpdate&&window.__applyPendingUpdate())return; // app downloaded a newer game: switch now, progress is saved
   lensClose();cancelIntro();clearTimeout(state.idle);clearBubbles();clearCall();state.locked=true;state.busy=false;
   chest.hidden=true;dim.hidden=true;panel.hidden=true;
   if(w!=null)mapWorld=w;renderMap();$('#mapPanel').hidden=false;stage.classList.add('onmap');
@@ -2437,6 +2441,7 @@ const PRAISE={amelia:['Yes! Well done!','Brilliant!','You got it!','Super!'],mum
 /* ---- maths screens ---- */
 const MS={};
 function openMaths(subject){
+  if(window.__applyPendingUpdate&&window.__applyPendingUpdate())return;
   cancelIntro();clearTimeout(state.idle);clearBubbles();clearCall();state.locked=true;state.busy=false;lensClose();
   chest.hidden=true;dim.hidden=true;panel.hidden=true;$('#mapPanel').hidden=true;$('#dressPanel').hidden=true;stage.classList.add('onmap');
   MS.subject=subject||'maths';renderHub(MS.subject);$('#mathPanel').hidden=false;
@@ -2521,7 +2526,7 @@ function endMaths(){
 $('#mathcard').addEventListener('click',e=>{
   const b=e.target.closest('.mbtn');if(b){mAnswer(b);return;}
   const g=e.target.closest('[data-mg]');if(g){ac();sfx.tap();startMaths(g.dataset.mg);return;}
-  if(e.target.closest('[data-mhub]')){sfx.tap();try{speechSynthesis.cancel();}catch(err){}renderHub(MS.subject);return;}
+  if(e.target.closest('[data-mhub]')){if(window.__applyPendingUpdate&&window.__applyPendingUpdate())return;sfx.tap();try{speechSynthesis.cancel();}catch(err){}renderHub(MS.subject);return;}
   const sw=e.target.closest('[data-subject]');if(sw){sfx.found();renderHub(sw.dataset.subject);return;}
   if(e.target.closest('[data-replay]')){sfx.tap();if(MS.q)lspeak(MS.q.say,MS.g.who);return;}
   if(e.target.closest('[data-mback]')){sfx.tap();closeMaths();}
