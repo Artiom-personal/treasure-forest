@@ -385,6 +385,9 @@ button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
 .msticker small{font:700 calc(var(--u)*1.5)/1 var(--body);color:#7a6a5c}
 .mrep{display:grid;grid-template-columns:1.6fr .7fr 1.2fr .7fr;gap:calc(var(--u)*.8);align-items:center;text-align:left;font:700 calc(var(--u)*1.45)/1.3 var(--body);color:var(--ink);
   padding:calc(var(--u)*.5) calc(var(--u)*1);background:#fff;border-radius:calc(var(--u)*.8);margin-bottom:calc(var(--u)*.5)}
+button.mrep{width:100%;border:calc(var(--u)*.2) solid #efe4cf;cursor:pointer}
+button.mrep:active{background:#fff0f4}
+.mrplay{font-style:normal;color:#fff;background:var(--berry);border-radius:999px;padding:.15em .6em;margin-left:.4em;white-space:nowrap}
 .mrep b{color:var(--berry)}.mrep em{font-style:normal;color:#7a6a5c}
 .wabtn{display:inline-flex;align-items:center;gap:.5em;margin:calc(var(--u)*.6) 0 calc(var(--u)*1.2);padding:.55em 1.2em;border-radius:999px;background:#25a244;color:#fff;
   font:700 calc(var(--u)*1.8)/1 var(--display);text-decoration:none;box-shadow:0 .15em 0 #177a30}
@@ -518,6 +521,7 @@ button.mlink{background:none;border:0;padding:0;font:inherit;color:var(--berry);
 .mtools .mlink{margin-top:0;font-size:1em}
 .vols{display:flex;flex-direction:column;gap:calc(var(--u)*2);margin:calc(var(--u)*1.6) 0 calc(var(--u)*2.6);min-width:calc(var(--u)*52)}
 .sech{font:700 calc(var(--u)*1.4)/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:#a08f7c;text-align:left;margin:calc(var(--u)*1.2) 0 0}
+.vp.wide{grid-column:1/-1}
 .vpick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--u)*1.2);margin:calc(var(--u)*.6) 0 calc(var(--u)*.8)}
 .vp{display:flex;flex-direction:column;gap:.35em;text-align:left;font:700 calc(var(--u)*1.7)/1 var(--display);color:var(--ink);min-width:0}
 .vp div{display:flex;gap:.35em;align-items:center;min-width:0}
@@ -695,7 +699,7 @@ function pickVoice(){if(window.AndroidTTS){VOICE=null;return;}try{const vs=(wind
   VOICE=pool.sort((a,b)=>score(b)-score(a))[0]||null;}catch(e){}}
 try{pickVoice();if(window.speechSynthesis)speechSynthesis.addEventListener('voiceschanged',pickVoice);}catch(e){}
 /* chosen voice per character ('' = automatic woman's voice) */
-state.voices={amelia:'',mum:'',dad:''};
+state.voices={amelia:'',mum:'',dad:'',teacher:''}; // teacher = one voice for all learning games ('' = each game's helper)
 try{const v=JSON.parse(localStorage.getItem('atf-voices')||'null');if(v)for(const k in state.voices)if(typeof v[k]==='string')state.voices[k]=v[k];}catch(e){}
 function allVoices(){try{return(window.speechSynthesis&&speechSynthesis.getVoices())||[];}catch(e){return[];}}
 function speak(text,pitch,who){if(!state.vol.voice)return;try{const s=window.speechSynthesis;if(!s)return;s.cancel();if(!VOICE)pickVoice();
@@ -712,21 +716,26 @@ function slider(k,icon,label){const v=Math.round(state.vol[k]*100);
   return `<div class="vrow"><span class="vlab"><i>${icon}</i>${label}</span><input type="range" id="vol-${k}" data-vol="${k}" min="0" max="100" step="5" value="${v}" style="--p:${v}%" aria-label="${label} volume"><b data-vv="${k}">${v?v+'%':'Off'}</b></div>`;}
 function aslider(k,icon,label,min,max,names){const v=state.anim[k],p=(v-min)/(max-min)*100;
   return `<div class="vrow"><span class="vlab"><i>${icon}</i>${label}</span><input type="range" id="anim-${k}" data-anim="${k}" min="${min}" max="${max}" step="1" value="${v}" style="--p:${p}%" aria-label="${label}"><b data-av="${k}">${names[v]}</b></div>`;}
-const SAMPLE={amelia:"Hi! I'm Amelia. Let's find treasure!",mum:"Hello! I'm Mum. I've got my net!",dad:"Hello! I'm Dad. I'm tall and strong!"};
+const SAMPLE={amelia:"Hi! I'm Amelia. Let's find treasure!",mum:"Hello! I'm Mum. I've got my net!",dad:"Hello! I'm Dad. I'm tall and strong!",teacher:"Hello! Seven add three makes ten. Well done!"};
+const vpitch=who=>PEOPLE[who]?PEOPLE[who].pitch:1;
+/* learning games: use the chosen learning voice if set, otherwise the game's helper */
+function lspeak(text,who){if(state.voices.teacher)speak(text,1,'teacher');else speak(text,vpitch(who),who);}
 function voicePicker(){
   const vs=allVoices();
   let en=vs.filter(v=>/^en/i.test(v.lang));if(!en.length)en=vs;
   const fem=v=>FEMALE.test(v.name)&&!/\bmale\b/i.test(v.name.replace(/female/i,''));
   en=en.slice().sort((a,b)=>(fem(b)-fem(a))||a.name.localeCompare(b.name));
   if(!en.length)return `<p class="vnote">This tablet hasn't loaded its voices yet. Close and reopen Settings in a moment.</p>`;
-  const sel=who=>`<div class="vp"><span>${PEOPLE[who].name}</span><div><select id="voice-${who}" data-voice="${who}" aria-label="${PEOPLE[who].name}'s voice">
-    <option value="">Automatic</option>${en.map(v=>`<option value="${esc(v.name)}"${state.voices[who]===v.name?' selected':''}>${esc(v.name.replace(/^(Microsoft|Google|Apple)\s+/,''))}${/GB/i.test(v.lang)?' 🇬🇧':/US/i.test(v.lang)?' 🇺🇸':''}</option>`).join('')}
-    </select><button class="splay" data-tryv="${who}" aria-label="Hear ${PEOPLE[who].name}'s voice">▶</button></div></div>`;
-  return `<div class="vpick">${sel('amelia')}${sel('mum')}${sel('dad')}</div>`;
+  const sel=who=>{const nm=who==='teacher'?'📚 Learning games':PEOPLE[who].name;return `<div class="vp${who==='teacher'?' wide':''}"><span>${nm}</span><div><select id="voice-${who}" data-voice="${who}" aria-label="${nm} voice">
+    <option value="">${who==='teacher'?"Each game's helper (Amelia, Mum or Dad)":'Automatic'}</option>${en.map(v=>`<option value="${esc(v.name)}"${state.voices[who]===v.name?' selected':''}>${esc(v.name.replace(/^(Microsoft|Google|Apple)\s+/,''))}${/GB/i.test(v.lang)?' 🇬🇧':/US/i.test(v.lang)?' 🇺🇸':''}</option>`).join('')}
+    </select><button class="splay" data-tryv="${who}" aria-label="Hear ${nm} voice">▶</button></div></div>`;};
+  return `<div class="vpick">${sel('amelia')}${sel('mum')}${sel('dad')}${sel('teacher')}</div>`;
 }
 $('#mcard').addEventListener('change',e=>{const s=e.target.closest('[data-voice]');if(!s)return;const who=s.dataset.voice;
-  state.voices[who]=s.value;try{localStorage.setItem('atf-voices',JSON.stringify(state.voices));}catch(err){}speak(SAMPLE[who],PEOPLE[who].pitch,who);});
-$('#mcard').addEventListener('click',e=>{const b=e.target.closest('[data-tryv]');if(!b)return;const who=b.dataset.tryv;speak(SAMPLE[who],PEOPLE[who].pitch,who);});
+  state.voices[who]=s.value;try{localStorage.setItem('atf-voices',JSON.stringify(state.voices));}catch(err){}
+  if(who==='teacher')lspeak(SAMPLE.teacher,'mum');else speak(SAMPLE[who],vpitch(who),who);});
+$('#mcard').addEventListener('click',e=>{const b=e.target.closest('[data-tryv]');if(!b)return;const who=b.dataset.tryv;
+  if(who==='teacher')lspeak(SAMPLE.teacher,'mum');else speak(SAMPLE[who],vpitch(who),who);});
 try{if(window.speechSynthesis)speechSynthesis.addEventListener('voiceschanged',()=>{if(!$('#mpanel').hidden&&MUS.view==='sound'&&!$('#mcard select'))renderSound();});}catch(e){}
 $('#mcard').addEventListener('click',e=>{
   const p=e.target.closest('[data-par]');
@@ -2330,7 +2339,7 @@ function startMaths(id){
   const g=GAME(id);MS.subject=EGAMES[id]?'english':SGAMES[id]?'science':'maths';Object.assign(MS,{id,g,n:0,first:0,tries:0,level:mp(id).level,q:null,lock:false});
   renderGame();mSay(g.who,g.intro);setTimeout(nextQ,1200);
 }
-function mSay(who,text,bub){const b=$('#mathcard .mbub');if(b){b.textContent=bub||text;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');}speak(text,PEOPLE[who].pitch,who);}
+function mSay(who,text,bub){const b=$('#mathcard .mbub');if(b){b.textContent=bub||text;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');}lspeak(text,who);}
 function stripHTML(){
   const n=MS.n,g=MS.g;
   if(g.theme==='plank'){let s=`<svg viewBox="0 0 800 120" class="mstrip-svg" preserveAspectRatio="none"><rect y="60" width="800" height="60" fill="#5fb1e3"/><path d="M0 76 q20 -6 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" stroke="#d6f0ff" stroke-width="3" fill="none"/>
@@ -2388,14 +2397,14 @@ function endMaths(){
       <h1>${stars===3?'Amazing!':stars===2?'Great job!':'Well done!'}</h1><p>${first} of 8 right first time. ${lvl}</p></div>
     <div class="msticker"><span>${st}</span><small>New sticker!</small></div></div>
     <div class="btnrow"><button class="big alt" data-mhub>${SUBJECTS[MS.subject||'maths'][0]} ${SUBJECTS[MS.subject||'maths'][1]} games</button><button class="big" data-mg="${MS.id}">Play again</button></div></div>`;
-  speak(stars===3?'Amazing! You got a new sticker!':'Well done! You got a new sticker!',1.4,'amelia');
+  lspeak(stars===3?'Amazing! You got a new sticker!':'Well done! You got a new sticker!',MS.g.who);
 }
 $('#mathcard').addEventListener('click',e=>{
   const b=e.target.closest('.mbtn');if(b){mAnswer(b);return;}
   const g=e.target.closest('[data-mg]');if(g){ac();sfx.tap();startMaths(g.dataset.mg);return;}
   if(e.target.closest('[data-mhub]')){sfx.tap();try{speechSynthesis.cancel();}catch(err){}renderHub(MS.subject);return;}
   const sw=e.target.closest('[data-subject]');if(sw){sfx.found();renderHub(sw.dataset.subject);return;}
-  if(e.target.closest('[data-replay]')){sfx.tap();if(MS.q)speak(MS.q.say,PEOPLE[MS.g.who].pitch,MS.g.who);return;}
+  if(e.target.closest('[data-replay]')){sfx.tap();if(MS.q)lspeak(MS.q.say,MS.g.who);return;}
   if(e.target.closest('[data-mback]')){sfx.tap();closeMaths();}
 });
 function reportText(){
@@ -2410,7 +2419,11 @@ function reportText(){
   return t;}
 function waLink(){return (window.AndroidTTS?'whatsapp://send?text=':'https://wa.me/?text=')+encodeURIComponent(reportText());}
 function mathsReport(){return [MGAMES,EGAMES,SGAMES].map(SET=>Object.entries(SET)).flat().map(([id,g])=>{const p=mp(id),pc=p.asked?Math.round(p.right/p.asked*100):0;
-  return `<div class="mrep"><span>${g.icon} ${g.name}</span><b>Level ${p.level}</b><em>${p.asked?pc+'% right first time':'not played yet'}</em><em>${p.rounds} round${p.rounds===1?'':'s'}</em></div>`;}).join('');}
+  return `<button class="mrep" data-pgame="${id}" aria-label="Play ${esc(g.name)}"><span>${g.icon} ${g.name}</span><b>Level ${p.level}</b><em>${p.asked?pc+'% right first time':'not played yet'}</em><em>${p.rounds} round${p.rounds===1?'':'s'} <i class="mrplay">▶ Play</i></em></button>`;}).join('');}
+/* tap a game in the Settings progress list to start it */
+$('#mcard').addEventListener('click',e=>{const r=e.target.closest('[data-pgame]');if(!r)return;ac();sfx.found();
+  const id=r.dataset.pgame;$('#mpanel').hidden=true;if(!state.started){state.started=true;musicPlay();}
+  openMaths(EGAMES[id]?'english':SGAMES[id]?'science':'maths');startMaths(id);});
 
 /* =====================================================================
    DRESS UP: choose colours and hats for Amelia, Mum and Dad
