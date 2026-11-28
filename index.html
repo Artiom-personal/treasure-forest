@@ -403,6 +403,13 @@ button.mrep:active{background:#fff0f4}
 .drow{display:grid;grid-template-columns:calc(var(--u)*10.5) 1fr;align-items:center;gap:calc(var(--u)*.8)}
 .drow b{font:700 calc(var(--u)*1.7)/1 var(--display);color:var(--ink);white-space:nowrap}
 .dsw{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.5)}
+.rbwrap{display:flex;align-items:center;gap:calc(var(--u)*1);min-width:0}
+.rainbow{-webkit-appearance:none;appearance:none;flex:1;min-width:0;height:calc(var(--u)*2.6);border-radius:999px;margin:calc(var(--u)*1) 0;cursor:pointer;
+  box-shadow:inset 0 0 0 calc(var(--u)*.2) rgba(0,0,0,.12)}
+.rainbow::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:calc(var(--u)*4.4);height:calc(var(--u)*4.4);border-radius:50%;background:var(--c);
+  border:calc(var(--u)*.55) solid #fff;box-shadow:0 0 0 calc(var(--u)*.25) var(--ink),0 calc(var(--u)*.3) calc(var(--u)*.6) rgba(0,0,0,.3)}
+.rainbow::-moz-range-thumb{width:calc(var(--u)*4.4);height:calc(var(--u)*4.4);border-radius:50%;background:var(--c);border:calc(var(--u)*.55) solid #fff;box-shadow:0 0 0 calc(var(--u)*.25) var(--ink)}
+.rbdot{width:calc(var(--u)*3.4);height:calc(var(--u)*3.4);border-radius:50%;flex:none;box-shadow:0 0 0 calc(var(--u)*.25) #d8ccb6}
 .dsc{width:calc(var(--u)*3.9);height:calc(var(--u)*3.9);border-radius:50%;border:calc(var(--u)*.35) solid #fff;box-shadow:0 0 0 calc(var(--u)*.2) #d8ccb6;cursor:pointer;padding:0}
 .dsc.on{box-shadow:0 0 0 calc(var(--u)*.45) var(--berry);transform:scale(1.12)}
 .dopts .btnrow{margin-top:calc(var(--u)*.6)}
@@ -2620,9 +2627,23 @@ let dressWho='amelia',dressFrom='start';
 function openDress(from){dressFrom=from;lensClose();cancelIntro();clearTimeout(state.idle);clearBubbles();clearCall();state.locked=true;state.busy=false;
   chest.hidden=true;dim.hidden=true;panel.hidden=true;$('#mapPanel').hidden=true;stage.classList.add('onmap');renderDress();$('#dressPanel').hidden=false;}
 function closeDress(){$('#dressPanel').hidden=true;if(dressFrom==='map')showMap(mapWorld);else{stage.classList.remove('onmap');showStart();}}
+/* rainbow colour sliders: clothes run red → pink, then white, grey, black; hair runs natural shades, then fun colours */
+const RAINBOW={clothes:['#ff3b3b','#ff8c1a','#ffd21a','#4cd137','#1ec8c8','#3b82ff','#8e5bd6','#ff5fa8','#ffffff','#9a9aa4','#2a2a3a'],
+  hair:['#f7e2a0','#f0c65a','#d98a3a','#a3441c','#6b3a1e','#3a2416','#1f1a18','#ff8fb1','#8e5bd6','#3fa0e0','#4cd137']};
+const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+function colourAt(stops,t){t=Math.max(0,Math.min(1,t));const f=t*(stops.length-1),i=Math.min(stops.length-2,Math.floor(f)),r=f-i,a=hx(stops[i]),b=hx(stops[i+1]);
+  return '#'+a.map((v,j)=>Math.round(v+(b[j]-v)*r).toString(16).padStart(2,'0')).join('');}
+function nearestT(stops,c){if(!c||c[0]!=='#'||c.length!==7)return 0;const x=hx(c);let best=0,bd=1e9;
+  for(let s=0;s<=200;s++){const y=hx(colourAt(stops,s/200)),d=(x[0]-y[0])**2+(x[1]-y[1])**2+(x[2]-y[2])**2;if(d<bd){bd=d;best=s/200;}}return best;}
+$('#dresscard').addEventListener('input',e=>{const r=e.target.closest('[data-rb]');if(!r)return;const k=r.dataset.rb,t=+r.value/1000,c=colourAt(RAINBOW[k==='hair'?'hair':'clothes'],t);
+  const d=(DRESS[dressWho]=DRESS[dressWho]||{});d[k]=c;d[k+'T']=t;r.style.setProperty('--c',c);const dot=r.parentNode.querySelector('.rbdot');if(dot)dot.style.background=c;
+  applyLooks();const body=$('#dresscard .dstage .body');if(body)body.innerHTML=PEOPLE[dressWho].svg;});
+$('#dresscard').addEventListener('change',e=>{if(!e.target.closest('[data-rb]'))return;saveDress();sfx.ding();});
 function renderDress(){
   const w=dressWho,p=PEOPLE[w],h=30*p.H/300,out=outfitOf(w);
-  const row=(k,label)=>`<div class="drow"><b>${label}</b><div class="dsw">${SWATCH[k].map(c=>`<button class="dsc${current(w,k)===c?' on':''}" data-k="${k}" data-c="${c}" style="background:${c}" aria-label="${label} colour"></button>`).join('')}</div></div>`;
+  const row=(k,label)=>{const stops=RAINBOW[k==='hair'?'hair':'clothes'],c=current(w,k),t=(DRESS[w]||{})[k+'T'];const pos=t!=null?t:nearestT(stops,c);
+    return `<div class="drow"><b>${label}</b><div class="rbwrap"><input type="range" class="rainbow" id="rb-${k}" data-rb="${k}" min="0" max="1000" value="${Math.round(pos*1000)}"
+      style="--c:${c};background:linear-gradient(90deg,${stops.join(',')})" aria-label="${label} colour"><span class="rbdot" style="background:${c}"></span></div></div>`;};
   $('#dresscard').innerHTML=`<div class="mhead"><button class="marrow" data-dback aria-label="Back">◀</button>
     <div class="mtitle"><i>👗</i><b>Dress Up</b><span>Choose clothes for everyone</span></div><span class="mspacer"></span></div>
     <div class="dwrap"><div class="dprev"><div class="dwho">${['amelia','mum','dad'].map(x=>`<button class="${x===w?'on':''}" data-dwho="${x}">${PEOPLE[x].name}</button>`).join('')}</div>
@@ -2640,10 +2661,10 @@ function renderDress(){
       <div class="btnrow"><button class="big alt" data-dreset>Reset ${p.name}</button><button class="big" data-dback>Done</button></div></div></div>`;}
 $('#dresscard').addEventListener('click',e=>{
   const t=e.target.closest('[data-dwho]');if(t){sfx.tap();dressWho=t.dataset.dwho;renderDress();say(dressWho,rnd(["Let's pick something nice!","What shall I wear?"]));return;}
-  const of=e.target.closest('[data-outfit]');if(of){sfx.found();const d=(DRESS[dressWho]=DRESS[dressWho]||{});if(d.outfit!==of.dataset.outfit){d.outfit=of.dataset.outfit;delete d.bottom;}
+  const of=e.target.closest('[data-outfit]');if(of){sfx.found();const d=(DRESS[dressWho]=DRESS[dressWho]||{});if(d.outfit!==of.dataset.outfit){d.outfit=of.dataset.outfit;delete d.bottom;delete d.bottomT;}
     saveDress();applyLooks();renderDress();speak(rnd(['Ooh, I like it!','How do I look?','Ta-da!']),PEOPLE[dressWho].pitch,dressWho);return;}
   const pt=e.target.closest('[data-pattern]');if(pt){sfx.ding();(DRESS[dressWho]=DRESS[dressWho]||{}).pattern=pt.dataset.pattern;saveDress();applyLooks();renderDress();return;}
-  const st=e.target.closest('[data-style]');if(st){sfx.ding();const d=(DRESS[dressWho]=DRESS[dressWho]||{});if(d.style!==st.dataset.style){d.style=st.dataset.style;delete d.bottom;}
+  const st=e.target.closest('[data-style]');if(st){sfx.ding();const d=(DRESS[dressWho]=DRESS[dressWho]||{});if(d.style!==st.dataset.style){d.style=st.dataset.style;delete d.bottom;delete d.bottomT;}
     saveDress();applyLooks();renderDress();return;}
   const c=e.target.closest('[data-k]');if(c){sfx.ding();(DRESS[dressWho]=DRESS[dressWho]||{})[c.dataset.k]=c.dataset.c;saveDress();applyLooks();renderDress();return;}
   const h=e.target.closest('[data-hat]');
