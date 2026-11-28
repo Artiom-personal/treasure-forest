@@ -271,7 +271,22 @@ button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
 .mstrip{height:calc(var(--u)*7)!important}
 .mmain{gap:calc(var(--u)*1.2)!important}
 .mbtn{height:calc(var(--u)*8.5)!important}
-.startbtns .big{font-size:calc(var(--u)*2.6);padding:.5em 1.3em}
+.startbtns .big{font-size:calc(var(--u)*2.4);padding:.5em 1em}
+.big.eng{background:#2f9a6a;box-shadow:0 .18em 0 #1f7a4e}
+.marrow.swap{background:#fff;border:calc(var(--u)*.3) solid #e8dcc6;box-shadow:none;font-family:var(--emoji);font-size:calc(var(--u)*2.8)}
+.mq.eng{font-size:calc(var(--u)*3.6)}
+.mq.eng .qsmall{font-size:calc(var(--u)*2.6)}
+.mq .sent{display:block;background:#fff;border:calc(var(--u)*.3) solid #e8dcc6;border-radius:calc(var(--u)*1);padding:.3em .6em}
+.pword{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*2)}
+.pemoji{font-family:var(--emoji);font-size:calc(var(--u)*8);line-height:1}
+.pletters{font:700 calc(var(--u)*6.5)/1 var(--display);letter-spacing:.06em}
+.gap{display:inline-block;min-width:.8em;border-bottom:calc(var(--u)*.6) solid var(--sun);color:#d4a017;text-align:center}
+.mq.story{font-size:calc(var(--u)*2.6)}
+.storybox{background:#fffaf0;border:calc(var(--u)*.3) solid #e2c98a;border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*1) calc(var(--u)*1.4);
+  font:600 calc(var(--u)*2.3)/1.45 var(--body);text-align:left;max-width:calc(var(--u)*56);position:relative}
+.replay{border:0;background:var(--sun);border-radius:50%;width:calc(var(--u)*4);height:calc(var(--u)*4);font-family:var(--emoji);font-size:calc(var(--u)*2);cursor:pointer;vertical-align:middle}
+.mbtn.t-word{background:linear-gradient(#4fc3a1,#2f9a7a);font-size:calc(var(--u)*2.8);min-width:calc(var(--u)*14);padding:0 .7em;text-transform:none}
+.mbtn.t-word small{font-size:calc(var(--u)*1.2)}
 .mq .hblocks{margin:0 auto calc(var(--u)*.6)}
 .qsmall{font:700 calc(var(--u)*3.1)/1.2 var(--display);margin-top:calc(var(--u)*.6)}
 .coins{display:flex;flex-wrap:wrap;gap:calc(var(--u)*1);justify-content:center;align-items:center}
@@ -717,7 +732,7 @@ function renderSound(){
   <h2 class="sech">Sound</h2><div class="vols set">${slider('music','🎵','Music')}${slider('voice','🗣️','Voices')}${slider('fx','✨','Sound effects')}</div>
   <h2 class="sech">Voices</h2>${voicePicker()}
   <h2 class="sech">Animals</h2><div class="vols set">${aslider('count','🐇','How many',0,5,ANIM_COUNT)}${aslider('speed','🐢','Speed',1,5,ANIM_SPEED)}</div>
-  <h2 class="sech">Maths progress</h2>${mathsReport()}
+  <h2 class="sech">Maths and English progress</h2>${mathsReport()}
   <a class="wabtn" href="${waLink()}" target="_blank" rel="noopener">📤 Send report on WhatsApp</a>
   <h2 class="sech">👪 Parent controls</h2>
   <div class="lvset"><button class="mopt${PARENT.hunt?' on':''}" data-par="hunt"><i>🗺️</i><span>Treasure hunt<small>${PARENT.hunt?'On':'Off: only maths shows'}</small></span></button>
@@ -1737,10 +1752,11 @@ function showStart(){
   card.innerHTML=`<h1><em>Amelia's</em>Treasure Forest</h1>
   <p>Help Amelia, Mum and Dad find the hidden treasure!</p>
   <div class="family">${mini('dad','wave','Reaches high and lifts rocks')}${mini('mum','','Checks the water with her net')}${mini('amelia','hop','Fits in tiny places')}</div>
-  <div class="startbtns">${PARENT.hunt?'<button class="big" id="play">Play</button>':''}<button class="big math" id="mathgo">🧮 Maths</button>${PARENT.dress?'<button class="big dress" id="dressgo">👗 Dress up</button>':''}</div>`;
+  <div class="startbtns">${PARENT.hunt?'<button class="big" id="play">Play</button>':''}<button class="big math" id="mathgo">🧮 Maths</button><button class="big eng" id="enggo">📚 English</button>${PARENT.dress?'<button class="big dress" id="dressgo">👗 Dress up</button>':''}</div>`;
   panel.hidden=false;
   if($('#play'))$('#play').onclick=()=>{ac();sfx.found();state.started=true;musicPlay();showMap(firstOpenWorld());};
-  $('#mathgo').onclick=()=>{ac();sfx.found();state.started=true;musicPlay();mapWorld=firstOpenWorld();openMaths();};
+  $('#mathgo').onclick=()=>{ac();sfx.found();state.started=true;musicPlay();mapWorld=firstOpenWorld();openMaths('maths');};
+  $('#enggo').onclick=()=>{ac();sfx.found();state.started=true;musicPlay();mapWorld=firstOpenWorld();openMaths('english');};
   if($('#dressgo'))$('#dressgo').onclick=()=>{ac();sfx.found();if(!state.started){state.started=true;musicPlay();}openDress('start');};
 }
 function showDone(){
@@ -1783,7 +1799,7 @@ function renderMap(){
     <div class="mtitle"><i>${Wd.icon}</i><b>${Wd.name}</b><span>${Wd.soon?'Coming soon':done+' of '+idx.length+' done'}</span></div>
     <button class="marrow" data-mw="1"${mapWorld<WORLDS.length-1?'':' disabled'} aria-label="Next world">▶</button></div>
     <div class="mpath" style="background:${Wd.map}">${deco}<svg class="route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M10 68 C20 68 20 32 29 32 S40 66 50 66 S62 30 71 30 S82 64 90 64" stroke="#fff" stroke-width="7" stroke-dasharray="3 14" stroke-linecap="round" fill="none" vector-effect="non-scaling-stroke"/></svg>${nodes}</div>
-    <div class="mdots">${WORLDS.map((w,k)=>`<button class="${k===mapWorld?'on':''}" data-mwgo="${k}" aria-label="${w.name}">${w.icon}</button>`).join('')}<button class="roomb" data-room>🏆 Treasure Room</button><button class="roomb" data-maths>🧮 Maths</button>${PARENT.dress?'<button class="roomb" data-dress>👗 Dress up</button>':''}</div>`;
+    <div class="mdots">${WORLDS.map((w,k)=>`<button class="${k===mapWorld?'on':''}" data-mwgo="${k}" aria-label="${w.name}">${w.icon}</button>`).join('')}<button class="roomb" data-room>🏆 Treasure Room</button><button class="roomb" data-maths>🧮 Maths</button><button class="roomb" data-english>📚 English</button>${PARENT.dress?'<button class="roomb" data-dress>👗 Dress up</button>':''}</div>`;
 }
 function renderRoom(){
   let total=0,got=0;
@@ -1798,7 +1814,8 @@ $('#mapcard').addEventListener('click',e=>{
   const a=e.target.closest('[data-mw]');if(a){if(a.disabled)return;sfx.tap();mapWorld=Math.max(0,Math.min(WORLDS.length-1,mapWorld+(+a.dataset.mw)));renderMap();return;}
   const g=e.target.closest('[data-mwgo]');if(g){sfx.tap();mapWorld=+g.dataset.mwgo;renderMap();return;}
   if(e.target.closest('[data-room]')){sfx.found();renderRoom();return;}
-  if(e.target.closest('[data-maths]')){sfx.found();openMaths();return;}
+  if(e.target.closest('[data-maths]')){sfx.found();openMaths('maths');return;}
+  if(e.target.closest('[data-english]')){sfx.found();openMaths('english');return;}
   if(e.target.closest('[data-dress]')){sfx.found();openDress('map');return;}
   if(e.target.closest('[data-back]')){sfx.tap();renderMap();}
 });
@@ -2015,6 +2032,160 @@ Object.assign(MGAMES,{
   make(){const ids=Object.keys(MGAMES).filter(k=>k!=='mixed'),id=rnd(ids),q=MGAMES[id].make(mp(id).level);q.theme=MGAMES[id].theme;return q;}}
 });
 const MSOON=[];
+
+/* =====================================================================
+   ENGLISH ADVENTURES: Year 2 (UK National Curriculum) practice games
+   ===================================================================== */
+const PH=[ // [word, picture, spelling of the sound, other spellings, level]
+ ['car','🚗','ar',['or','er'],1],['star','⭐','ar',['or','ur'],1],['shark','🦈','ar',['or','ir'],1],['tree','🌳','ee',['ea','ie'],1],['sheep','🐑','ee',['ea','e'],1],
+ ['moon','🌙','oo',['ue','ew'],1],['spoon','🥄','oo',['ue','u_e'],1],['fork','🍴','or',['ar','aw'],1],['horse','🐴','or',['ar','aw'],1],['corn','🌽','or',['ar','ur'],1],
+ ['rain','🌧️','ai',['ay','a_e'],2],['snail','🐌','ai',['ay','a_e'],2],['train','🚂','ai',['ay','a_e'],2],['crayon','🖍️','ay',['ai','a_e'],2],['snake','🐍','a_e',['ai','ay'],2],
+ ['cake','🎂','a_e',['ai','ay'],2],['leaf','🍃','ea',['ee','e_e'],2],['peach','🍑','ea',['ee','e_e'],2],['boat','⛵','oa',['ow','o_e'],2],['goat','🐐','oa',['ow','o_e'],2],
+ ['snow','❄️','ow',['oa','o_e'],2],['bone','🦴','o_e',['oa','ow'],2],['nose','👃','o_e',['oa','ow'],2],['phone','📱','o_e',['oa','ow'],2],
+ ['light','💡','igh',['ie','i_e'],3],['night','🌃','igh',['ie','i_e'],3],['pie','🥧','ie',['igh','i_e'],3],['tie','👔','ie',['igh','y'],3],['kite','🪁','i_e',['igh','ie'],3],
+ ['bike','🚲','i_e',['igh','ie'],3],['fly','🪰','y',['igh','ie'],3],['cry','😢','y',['igh','ie'],3],['blue','🔵','ue',['oo','ew'],3],['screw','🔩','ew',['oo','ue'],3],['cube','🧊','u_e',['oo','ew'],3],
+ ['mouse','🐭','ou',['ow','oo'],4],['house','🏠','ou',['ow','oa'],4],['cloud','☁️','ou',['ow','oo'],4],['cow','🐄','ow',['ou','oa'],4],['owl','🦉','ow',['ou','oo'],4],['crown','👑','ow',['ou','oa'],4],
+ ['coin','🪙','oi',['oy','oa'],4],['boy','👦','oy',['oi','ay'],4],['toy','🧸','oy',['oi','ow'],4],['nurse','👩‍⚕️','ur',['ir','er'],5],['purse','👛','ur',['ir','er'],5],['bird','🐦','ir',['ur','er'],5],
+ ['girl','👧','ir',['ur','er'],5],['shirt','👕','ir',['ur','er'],5],['paw','🐾','aw',['or','au'],5],['straw','🥤','aw',['or','au'],5]];
+const spellLabel=s=>s.replace('_','‑');
+function maskWord(w,s){if(s.includes('_')){const [v,e]=s.split('_'),i=w.indexOf(v),j=w.lastIndexOf(e);return esc(w.slice(0,i))+'<span class="gap">?</span>'+esc(w.slice(i+1,j))+'<span class="gap">?</span>'+esc(w.slice(j+1));}
+  const i=w.indexOf(s);return esc(w.slice(0,i))+'<span class="gap">?</span>'+esc(w.slice(i+s.length));}
+const CEW=[ // [word, sentence, wrong spellings, level]
+ ['door','Please shut the ___.',['dor','dore','doar'],1],['floor','Don\'t drop it on the ___.',['flor','flore','flaw'],1],['find','Can you ___ the treasure?',['fined','fynd','finde'],1],
+ ['kind','Be ___ to everyone.',['kined','kynd','kinde'],1],['gold','The crown is made of ___.',['goald','golde','gould'],1],['wild','A lion is a ___ animal.',['wilde','wyld','wiled'],1],
+ ['child','One ___ is playing.',['chiled','chyld','childe'],1],['half','I ate ___ the cake.',['haff','harf','hafl'],1],['after','We play ___ lunch.',['arfter','aftre','afta'],1],
+ ['every','I read ___ day.',['evry','evere','everey'],1],['water','Fish swim in the ___.',['warter','wotter','watter'],1],
+ ['could','___ you help me, please?',['cud','coud','culd'],2],['would','I ___ like a drink.',['wood','wuld','woud'],2],['should','You ___ brush your teeth.',['shud','shoud','shuld'],2],
+ ['again','Let\'s play ___!',['agen','agian','agayn'],2],['money','I saved my ___.',['muny','mony','monney'],2],['busy','The shop is very ___.',['bizzy','busey','bisy'],2],
+ ['great','That was a ___ game!',['grate','grayt','greet'],2],['eye','Close one ___.',['i','eie','ey'],2],['pretty','What a ___ dress!',['prity','pritty','prettey'],2],['whole','I ate the ___ pizza!',['hole','hoal','wole'],2],
+ ['because','I wore a coat ___ it was cold.',['becos','becuase','becaus'],3],['people','Lots of ___ came to the party.',['peple','peeple','poeple'],3],['friend','My best ___ is kind.',['frend','freind','frened'],3],
+ ['school','We walk to ___.',['skool','scool','shool'],3],['beautiful','What a ___ flower!',['butiful','beautifull','beutiful'],3],['children','The ___ are playing.',['childern','chilldren','childran'],3],
+ ['climb','Cats can ___ trees.',['clime','climbe','klimb'],3],['parents','My ___ love me.',['parrents','parants','perents'],3],['Christmas','We open presents at ___.',['Chrismas','Cristmas','Christmus'],3]];
+const SUF=[ // [base, suffix, answer, wrong, level, rule]
+ ['cat','s','cats',['cates','catts'],1,'Most words just add s.'],['fox','es','foxes',['foxs','foxses'],1,'Words ending in x, s, sh or ch add es.'],['bus','es','buses',['buss','busses'],1,'Words ending in s add es.'],
+ ['dish','es','dishes',['dishs','dishies'],1,'Words ending in sh add es.'],['box','es','boxes',['boxs','boxxes'],1,'Words ending in x add es.'],['lunch','es','lunches',['lunchs','lunchies'],1,'Words ending in ch add es.'],
+ ['jump','ing','jumping',['jumpping','jumpeing'],2,'Just add ing.'],['play','ed','played',['plaied','playd'],2,'Just add ed.'],['bake','ing','baking',['bakeing','bakking'],2,'Words ending in e: drop the e, then add ing.'],
+ ['smile','ed','smiled',['smileed','smilled'],2,'Words ending in e: just add d.'],['hope','ing','hoping',['hopeing','hopping'],2,'Drop the e, then add ing.'],['ride','ing','riding',['rideing','ridding'],2,'Drop the e, then add ing.'],
+ ['hop','ing','hopping',['hoping','hopeing'],3,'Short vowel and one last letter? Double it!'],['run','ing','running',['runing','runeing'],3,'Short vowel and one last letter? Double it!'],['sit','ing','sitting',['siting','sitteing'],3,'Double the t!'],
+ ['big','er','bigger',['biger','bigar'],3,'Short vowel and one last letter? Double it!'],['hot','est','hottest',['hotest','hottist'],3,'Double the t, then add est.'],['pat','ed','patted',['pated','patd'],3,'Double the t, then add ed.'],
+ ['cry','ed','cried',['cryed','cride'],4,'Consonant then y? Change y to i.'],['happy','ness','happiness',['happyness','hapiness'],4,'Change y to i, then add ness.'],['baby','s','babies',['babys','babyes'],4,'Consonant then y? Change y to i and add es.'],
+ ['funny','er','funnier',['funnyer','funier'],4,'Change y to i, then add er.'],['carry','ed','carried',['carryed','caried'],4,'Change y to i, then add ed.'],
+ ['hope','ful','hopeful',['hopefull','hopful'],5,'ful has only one l.'],['care','less','careless',['carless','careles'],5,'Just add less.'],['enjoy','ment','enjoyment',['enjoiment','enjoymint'],5,'Just add ment.'],
+ ['kind','ness','kindness',['kindnes','kindniss'],5,'Just add ness.'],['slow','ly','slowly',['slowley','slowlie'],5,'Just add ly.'],['play','ful','playful',['playfull','plaiful'],5,'ful has only one l.']];
+const HOMO=[ // [sentence, answer, wrong, level]
+ ['I can ___ a rainbow.','see',['sea'],1],['We swam in the ___.','sea',['see'],1],['A ___ makes honey.','bee',['be'],1],['I will ___ good.','be',['bee'],1],
+ ['I have ___ cats.','two',['to','too'],1],['We went ___ the park.','to',['two','too'],1],['Can I come ___?','too',['to','two'],1],
+ ['The ___ is shining.','sun',['son'],2],['A prince is the king\'s ___.','son',['sun'],2],['I ___ the race!','won',['one'],2],['I have ___ dog.','one',['won'],2],
+ ['Come over ___.','here',['hear'],2],['I can ___ music.','hear',['here'],2],['The wind ___ hard.','blew',['blue'],2],['The sky is ___.','blue',['blew'],2],
+ ['The ball is over ___.','there',['their','they\'re'],3],['They put on ___ coats.','their',['there','they\'re'],3],['___ going to the zoo.','They\'re',['There','Their'],3],
+ ['A ___ rode a horse.','knight',['night'],3],['Good ___, sleep tight.','night',['knight'],3],['The ___ ate honey.','bear',['bare'],3],
+ ['I ___ a cake.','ate',['eight'],4],['I am ___ years old.','eight',['ate'],4],['Please ___ a letter.','write',['right'],4],['Turn ___ at the shop.','right',['write'],4],
+ ['I ate a juicy ___.','pear',['pair'],4],['A ___ of socks.','pair',['pear'],4],['Shh! Be very ___.','quiet',['quite'],5],['The cake is ___ big!','quite',['quiet'],5]];
+const GLOSS={see:'see 👀 = with your eyes',sea:'sea 🌊 = lots of salty water',bee:'bee 🐝 = a buzzy insect',be:'be = to be something',two:'two = the number 2',to:'to = going towards',too:'too = also, or very',
+ sun:'sun ☀️ = in the sky',son:'son 👦 = a boy in a family',won:'won 🏆 = came first',one:'one = the number 1',here:'here 📍 = this place',hear:'hear 👂 = with your ears',
+ blew:'blew 💨 = past of blow',blue:'blue 🔵 = a colour',there:'there = a place',their:'their = belongs to them',"they're":"they're = they are",knight:'knight 🛡️ = rides a horse',night:'night 🌙 = when it\'s dark',
+ bear:'bear 🐻 = an animal',bare:'bare = with nothing on',ate:'ate = past of eat',eight:'eight = the number 8',write:'write ✏️ = with a pencil',right:'right 👉 = a direction, or correct',
+ pear:'pear 🍐 = a fruit',pair:'pair 🧦 = two things',quiet:'quiet 🤫 = not noisy',quite:'quite = a bit, or very'};
+const GRAM=[ // [sentence, noun, verb, adjective]
+ ['The happy dog runs fast.','dog','runs','happy'],['A tiny frog jumps high.','frog','jumps','tiny'],['The red bus stops here.','bus','stops','red'],['The fluffy cat sleeps.','cat','sleeps','fluffy'],
+ ['Amelia paints a big rainbow.','rainbow','paints','big'],['The brave knight rides.','knight','rides','brave'],['A sleepy owl hoots.','owl','hoots','sleepy'],['The cold wind blows.','wind','blows','cold'],
+ ['Two little ducks swim.','ducks','swim','little'],['The shiny star twinkles.','star','twinkles','shiny'],['Dad cooks hot soup.','soup','cooks','hot'],['A noisy parrot sings.','parrot','sings','noisy']];
+const GDEF={noun:'A noun is a naming word: a person, place or thing. 🐶',verb:'A verb is a doing word. 🏃',adjective:'An adjective is a describing word. 🌈'};
+const PUNC={end:[['Where is my hat','?'],['I like apples','.'],['Can we go to the park','?'],['The cat is asleep','.'],['What time is it','?'],['We had pizza for tea','.']],
+  exclaim:[['What a big cake','!'],['Watch out','!'],['Hooray, we won','!'],['How beautiful it is','!']],
+  caps:[['On monday we went swimming.','monday',['went','swimming']],['My friend tom likes cake.','tom',['friend','likes']],['We went to london.','london',['went','to']],
+    ['Yesterday i saw a fox.','i',['saw','fox']],['Our dog is called rex.','rex',['dog','called']],['Amelia lives in england.','england',['lives','in']]],
+  short:[['do not',"don't",['dont',"do'nt"]],['can not',"can't",['cant',"ca'nt"]],['I am',"I'm",['Im',"Ia'm"]],['it is',"it's",['its',"i'ts"]],['did not',"didn't",['didnt',"did'nt"]],['you are',"you're",['your','youre']],['we will',"we'll",['well',"we'il"]]],
+  owner:[['The toy belongs to Amelia.','Amelia',"Amelia's",['Amelias',"Amelia,s"]],['The bone belongs to the dog.','the dog',"the dog's",['the dogs',"the dog,s"]],['The car belongs to Dad.','Dad',"Dad's",['Dads',"Dad,s"]]],
+  list:[['I like apples ___ pears and plums.',','],['We need eggs ___ milk and bread.',','],['I saw a cat ___ a dog and a fox.',',']]};
+const JOIN=[ // [sentence, answer, wrong, level, hint]
+ ['I like cats ___ dogs.','and',['but','or'],1,'and adds more.'],['I wanted to play ___ it rained.','but',['and','or'],1,'but shows something different happened.'],['Do you want milk ___ juice?','or',['and','but'],1,'or gives a choice.'],
+ ['I ran fast ___ I still missed the bus.','but',['and','or'],1,'but shows a surprise.'],['I am happy ___ it is my birthday.','because',['but','or'],2,'because tells us why.'],
+ ['I will play ___ I finish my tea.','when',['because','or'],2,'when tells us the time.'],['You can come ___ you want to.','if',['but','and'],2,'if means maybe.'],['I have a hat ___ keeps me warm.','that',['but','if'],2,'that tells us more about the hat.'],
+ ['Yesterday I ___ to the park.','went',['go','goed'],3,'Yesterday means the past: go becomes went.'],['Yesterday we ___ football.','played',['play','plaied'],3,'Past tense: add ed.'],['Last week Dad ___ a cake.','made',['make','maked'],3,'Past tense of make is made.'],
+ ['I ___ a fox in the garden yesterday.','saw',['see','seed'],3,'Past tense of see is saw.'],['Yesterday Amelia ___ a fish.','caught',['catched','catch'],3,'Past tense of catch is caught.'],
+ ['Look! The birds ___ singing.','are',['is','am'],4,'Lots of birds: are.'],['Right now I am ___ a book.','reading',['read','readed'],4,'am + ing: happening now.'],['Mum ___ cooking tea now.','is',['are','am'],4,'One person: is.']];
+const STORIES=[
+ {t:'Amelia and Dad went to the beach. They built a big sandcastle. A crab came out of the sand! Amelia laughed and said hello.',
+  q:[['Where did they go?','the beach',['the park','school'],0],['What came out of the sand?','a crab',['a fish','a dog'],2],['How did Amelia feel?','happy',['sad','cross'],3]]},
+ {t:'Mum made pancakes for breakfast. Amelia put strawberries on top. Dad wanted three pancakes because he was very hungry.',
+  q:[['What did Mum make?','pancakes',['a cake','soup'],0],['What did Amelia put on top?','strawberries',['jam','cheese'],1],['Why did Dad want three?','he was very hungry',['he was sleepy','he was cold'],2]]},
+ {t:'It was snowing outside. Amelia put on her hat, coat and boots. She made a snowman with a carrot nose.',
+  q:[['What was the weather like?','snowy',['sunny','windy'],0],['What did Amelia make?','a snowman',['a sandcastle','a kite'],2],['What was the nose made of?','a carrot',['a stick','a stone'],2]]},
+ {t:'Amelia lost her teddy bear. First she looked under her bed. Then she looked in the garden. At last she found him in the washing basket!',
+  q:[['Where was teddy?','in the washing basket',['under the bed','in the garden'],3],['Where did she look first?','under her bed',['in the garden','in the car'],1]]},
+ {t:'On Saturday the family went to the zoo. They saw tall giraffes and noisy monkeys. Amelia\'s favourite animal was the penguin.',
+  q:[['When did they go to the zoo?','on Saturday',['on Monday','on Friday'],0],['What was Amelia\'s favourite animal?','the penguin',['the giraffe','the monkey'],2],['Which animals were noisy?','the monkeys',['the giraffes','the penguins'],1]]},
+ {t:'Dad planted some seeds in the garden. Amelia watered them every day. After two weeks, tall sunflowers grew.',
+  q:[['Who watered the seeds?','Amelia',['Dad','Mum'],1],['What grew?','sunflowers',['apples','carrots'],2],['How long did they take to grow?','two weeks',['two days','one year'],2]]},
+ {t:'It was Mum\'s birthday. Amelia made her a card with a rainbow on it. Mum smiled and gave Amelia a big hug.',
+  q:[['Whose birthday was it?','Mum\'s',['Dad\'s','Amelia\'s'],0],['What was on the card?','a rainbow',['a cat','a star'],1],['What did Mum do?','smiled and hugged Amelia',['cried','went to sleep'],2]]},
+ {t:'Amelia\'s tooth was wobbly. At lunch it fell out! That night she put it under her pillow for the tooth fairy.',
+  q:[['When did the tooth fall out?','at lunch',['at breakfast','at bedtime'],1],['Where did she put the tooth?','under her pillow',['in a box','in her shoe'],2],['Who was it for?','the tooth fairy',['Dad','her teacher'],2]]}];
+const pick=(arr,L,lvIdx)=>{const ok=arr.filter(x=>x[lvIdx]<=L),top=ok.filter(x=>x[lvIdx]>=L-1);return rnd(top.length?top:ok.length?ok:arr);};
+const EGAMES={
+ sounds:{name:'Sound Bubbles',icon:'🔤',topic:'Phonics: spelling the sounds',who:'amelia',theme:'bubble',btn:'word',
+  intro:"Let's spell the sounds! Look at the picture and find the missing letters.",
+  make(L){const [w,e,s,alt]=pick(PH,L,4),opts=choicesS(s,alt,L<=2?3:3),ex=PH.filter(p=>p[2]===s&&p[0]!==w);
+    return {cls:'eng',show:`<div class="pword"><span class="pemoji">${e}</span><span class="pletters" data-reveal>${maskWord(w,s)}</span></div><div class="qsmall">Which letters make the sound?</div>`,
+      say:`${w}. Which letters make the sound in ${w}?`,ans:s,opts,labels:Object.fromEntries(opts.map(o=>[o,spellLabel(o)])),reveal:`<b>${esc(w)}</b>`,
+      hint:`<p class="hsmall">Say it slowly: <b>${esc(w)}</b>${ex.length?` · Same sound as <b>${esc(rnd(ex)[0])}</b>`:''}</p>`,hintSay:`Say it slowly: ${w}.${ex.length?' It has the same spelling as '+rnd(ex)[0]+'.':''}`};}},
+ tricky:{name:'Tricky Words',icon:'✏️',topic:'Common exception words',who:'mum',theme:'pencil',btn:'word',
+  intro:"Tricky words don't follow the rules. Listen and pick the right spelling!",
+  make(L){const [w,sen,bad]=pick(CEW,Math.min(L,3),3),opts=choicesS(w,bad,L<=1?3:4);
+    return {cls:'eng',show:`${esc(sen).replace('___',QB)}`,say:`Spell the word: ${w}. ${sen.replace('___',w)}`,ans:w,opts,
+      hint:`<p class="hsmall">${w.length} letters, starting with <b>${esc(w[0])}</b>. Look carefully at each word!</p>`,hintSay:`${w} has ${w.length} letters and starts with ${w[0]}.`};}},
+ bees:{name:'Busy Bees',icon:'🐝',topic:'Adding -s, -es, -ing, -ed, -er, -ful…',who:'dad',theme:'bee',btn:'word',
+  intro:"Help the bees add endings to words!",
+  make(L){const [b,s,a,bad,,rule]=pick(SUF,L,4),opts=choicesS(a,bad,3);
+    return {cls:'eng',show:`${esc(b)} + ${esc(s)} = ${QB}`,say:`${b} add ${s}. Which is the right spelling?`,ans:a,opts,hint:`<p class="hsmall">${esc(rule)}</p>`,hintSay:rule};}},
+ twins:{name:'Sound-alike Twins',icon:'👯',topic:'Homophones: see or sea?',who:'amelia',theme:'twins',btn:'word',
+  intro:"These words sound the same but mean different things. Pick the right twin!",
+  make(L){const [sen,a,bad]=pick(HOMO,L,3),opts=shuffle([a,...bad]),full=sen.replace('___',a);
+    return {cls:'eng',show:`${esc(sen).replace('___',QB)}`,say:`${full.replace(/[.!?]$/,'')}. Which spelling?`,ans:a,opts,
+      hint:`<p class="hsmall">${opts.map(o=>esc(GLOSS[o.toLowerCase()]||o)).join('<br>')}</p>`,hintSay:'Think about what the word means in the sentence.'};}},
+ words:{name:'Word Detective',icon:'🔍',topic:'Nouns, verbs and adjectives',who:'dad',theme:'magnify',btn:'word',
+  intro:"Be a word detective! Find the naming, doing and describing words.",
+  make(L){const [sen,n,v,a]=rnd(GRAM);
+    if(L>=5&&Math.random()<.5){const [w,k]=rnd([[n,'noun'],[v,'verb'],[a,'adjective']]);
+      return {cls:'eng',show:`Is <b>${esc(w)}</b> a noun, verb or adjective?`,say:`Is ${w} a noun, a verb, or an adjective?`,ans:k,opts:['noun','verb','adjective'],hint:`<p class="hsmall">${Object.values(GDEF).join('<br>')}</p>`,hintSay:GDEF[k]};}
+    const kind=L<=1?'noun':L===2?rnd(['noun','verb']):rnd(['noun','verb','adjective']),ans=kind==='noun'?n:kind==='verb'?v:a,opts=shuffle(L<=2?[n,v]:[n,v,a]);
+    return {cls:'eng',show:`<span class="sent">${esc(sen)}</span><div class="qsmall">Tap the <b>${kind}</b>.</div>`,say:`${sen} Which word is the ${kind}?`,ans,opts,hint:`<p class="hsmall">${GDEF[kind]}</p>`,hintSay:GDEF[kind]};}},
+ punct:{name:'Punctuation Pirates',icon:'⚓',topic:'. ? ! capital letters and apostrophes',who:'mum',theme:'anchor',btn:'word',
+  intro:"Ahoy! Help the pirates fix the punctuation!",
+  make(L){const type=L<=1?'end':L===2?rnd(['end','exclaim']):L===3?rnd(['caps','end','exclaim']):L===4?rnd(['short','caps','list']):rnd(['owner','short','list','caps']);
+    if(type==='end'||type==='exclaim'){const [s,a]=rnd(PUNC[type]);
+      return {cls:'eng',show:`${esc(s)}${QB}`,say:`Which punctuation goes at the end? ${s}`,ans:a,opts:['.','?','!'],labels:{'.':'.<small>full stop</small>','?':'?<small>question</small>','!':'!<small>wow!</small>'},
+        hint:'<p class="hsmall">. tells you something<br>? asks something<br>! shows a strong feeling</p>',hintSay:'Is it telling, asking, or showing a big feeling?'};}
+    if(type==='caps'){const [s,a,bad]=rnd(PUNC.caps);
+      return {cls:'eng',show:`<span class="sent">${esc(s)}</span><div class="qsmall">Which word needs a capital letter?</div>`,say:`${s} Which word needs a capital letter?`,ans:a,opts:shuffle([a,...bad]),
+        hint:'<p class="hsmall">Names of people, places and days, and the word I, always start with a capital letter.</p>',hintSay:'Names of people, places and days need a capital letter. So does I.'};}
+    if(type==='short'){const [f,a,bad]=rnd(PUNC.short);
+      return {cls:'eng',show:`${esc(f)} → ${QB}`,say:`What is the short way to write ${f}?`,ans:a,opts:shuffle([a,...bad]),hint:'<p class="hsmall">The apostrophe goes where the missing letters were.</p>',hintSay:'The apostrophe goes where letters are missing.'};}
+    if(type==='list'){const [s,a]=rnd(PUNC.list);
+      return {cls:'eng',show:`${esc(s).replace('___',QB)}`,say:`Which mark goes in the gap? ${s.replace('___','')}`,ans:a,opts:[',','.','?'],labels:{',':',<small>comma</small>','.':'.<small>full stop</small>','?':'?<small>question</small>'},
+        hint:'<p class="hsmall">Use commas between things in a list.</p>',hintSay:'In a list, we use commas between the things.'};}
+    const [s,o,a,bad]=rnd(PUNC.owner);
+    return {cls:'eng',show:`<span class="sent">${esc(s)}</span><div class="qsmall">It is ${QB} toy.</div>`,say:`${s} Whose is it?`,ans:a,opts:shuffle([a,...bad]),
+      hint:`<p class="hsmall">To show something belongs to someone, add <b>'s</b></p>`,hintSay:'Add apostrophe s to show who it belongs to.'};}},
+ join:{name:'Join It Up',icon:'🔗',topic:'Joining words and past tense',who:'amelia',theme:'link',btn:'word',
+  intro:"Let's join sentences and use the right words!",
+  make(L){const [sen,a,bad,,h]=pick(JOIN,L,3),opts=shuffle([a,...bad]);
+    return {cls:'eng',show:`${esc(sen).replace('___',QB)}`,say:`${sen.replace('___','blank')} Which word fits?`,ans:a,opts,hint:`<p class="hsmall">${esc(h)}</p>`,hintSay:h};}},
+ story:{name:'Story Time',icon:'📖',topic:'Reading and understanding',who:'mum',theme:'book',btn:'word',
+  intro:"Story time! Listen to the story, then answer the question.",
+  make(L){const st=rnd(STORIES),[q,a,bad,si]=rnd(st.q),sents=st.t.match(/[^.!?]+[.!?]+/g)||[st.t];
+    return {cls:'story',show:`<div class="storybox">${esc(st.t)} <button class="replay" data-replay aria-label="Read the story again">🔊</button></div><div class="qsmall">${esc(q)}</div>`,say:`${st.t} ${q}`,bub:q,ans:a,opts:shuffle([a,...bad]),
+      hint:`<p class="hsmall">Look here: <b>${esc((sents[si]||'').trim())}</b></p>`,hintSay:`Listen again: ${(sents[si]||'').trim()}`};}},
+ emixed:{name:'Mixed Challenge',icon:'🌟',topic:'A bit of everything',who:'dad',theme:'mixed',btn:'word',
+  intro:"An English mixed challenge! You can do it!",
+  make(){const ids=Object.keys(EGAMES).filter(k=>k!=='emixed'),id=rnd(ids);return EGAMES[id].make(mp(id).level);}}
+};
+Object.assign(START_LEVEL,{sounds:2,tricky:1,bees:1,twins:1,words:1,punct:1,join:1,story:1,emixed:1});
+const ESTRIPS=({bubble:['linear-gradient(#e6f4ff,#c4e4ff)','🔵🟣🟢🟡🟠🔴🔵🟣'],pencil:['linear-gradient(#fff6d6,#ffe9a8)','✏️✏️✏️✏️✏️✏️✏️✏️'],bee:['linear-gradient(#fff6c8,#ffe27a)','🐝🌼🐝🌼🐝🌼🐝🌼'],
+  twins:['linear-gradient(#ffe3ec,#ffd0e0)','🧦🧦🧦🧦🧦🧦🧦🧦'],magnify:['linear-gradient(#efe6ff,#d6c4ff)','🔍🔍🔍🔍🔍🔍🔍🔍'],anchor:['linear-gradient(#d8f0ff,#a8d8ff)','⚓🏴‍☠️⚓🏴‍☠️⚓🏴‍☠️⚓🏴‍☠️'],
+  link:['linear-gradient(#e3f7d6,#bfe8a8)','🔗🔗🔗🔗🔗🔗🔗🔗'],book:['linear-gradient(#fff3d6,#ffd98a)','📖📚📖📚📖📚📖📚']});
+const GAME=id=>MGAMES[id]||EGAMES[id];
 const STRIPS={block:['linear-gradient(#d8f0ff,#a8d8ff)','🧱🧱🧱🧱🧱🧱🧱🧱'],coin:['linear-gradient(#fff3d6,#ffd98a)','🍎🍌🥕🧀🍞🥛🍓🥚'],clock:['linear-gradient(#ffe3ec,#ffd0e0)','🌅🥣🎒🏫🍎⚽🛁🌙'],
   slice:['linear-gradient(#e3f7d6,#bfe8a8)','🧺🍓🥪🧃🍰🍇🧁🍌'],gem:['linear-gradient(#efe6ff,#d6c4ff)','🔷🔶🟣🟢🔺⭐💗🟦'],mixed:['linear-gradient(#fff6c8,#ffe27a)','🌟🌟🌟🌟🌟🌟🌟🌟']};
 const STICKERS=['🦄','🐬','🦋','🌈','🚀','🐼','🦊','🐢','🌻','🍦','🎈','🐙','🦁','🐝','🌟','🍓','🐧','🦕','🎨','🧁','🐞','🦜','🍉','🏆'];
@@ -2022,26 +2193,28 @@ const PRAISE={amelia:['Yes! Well done!','Brilliant!','You got it!','Super!'],mum
 
 /* ---- maths screens ---- */
 const MS={};
-function openMaths(){
-  cancelIntro();clearTimeout(state.idle);clearBubbles();clearCall();state.locked=true;state.busy=false;
-  chest.hidden=true;dim.hidden=true;panel.hidden=true;$('#mapPanel').hidden=true;stage.classList.add('onmap');
-  renderHub();$('#mathPanel').hidden=false;
+function openMaths(subject){
+  cancelIntro();clearTimeout(state.idle);clearBubbles();clearCall();state.locked=true;state.busy=false;lensClose();
+  chest.hidden=true;dim.hidden=true;panel.hidden=true;$('#mapPanel').hidden=true;$('#dressPanel').hidden=true;stage.classList.add('onmap');
+  MS.subject=subject||'maths';renderHub(MS.subject);$('#mathPanel').hidden=false;
 }
 function closeMaths(){$('#mathPanel').hidden=true;try{speechSynthesis.cancel();}catch(e){}
   if(PARENT.hunt)showMap(mapWorld);else{stage.classList.remove('onmap');showStart();}}
-function renderHub(){
-  const tiles=Object.entries(MGAMES).map(([id,g])=>{const p=mp(id);
+function renderHub(subject){
+  subject=subject||MS.subject||'maths';MS.subject=subject;const eng=subject==='english',SET=eng?EGAMES:MGAMES;
+  const tiles=Object.entries(SET).map(([id,g])=>{const p=mp(id);
     return `<button class="mtile" data-mg="${id}"><i>${g.icon}</i><b>${g.name}</b><small>${g.topic}</small><span class="mlv">Level ${p.level} of 5 ${p.best?'· '+'⭐'.repeat(p.best):''}</span></button>`;}).join('')
    +MSOON.map(([i,n,t])=>`<div class="mtile soon"><i>${i}</i><b>${n}</b><small>${t}</small><span class="mlv">Coming soon</span></div>`).join('');
   $('#mathcard').innerHTML=`<div class="mhead"><button class="marrow" data-mback aria-label="Back to the map">◀</button>
-    <div class="mtitle"><i>🧮</i><b>Maths Adventures</b><span>Year 2 practice · ${MPROG._stickers.length} stickers</span></div><span class="mspacer"></span></div>
+    <div class="mtitle"><i>${eng?'📚':'🧮'}</i><b>${eng?'English':'Maths'} Adventures</b><span>Year 2 practice · ${MPROG._stickers.length} stickers</span></div>
+    <button class="marrow swap" data-subject="${eng?'maths':'english'}" aria-label="Switch to ${eng?'maths':'English'}">${eng?'🧮':'📚'}</button></div>
     <div class="mgrid">${tiles}</div>`;
 }
 function startMaths(id){
-  const g=MGAMES[id];Object.assign(MS,{id,g,n:0,first:0,tries:0,level:mp(id).level,q:null,lock:false});
+  const g=GAME(id);MS.subject=EGAMES[id]?'english':'maths';Object.assign(MS,{id,g,n:0,first:0,tries:0,level:mp(id).level,q:null,lock:false});
   renderGame();mSay(g.who,g.intro);setTimeout(nextQ,1200);
 }
-function mSay(who,text){const b=$('#mathcard .mbub');if(b){b.textContent=text;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');}speak(text,PEOPLE[who].pitch,who);}
+function mSay(who,text,bub){const b=$('#mathcard .mbub');if(b){b.textContent=bub||text;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');}speak(text,PEOPLE[who].pitch,who);}
 function stripHTML(){
   const n=MS.n,g=MS.g;
   if(g.theme==='plank'){let s=`<svg viewBox="0 0 800 120" class="mstrip-svg" preserveAspectRatio="none"><rect y="60" width="800" height="60" fill="#5fb1e3"/><path d="M0 76 q20 -6 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" stroke="#d6f0ff" stroke-width="3" fill="none"/>
@@ -2050,7 +2223,8 @@ function stripHTML(){
     return s+`<text x="60" y="34" text-anchor="middle" font-size="30">${n>=8?'':'👨‍👩‍👧'}</text><text x="740" y="34" text-anchor="middle" font-size="30">${n>=8?'👨‍👩‍👧':'🏰'}</text></svg>`;}
   if(g.theme==='stone')return `<div class="mpond">${Array.from({length:9},(_,i)=>`<span class="pad${i<=n?' done':''}" style="left:${4+i*11.5}%"></span>`).join('')}<span class="frog" style="left:${4+Math.min(n,8)*11.5}%">🐸</span><span class="pgoal">🏝️</span></div>`;
   if(g.theme==='chest')return `<div class="mgems">${Array.from({length:8},(_,i)=>`<span class="${i<n?'on':''}${i===n-1?' new':''}">💎</span>`).join('')}</div>`;
-  if(STRIPS[g.theme]){const [bg,items]=STRIPS[g.theme];return `<div class="mgen" style="background:${bg}">${[...items].filter(c=>c.trim()).slice(0,8).map((e,i)=>`<span class="${i<n?'on':''}${i===n-1?' new':''}">${e}</span>`).join('')}</div>`;}
+  const SP=STRIPS[g.theme]||ESTRIPS[g.theme];
+  if(SP){const [bg,items]=SP;return `<div class="mgen" style="background:${bg}">${[...items].filter(c=>c.trim()).slice(0,8).map((e,i)=>`<span class="${i<n?'on':''}${i===n-1?' new':''}">${e}</span>`).join('')}</div>`;}
   return `<div class="mcroc"><span class="croc">🐊</span>${Array.from({length:8},(_,i)=>`<span class="fish${i<n?' on':''}">🐟</span>`).join('')}</div>`;
 }
 function renderGame(){
@@ -2064,15 +2238,16 @@ function renderGame(){
 function nextQ(){
   if(MS.n>=8)return endMaths();
   const q=MS.q=MS.g.make(MS.level);MS.tries=0;MS.lock=false;
-  $('#mq').innerHTML=q.show;$('#mqn').textContent=MS.n+1;$('#mhint').hidden=true;
-  $('#mans').innerHTML=q.opts.map(v=>`<button class="mbtn t-${q.theme||MS.g.theme}" data-v="${esc(String(v))}">${q.labels&&q.labels[v]?q.labels[v]:v}</button>`).join('');
-  mSay(MS.g.who,q.say);
+  $('#mq').className='mq '+(q.cls||'');$('#mq').innerHTML=q.show;$('#mqn').textContent=MS.n+1;$('#mhint').hidden=true;
+  $('#mans').innerHTML=q.opts.map(v=>`<button class="mbtn t-${q.theme||MS.g.btn||MS.g.theme}" data-v="${esc(String(v))}">${q.labels&&q.labels[v]?q.labels[v]:esc(String(v))}</button>`).join('');
+  mSay(MS.g.who,q.say,q.bub);
 }
 async function mAnswer(btn){
   if(MS.lock||btn.disabled)return;const q=MS.q,v=btn.dataset.v;ac();
   if(String(q.ans)===v){
     MS.lock=true;if(!MS.tries)MS.first++;MS.n++;sfx.found();btn.classList.add('right');
     const box=$('#mq .qbox');if(box){box.innerHTML=(q.boxLabels&&q.boxLabels[v])||esc(v);box.classList.add('done');}
+    const rv=$('#mq [data-reveal]');if(rv&&q.reveal)rv.innerHTML=q.reveal;
     if(MS.g.theme==='sign'&&q.big){$('#mq').innerHTML=`🐊 eats <b>${v}</b>!`;}
     $('#mathcard .mstrip').innerHTML=stripHTML();
     if(MS.g.theme==='sign'){const c=$('#mathcard .croc');if(c){c.classList.add('chomp');}}
@@ -2095,26 +2270,29 @@ function endMaths(){
     <h1>${stars===3?'Amazing!':stars===2?'Great job!':'Well done!'}</h1><p>${first} of 8 right first time. ${lvl}</p>
     <div class="msticker"><span>${st}</span><small>New sticker for your Treasure Room!</small></div>
     <div class="family">${mini('dad','cheer')}${mini('mum','cheer')}${mini('amelia','cheer')}</div>
-    <div class="btnrow"><button class="big alt" data-mhub>🧮 Maths games</button><button class="big" data-mg="${MS.id}">Play again</button></div></div>`;
+    <div class="btnrow"><button class="big alt" data-mhub>${MS.subject==='english'?'📚 English games':'🧮 Maths games'}</button><button class="big" data-mg="${MS.id}">Play again</button></div></div>`;
   speak(stars===3?'Amazing! You got a new sticker!':'Well done! You got a new sticker!',1.4,'amelia');
 }
 $('#mathcard').addEventListener('click',e=>{
   const b=e.target.closest('.mbtn');if(b){mAnswer(b);return;}
   const g=e.target.closest('[data-mg]');if(g){ac();sfx.tap();startMaths(g.dataset.mg);return;}
-  if(e.target.closest('[data-mhub]')){sfx.tap();try{speechSynthesis.cancel();}catch(err){}renderHub();return;}
+  if(e.target.closest('[data-mhub]')){sfx.tap();try{speechSynthesis.cancel();}catch(err){}renderHub(MS.subject);return;}
+  const sw=e.target.closest('[data-subject]');if(sw){sfx.found();renderHub(sw.dataset.subject);return;}
+  if(e.target.closest('[data-replay]')){sfx.tap();if(MS.q)speak(MS.q.say,PEOPLE[MS.g.who].pitch,MS.g.who);return;}
   if(e.target.closest('[data-mback]')){sfx.tap();closeMaths();}
 });
 function reportText(){
   const d=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
-  let t=`🧮 Amelia's maths report, ${d}\n`;const played=[];
-  for(const [id,g] of Object.entries(MGAMES)){const p=mp(id),pc=p.asked?Math.round(p.right/p.asked*100):0;
-    if(p.asked)played.push([g.name,pc]);
-    t+=`\n${g.icon} ${g.name} (${g.topic}): `+(p.asked?`level ${p.level} of 5, ${pc}% right first time, ${p.rounds} round${p.rounds===1?'':'s'}`:'not played yet');}
+  let t=`📝 Amelia's learning report, ${d}\n`;const played=[];
+  for(const [title,SET] of [['🧮 MATHS',MGAMES],['📚 ENGLISH',EGAMES]]){t+=`\n${title}`;
+    for(const [id,g] of Object.entries(SET)){const p=mp(id),pc=p.asked?Math.round(p.right/p.asked*100):0;
+      if(p.asked)played.push([g.name,pc]);
+      t+=`\n${g.icon} ${g.name} (${g.topic}): `+(p.asked?`level ${p.level} of 5, ${pc}% right first time, ${p.rounds} round${p.rounds===1?'':'s'}`:'not played yet');}t+='\n';}
   if(played.length>1){played.sort((a,b)=>b[1]-a[1]);t+=`\n\n💪 Strongest: ${played[0][0]}\n🎯 To practise: ${played[played.length-1][0]}`;}
   t+=`\n\n🌟 Stickers collected: ${MPROG._stickers.length}\n🗺️ Treasure hunt: ${LEVELS.filter(L=>PROG.done[L.id]).length} of ${LEVELS.length} levels finished`;
   return t;}
 function waLink(){return (window.AndroidTTS?'whatsapp://send?text=':'https://wa.me/?text=')+encodeURIComponent(reportText());}
-function mathsReport(){return Object.entries(MGAMES).map(([id,g])=>{const p=mp(id),pc=p.asked?Math.round(p.right/p.asked*100):0;
+function mathsReport(){return [MGAMES,EGAMES].map(SET=>Object.entries(SET)).flat().map(([id,g])=>{const p=mp(id),pc=p.asked?Math.round(p.right/p.asked*100):0;
   return `<div class="mrep"><span>${g.icon} ${g.name}</span><b>Level ${p.level}</b><em>${p.asked?pc+'% right first time':'not played yet'}</em><em>${p.rounds} round${p.rounds===1?'':'s'}</em></div>`;}).join('');}
 
 /* =====================================================================
@@ -2216,7 +2394,7 @@ function renderDress(){
       ${row('shoes','👟 Shoes')}${row('hair','💇 Hair')}
       <div class="drow"><b>🎩 Hat</b><div class="dsw">${HATS.map(([k,i,n,need])=>{const lock=need&&stickerCount()<need;
         return `<button class="dhat${current(w,'hat')===k?' on':''}${lock?' locked':''}" data-hat="${k}"${lock?` data-need="${need}"`:''} aria-label="${n}${lock?', locked':''}">${i}${lock?`<em>🔒${need}</em>`:need?'<em class="new">★</em>':''}</button>`;}).join('')}</div></div>
-      <p class="dnote">🌟 Win stickers in Maths to unlock special hats! You have ${stickerCount()}.</p>
+      <p class="dnote">🌟 Win stickers in Maths and English to unlock special hats! You have ${stickerCount()}.</p>
       <div class="btnrow"><button class="big alt" data-dreset>Reset ${p.name}</button><button class="big" data-dback>Done</button></div></div></div>`;}
 $('#dresscard').addEventListener('click',e=>{
   const t=e.target.closest('[data-dwho]');if(t){sfx.tap();dressWho=t.dataset.dwho;renderDress();say(dressWho,rnd(["Let's pick something nice!","What shall I wear?"]));return;}
