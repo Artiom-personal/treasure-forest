@@ -716,12 +716,24 @@ try{pickVoice();if(window.speechSynthesis)speechSynthesis.addEventListener('voic
 state.voices={amelia:'',mum:'',dad:'',teacher:''}; // teacher = one voice for all learning games ('' = each game's helper)
 try{const v=JSON.parse(localStorage.getItem('atf-voices')||'null');if(v)for(const k in state.voices)if(typeof v[k]==='string')state.voices[k]=v[k];}catch(e){}
 function allVoices(){try{return(window.speechSynthesis&&speechSynthesis.getVoices())||[];}catch(e){return[];}}
+/* Which voices are women's or men's. Android's Google voices only have codes, so these come from Google's voice list. */
+const GMAP={gba:'f',gbb:'m',gbc:'f',gbd:'m',gbg:'f',rjs:'m',iob:'f',iog:'f',iol:'m',iom:'m',sfg:'f',tpc:'f',tpd:'m',tpf:'f',afh:'f',aua:'f',aub:'m',auc:'f',aud:'m',ahp:'f',cxx:'f',ena:'f',end:'m'};
+function voiceGender(v){const m=/voice ([A-Za-z]{3})\b/.exec(v.name)||/-x-([a-z]{3})/i.exec(v.voiceURI||'');
+  if(m&&GMAP[m[1].toLowerCase()])return GMAP[m[1].toLowerCase()];
+  const n=v.name.replace(/female/i,'F');if(/female|woman/i.test(v.name)||FEMALE.test(n))return 'f';if(MALE.test(v.name))return 'm';return '';}
+const VOICE_FOR={amelia:'f',mum:'f',dad:'m'};
+const AUTO={};
+function autoVoice(g){if(AUTO[g])return AUTO[g];const en=allVoices().filter(v=>/^en/i.test(v.lang)&&voiceGender(v)===g);
+  const score=v=>(/GB/i.test(v.lang)?4:0)+(v.localService!==false?2:0)+(/online/i.test(v.name)?-1:0)+(/natural|neural|google/i.test(v.name)?1:0);
+  const best=en.sort((a,b)=>score(b)-score(a))[0]||null;if(best)AUTO[g]=best;return best;}
+/* Amelia always sounds like a girl: a woman's voice, pitched higher */
+const VPITCH={amelia:1.32,mum:1.05,dad:.95};
 function speak(text,pitch,who){if(!state.vol.voice)return;try{const s=window.speechSynthesis;if(!s)return;s.cancel();if(!VOICE)pickVoice();
   const u=new SpeechSynthesisUtterance(text.replace(/[^\p{L}\p{N}\s,.!?']/gu,''));
   const chosen=who&&state.voices[who]?allVoices().find(v=>v.name===state.voices[who]):null;
-  const vo=chosen||VOICE;
+  const vo=chosen||(VOICE_FOR[who]?autoVoice(VOICE_FOR[who]):null)||VOICE;
   if(vo){u.voice=vo;u.lang=vo.lang;}else u.lang='en-GB';
-  u.pitch=chosen?1:1+(pitch-1)*.5;u.rate=1;u.volume=.5*state.vol.voice*state.vol.voice;s.speak(u);}catch(e){}}
+  u.pitch=VPITCH[who]||(chosen?1:1+(pitch-1)*.5);u.rate=1;u.volume=.5*state.vol.voice*state.vol.voice;s.speak(u);}catch(e){}}
 function setSoundIcon(){}
 setSoundIcon();
 $('#snd').onclick=e=>{e.stopPropagation();ac();sfx.tap();MUS.view='sound';renderMusic();$('#mpanel').hidden=false;};
@@ -740,24 +752,26 @@ function voicePicker(){
   const fem=v=>FEMALE.test(v.name)&&!/\bmale\b/i.test(v.name.replace(/female/i,''));
   en=en.slice().sort((a,b)=>(fem(b)-fem(a))||a.name.localeCompare(b.name));
   if(!en.length)return `<p class="vnote">This tablet hasn't loaded its voices yet. Close and reopen Settings in a moment.</p>`;
-  const label=v=>esc(v.name.replace(/^(Microsoft|Google|Apple)\s+/,''))+(/GB/i.test(v.lang)?' 🇬🇧':/US/i.test(v.lang)?' 🇺🇸':/AU/i.test(v.lang)?' 🇦🇺':'');
-  const auto=who=>who==='teacher'?"Each game's helper":'Automatic';
+  const label=v=>{const g=voiceGender(v);return (g==='f'?'👩 ':g==='m'?'👨 ':'')+esc(v.name.replace(/^(Microsoft|Google|Apple)\s+/,'').replace(/\s*-\s*English.*$/,''))
+    +(/GB/i.test(v.lang)?' 🇬🇧':/US/i.test(v.lang)?' 🇺🇸':/AU/i.test(v.lang)?' 🇦🇺':/IN/i.test(v.lang)?' 🇮🇳':'');};
+  const auto=who=>who==='teacher'?"Each game's helper":who==='amelia'?'Automatic girl voice':who==='mum'?'Automatic woman voice':'Automatic man voice';
   const cur=who=>{const v=en.find(x=>x.name===state.voices[who]);return v?label(v):auto(who);};
+  const listFor=who=>{const want=VOICE_FOR[who];if(!want)return en;const same=en.filter(v=>voiceGender(v)===want),unk=en.filter(v=>!voiceGender(v));return same.length?same.concat(unk):en;};
   const row=who=>{const nm=who==='teacher'?'📚 Learning games':PEOPLE[who].name,open=VOPEN===who;
     let h=`<div class="vchoose${open?' open':''}"><b>${nm}</b><button class="vcur" data-vopen="${who}" aria-expanded="${open}">${cur(who)} <i>${open?'▲':'▼'}</i></button><button class="splay" data-tryv="${who}" aria-label="Hear ${nm} voice">▶</button></div>`;
-    if(open)h+=`<div class="vlist">${[{name:'',lang:''},...en].map(v=>{const on=(state.voices[who]||'')===v.name;
-      return `<div class="vopt${on?' on':''}"><button data-vset="${who}" data-vname="${esc(v.name)}"><i>${on?'✓':''}</i>${v.name?label(v):auto(who)}</button>${v.name?`<button class="splay" data-vtry="${esc(v.name)}" aria-label="Hear this voice">▶</button>`:''}</div>`;}).join('')}</div>`;
+    if(open)h+=`<div class="vlist">${[{name:'',lang:''},...listFor(who)].map(v=>{const on=(state.voices[who]||'')===v.name;
+      return `<div class="vopt${on?' on':''}"><button data-vset="${who}" data-vname="${esc(v.name)}"><i>${on?'✓':''}</i>${v.name?label(v):auto(who)}</button>${v.name?`<button class="splay" data-vtry="${esc(v.name)}" data-vwho="${who}" aria-label="Hear this voice">▶</button>`:''}</div>`;}).join('')}</div>`;
     return h;};
   return `<div class="vpick2">${row('amelia')}${row('mum')}${row('dad')}${row('teacher')}</div>`;
 }
 let VOPEN=null;
-function speakVoice(name,text){if(!state.vol.voice)return;try{const s=window.speechSynthesis;s.cancel();const u=new SpeechSynthesisUtterance(text),v=allVoices().find(x=>x.name===name);
-  if(v){u.voice=v;u.lang=v.lang;}else u.lang='en-GB';u.volume=.5*state.vol.voice*state.vol.voice;s.speak(u);}catch(e){}}
+function speakVoice(name,text,who){if(!state.vol.voice)return;try{const s=window.speechSynthesis;s.cancel();const u=new SpeechSynthesisUtterance(text),v=allVoices().find(x=>x.name===name);
+  if(v){u.voice=v;u.lang=v.lang;}else u.lang='en-GB';u.pitch=VPITCH[who]||1;u.volume=.5*state.vol.voice*state.vol.voice;s.speak(u);}catch(e){}}
 $('#mcard').addEventListener('click',e=>{
   const o=e.target.closest('[data-vopen]');if(o){sfx.tap();VOPEN=VOPEN===o.dataset.vopen?null:o.dataset.vopen;renderSound();return;}
   const st=e.target.closest('[data-vset]');if(st){const who=st.dataset.vset;state.voices[who]=st.dataset.vname;try{localStorage.setItem('atf-voices',JSON.stringify(state.voices));}catch(err){}
     sfx.ding();renderSound();if(who==='teacher')lspeak(SAMPLE.teacher,'mum');else speak(SAMPLE[who],vpitch(who),who);return;}
-  const tv=e.target.closest('[data-vtry]');if(tv){speakVoice(tv.dataset.vtry,"Hello! This is my voice.");return;}
+  const tv=e.target.closest('[data-vtry]');if(tv){const w=tv.dataset.vwho;speakVoice(tv.dataset.vtry,SAMPLE[w]||"Hello! This is my voice.",w);return;}
   const b=e.target.closest('[data-tryv]');if(!b)return;const who=b.dataset.tryv;
   if(who==='teacher')lspeak(SAMPLE.teacher,'mum');else speak(SAMPLE[who],vpitch(who),who);});
 try{if(window.speechSynthesis)speechSynthesis.addEventListener('voiceschanged',()=>{if(!$('#mpanel').hidden&&MUS.view==='sound'&&!$('#mcard select'))renderSound();});}catch(e){}
