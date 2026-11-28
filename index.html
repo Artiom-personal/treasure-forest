@@ -522,6 +522,18 @@ button.mlink{background:none;border:0;padding:0;font:inherit;color:var(--berry);
 .vols{display:flex;flex-direction:column;gap:calc(var(--u)*2);margin:calc(var(--u)*1.6) 0 calc(var(--u)*2.6);min-width:calc(var(--u)*52)}
 .sech{font:700 calc(var(--u)*1.4)/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:#a08f7c;text-align:left;margin:calc(var(--u)*1.2) 0 0}
 .vp.wide{grid-column:1/-1}
+.mopt.recopen{width:100%;margin:0 0 calc(var(--u)*1);border-color:var(--berry)}
+.recnote{font:700 calc(var(--u)*1.45)/1.4 var(--body)!important;color:#7a6a5c!important;text-align:left;margin:0 0 calc(var(--u)*.6)!important}
+.recerr{font:700 calc(var(--u)*1.45)/1.4 var(--body)!important;color:#fff!important;background:var(--berry);border-radius:calc(var(--u)*.8);padding:.5em .8em;text-align:left}
+.recrow{display:grid;grid-template-columns:1fr auto auto auto;gap:calc(var(--u)*.7);align-items:center;background:#fff;border:calc(var(--u)*.25) solid #efe4cf;
+  border-radius:calc(var(--u)*.9);padding:calc(var(--u)*.5) calc(var(--u)*.8);margin-bottom:calc(var(--u)*.5);text-align:left}
+.recrow span{font:600 calc(var(--u)*1.65)/1.25 var(--display);color:var(--ink)}
+.recrow.has{border-color:#5aa846;background:#f1fbea}.recrow.has span::after{content:" ✓";color:#2f8a4a}
+.recrow.live{border-color:var(--berry);background:#fff0f4;animation:pulse 1s ease-in-out infinite}
+.recb{font:700 calc(var(--u)*1.5)/1 var(--display);padding:.55em .9em;border-radius:999px;border:0;background:var(--berry);color:#fff;cursor:pointer;white-space:nowrap}
+.recb.stop{background:#2a2320}
+.recdel{border:0;background:#f3ece0;border-radius:50%;width:calc(var(--u)*3.4);height:calc(var(--u)*3.4);font-family:var(--emoji);font-size:calc(var(--u)*1.6);cursor:pointer}
+.recrow button:disabled{opacity:.3;cursor:default}
 .vpick2{display:flex;flex-direction:column;gap:calc(var(--u)*.7);margin:calc(var(--u)*.6) 0 calc(var(--u)*1)}
 .vchoose{display:grid;grid-template-columns:calc(var(--u)*17) 1fr auto;align-items:center;gap:calc(var(--u)*1);text-align:left}
 .vchoose b{font:700 calc(var(--u)*1.7)/1.1 var(--display);color:var(--ink)}
@@ -765,6 +777,58 @@ function voicePicker(){
   return `<div class="vpick2">${row('amelia')}${row('mum')}${row('dad')}${row('teacher')}</div>`;
 }
 let VOPEN=null;
+/* ---------- our own voices: phrases recorded on the tablet, kept only on the tablet ---------- */
+const REC_LINES=[
+ ['amelia','start',"Let's find the hidden treasure!"],['amelia','found',"Yay! I found it!"],['amelia','hint',"Ooh! I see something sparkly!"],
+ ['amelia','animal',"Hello, little friend!"],['amelia','chest',"We found them all! Look, a treasure chest!"],['amelia','hello',"I love treasure hunting!"],
+ ['amelia','right',"Yes! Well done!"],['amelia','amazing',"Amazing! I got a sticker!"],
+ ['mum','found',"Wow, look what I found!"],['mum','hello',"I've got my net!"],['mum','right',"Excellent!"],
+ ['dad','found',"Brilliant! Look what I found!"],['dad','hello',"I'm tall and strong!"],['dad','right',"Spot on!"],['dad','opened',"I opened it! Your turn, Amelia!"]];
+const REC={db:null,urls:{},err:''};let RECORDER=null,clipAudio=null;
+function recOpen(){return new Promise(res=>{try{const r=indexedDB.open('atf-rec',1);r.onupgradeneeded=()=>r.result.createObjectStore('clips');
+  r.onsuccess=()=>{REC.db=r.result;res(r.result);};r.onerror=()=>res(null);}catch(e){res(null);}});}
+async function recLoad(){await recOpen();if(!REC.db)return;try{const rq=REC.db.transaction('clips','readonly').objectStore('clips').openCursor();
+  rq.onsuccess=()=>{const c=rq.result;if(c){REC.urls[c.key]=URL.createObjectURL(c.value);c.continue();}};}catch(e){}}
+function recSave(key,blob){if(REC.urls[key])URL.revokeObjectURL(REC.urls[key]);REC.urls[key]=URL.createObjectURL(blob);try{REC.db.transaction('clips','readwrite').objectStore('clips').put(blob,key);}catch(e){}}
+function recDel(key){if(REC.urls[key])URL.revokeObjectURL(REC.urls[key]);delete REC.urls[key];try{REC.db.transaction('clips','readwrite').objectStore('clips').delete(key);}catch(e){}}
+/* play a recorded phrase if there is one; returns true when it played */
+function playClip(key){const u=REC.urls[key];if(!u||!state.vol.voice)return false;try{speechSynthesis.cancel();}catch(e){}
+  if(!clipAudio)clipAudio=new Audio();clipAudio.src=u;clipAudio.volume=Math.min(1,.4+.6*state.vol.voice);const p=clipAudio.play();if(p&&p.catch)p.catch(()=>{});return true;}
+async function startRec(key){
+  if(RECORDER)return;REC.err='';
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){REC.err='This device cannot record here. Recording works in the tablet app.';renderRec();return;}
+  try{const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});
+    musicStop();const chunks=[],mr=new MediaRecorder(stream);
+    mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data);};
+    mr.onstop=()=>{stream.getTracks().forEach(t=>t.stop());const blob=new Blob(chunks,{type:mr.mimeType||'audio/webm'});
+      if(blob.size>800)recSave(key,blob);RECORDER=null;renderRec();setTimeout(()=>{playClip(key);},150);if(state.started)setTimeout(musicPlay,2500);};
+    mr.start();RECORDER={mr,key,t:setTimeout(stopRec,6000)};renderRec();
+  }catch(e){REC.err='The microphone is not allowed. On the tablet, allow the microphone when Android asks (or in Settings → Apps → Amelia\'s Treasure Forest → Permissions).';RECORDER=null;renderRec();}}
+function stopRec(){if(RECORDER){clearTimeout(RECORDER.t);try{RECORDER.mr.stop();}catch(e){RECORDER=null;}}}
+function renderRec(){
+  const who=w=>({amelia:'👧 Amelia',mum:'👩 Mum',dad:'👨 Dad'})[w];
+  let last='',rows='';
+  for(const [w,k,t] of REC_LINES){const key=w+'.'+k,has=!!REC.urls[key],rec=RECORDER&&RECORDER.key===key;
+    if(w!==last){rows+=`<h2 class="sech">${who(w)}</h2>`;last=w;}
+    rows+=`<div class="recrow${has?' has':''}${rec?' live':''}"><span>“${esc(t)}”</span>
+      <button class="recb${rec?' stop':''}" data-rec="${key}" aria-label="${rec?'Stop recording':'Record'}">${rec?'■ Stop':'● Record'}</button>
+      <button class="splay" data-recplay="${key}" ${has?'':'disabled'} aria-label="Play recording">▶</button>
+      <button class="recdel" data-recdel="${key}" ${has?'':'disabled'} aria-label="Delete recording">🗑</button></div>`;}
+  const card=$('#mcard'),keep=card.scrollTop;
+  card.innerHTML=`<h1>🎙️ Record our voices</h1>
+    <p class="recnote">Tap <b>● Record</b>, say the words, then tap <b>■ Stop</b> (it stops by itself after 6 seconds). The game will use your real voice at these moments. Recordings stay on this tablet only.</p>
+    ${REC.err?`<p class="recerr">${esc(REC.err)}</p>`:''}${rows}
+    <div class="btnrow"><button class="big alt" data-recback>◀ Settings</button><button class="big" id="mdone">Done</button></div>`;
+  card.scrollTop=keep;}
+$('#mcard').addEventListener('click',e=>{
+  if(e.target.closest('[data-recopen]')){sfx.tap();MUS.view='rec';renderMusic();return;}
+  if(e.target.closest('[data-recback]')){sfx.tap();stopRec();MUS.view='sound';renderMusic();return;}
+  const r=e.target.closest('[data-rec]');if(r){ac();if(RECORDER&&RECORDER.key===r.dataset.rec)stopRec();else if(!RECORDER)startRec(r.dataset.rec);return;}
+  const p=e.target.closest('[data-recplay]');if(p){playClip(p.dataset.recplay);return;}
+  const d=e.target.closest('[data-recdel]');if(d){sfx.tap();recDel(d.dataset.recdel);renderRec();return;}
+  if(e.target.closest('#mdone'))stopRec();
+});
+recLoad();
 function speakVoice(name,text,who){if(!state.vol.voice)return;try{const s=window.speechSynthesis;s.cancel();const u=new SpeechSynthesisUtterance(text),v=allVoices().find(x=>x.name===name);
   if(v){u.voice=v;u.lang=v.lang;}else u.lang='en-GB';u.pitch=VPITCH[who]||1;u.volume=.5*state.vol.voice*state.vol.voice;s.speak(u);}catch(e){}}
 $('#mcard').addEventListener('click',e=>{
@@ -797,6 +861,7 @@ function renderSound(){
   card.innerHTML=`<h1>Settings</h1>
   <h2 class="sech">Sound</h2><div class="vols set">${slider('music','🎵','Music')}${slider('voice','🗣️','Voices')}${slider('fx','✨','Sound effects')}</div>
   <h2 class="sech">Voices</h2>${voicePicker()}
+  <button class="mopt recopen" data-recopen><i>🎙️</i><span>Record our voices<small>${Object.keys(REC.urls).length} of ${REC_LINES.length} phrases recorded: Amelia, Mum and Dad say their own lines</small></span></button>
   <h2 class="sech">Animals</h2><div class="vols set">${aslider('count','🐇','How many',0,5,ANIM_COUNT)}${aslider('speed','🐢','Speed',1,5,ANIM_SPEED)}</div>
   <h2 class="sech">Maths and English progress</h2>${mathsReport()}
   <a class="wabtn" href="${waLink()}" target="_blank" rel="noopener">📤 Send report on WhatsApp</a>
@@ -908,6 +973,7 @@ function playMine(){
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function renderMusic(){
   if(MUS.view==='sound'){renderSound();return;}
+  if(MUS.view==='rec'){renderRec();return;}
   const opts=[['forest','🌳','Forest Walk','Happy and bouncy'],['pop','🎤','Pop Party','Dance music'],['lullaby','🌙','Firefly Lullaby','Soft and sleepy'],['beach','🏝️','Beach Party','Sunny and fun'],['snow','❄️','Snow Bells','Twinkly and bright'],['castle','🏰','Fairy Waltz','Magical and gentle'],['off','🔇','No music','A quiet forest']];
   const n=MUS.list.length,ticked=MUS.list.filter(s=>s.on).length;
   const mine=n
@@ -1508,10 +1574,10 @@ async function walkTo(who,x,y){const p=PEOPLE[who];const d=Math.hypot(x-p.x,y-p.
   const dur=Math.min(1.8,Math.max(.35,d/650));p.el.classList.add('walking');setPos(who,x,y,dur);await wait(dur*1000);p.el.classList.remove('walking');}
 function select(who){state.sel=who;for(const w in PEOPLE)PEOPLE[w].el.classList.toggle('sel',w===who);}
 function clearBubbles(){for(const w in PEOPLE){const p=PEOPLE[w];clearTimeout(p.bt);const b=p.el.querySelector('.bubble');if(b)b.remove();p.el.classList.remove('talking');}}
-function say(who,text,ms){
+function say(who,text,ms,clip){
   clearBubbles();const p=PEOPLE[who];
   const b=document.createElement('div');b.className='bubble'+(p.x<340?' al':p.x>1290?' ar':'');b.textContent=text;
-  p.el.appendChild(b);p.el.classList.add('talking');speak(text,p.pitch,who);
+  p.el.appendChild(b);p.el.classList.add('talking');if(!(clip&&playClip(who+'.'+clip)))speak(text,p.pitch,who);
   p.bt=setTimeout(()=>{b.remove();p.el.classList.remove('talking');},ms||Math.max(2400,1100+text.length*70));
 }
 function flash(who,cls,ms){const el=PEOPLE[who].el;el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);setTimeout(()=>el.classList.remove(cls),ms);}
@@ -1558,7 +1624,7 @@ function startLevel(i){
   runIntro(LEVELS[i].intro||[]);resetIdle();
 }
 function runIntro(lines){cancelIntro();let t=500;
-  for(const [who,text] of lines){state.introT.push(setTimeout(()=>{say(who,text,1000+text.length*70);flash(who,'hop',800);},t));t+=1300+text.length*70;}}
+  lines.forEach(([who,text],k)=>{state.introT.push(setTimeout(()=>{say(who,text,1000+text.length*70,k===0&&who==='amelia'?'start':'');flash(who,'hop',800);},t));t+=1300+text.length*70;});}
 function cancelIntro(){state.introT.forEach(clearTimeout);state.introT=[];}
 
 /* footprints in the snow leading to one treasure */
@@ -1601,7 +1667,7 @@ function tapChar(who){
   if(state.busy)return;
   if(state.pending&&canDo(who,state.pending)){const s=state.pending;state.pending=null;search(who,s);return;}
   state.pending=null;
-  say(who,rnd(HELLO[who]));flash(who,'hop',700);
+  say(who,rnd(HELLO[who]),0,'hello');flash(who,'hop',700);
 }
 async function search(who,s){
   state.busy=true;state.pending=null;clearCall();clearBubbles();
@@ -1610,7 +1676,7 @@ async function search(who,s){
   el.classList.add(act);if(!isTeam(s))s.el.classList.add(heavy?'lift':'shake');rustle();
   if(isTeam(s)&&!s.stage){ // step 1: Dad opens it, then it is Amelia's turn
     s.el.classList.add('opened');await wait(1000);el.classList.remove(act);s.stage=1;
-    say('dad',"I opened it! Amelia, you can go in now!");sfx.ding();
+    say('dad',"I opened it! Amelia, you can go in now!",0,'opened');sfx.ding();
     state.pending=s;state.busy=false;setTimeout(()=>{if(state.pending===s)PEOPLE.amelia.el.classList.add('callme');},1200);resetIdle();return;
   }
   if(s.t==='lockbox')s.el.classList.add('opened');
@@ -1625,7 +1691,7 @@ async function foundTreasure(who,s){
   const it=s.treasure;sfx.found();
   const pop=document.createElement('div');pop.className='pop';pop.textContent=it[0];
   pop.style.left=s.x/W*100+'%';pop.style.top=(s.y-s.h*.3)/H*100+'%';stage.appendChild(pop);
-  say(who,rnd(FOUND[who]).replace('{t}',it[1]));
+  say(who,rnd(FOUND[who]).replace('{t}',it[1]),0,'found');
   for(const w in PEOPLE)if(w!==who)flash(w,'cheer',1100);
   await wait(1200);
   const slot=tray.children[s.ti],sr=stage.getBoundingClientRect(),r=slot.getBoundingClientRect();
@@ -1671,7 +1737,7 @@ function hint(){
   [[18,15],[78,5],[50,48],[88,62],[14,70]].forEach(([l,t],k)=>{const e=document.createElement('span');e.className='spk';e.textContent='✦';
     e.style.left=l+'%';e.style.top=t+'%';e.style.animationDelay=(k*.15)+'s';s.el.appendChild(e);});
   setTimeout(()=>s.el.querySelectorAll('.spk').forEach(e=>e.remove()),7000);
-  sfx.twinkle();say('amelia',rnd(["Ooh! I see something sparkly!","Look over there! It's sparkling!"]));resetIdle();
+  sfx.twinkle();say('amelia',rnd(["Ooh! I see something sparkly!","Look over there! It's sparkling!"]),0,'hint');resetIdle();
 }
 $('#hint').addEventListener('click',e=>{e.stopPropagation();if(state.locked)return;ac();cancelIntro();hint();});
 
@@ -1740,7 +1806,7 @@ function critterEl(e,cls,move){const el=document.createElement('button');el.clas
 function tapAnimal(el,e){
   if(state.locked&&panel.hidden===false)return;ac();cancelIntro();resetIdle();
   const b=el.querySelector('.cb');b.classList.remove('yay');void b.offsetWidth;b.classList.add('yay');setTimeout(()=>b.classList.remove('yay'),1300);
-  sfx.critter();if(!state.locked)say('amelia',rnd(ANIMAL_SAYS[e]||['Hello, little friend!']));
+  sfx.critter();if(!state.locked)say('amelia',rnd(ANIMAL_SAYS[e]||['Hello, little friend!']),0,'animal');
 }
 function spawnWalker(){
   if(world.querySelectorAll('.walker').length>=state.anim.count)return;
@@ -1782,7 +1848,7 @@ async function levelDone(){
   state.locked=true;clearTimeout(state.idle);lensClose();
   await wait(500);
   for(const w in PEOPLE)PEOPLE[w].el.classList.add('cheer');
-  say('amelia',"We found them all! Look, a treasure chest!");sfx.chest();
+  say('amelia',"We found them all! Look, a treasure chest!",0,'chest');sfx.chest();
   await wait(2200);
   for(const w in PEOPLE)PEOPLE[w].el.classList.remove('cheer');
   dim.hidden=false;chest.hidden=false;chest.className='drop';
@@ -2379,7 +2445,8 @@ function startMaths(id){
   const g=GAME(id);MS.subject=EGAMES[id]?'english':SGAMES[id]?'science':'maths';Object.assign(MS,{id,g,n:0,first:0,tries:0,level:mp(id).level,q:null,lock:false});
   renderGame();mSay(g.who,g.intro);setTimeout(nextQ,1200);
 }
-function mSay(who,text,bub){const b=$('#mathcard .mbub');if(b){b.textContent=bub||text;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');}lspeak(text,who);}
+function mSay(who,text,bub,clip){const b=$('#mathcard .mbub');if(b){b.textContent=bub||text;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');}
+  if(!(clip&&playClip(who+'.'+clip)))lspeak(text,who);}
 function stripHTML(){
   const n=MS.n,g=MS.g;
   if(g.theme==='plank'){let s=`<svg viewBox="0 0 800 120" class="mstrip-svg" preserveAspectRatio="none"><rect y="60" width="800" height="60" fill="#5fb1e3"/><path d="M0 76 q20 -6 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" stroke="#d6f0ff" stroke-width="3" fill="none"/>
@@ -2416,7 +2483,7 @@ async function mAnswer(btn){
     if(MS.g.theme==='sign'&&q.big){$('#mq').innerHTML=`🐊 eats <b>${v}</b>!`;}
     $('#mathcard .mstrip').innerHTML=stripHTML();
     if(MS.g.theme==='sign'){const c=$('#mathcard .croc');if(c){c.classList.add('chomp');}}
-    mSay(MS.g.who,rnd(PRAISE[MS.g.who]));
+    mSay(MS.g.who,rnd(PRAISE[MS.g.who]),'','right');
     await wait(1500);nextQ();
   }else{
     MS.tries++;sfx.nope();btn.disabled=true;btn.classList.add('wrong');
@@ -2437,7 +2504,7 @@ function endMaths(){
       <h1>${stars===3?'Amazing!':stars===2?'Great job!':'Well done!'}</h1><p>${first} of 8 right first time. ${lvl}</p></div>
     <div class="msticker"><span>${st}</span><small>New sticker!</small></div></div>
     <div class="btnrow"><button class="big alt" data-mhub>${SUBJECTS[MS.subject||'maths'][0]} ${SUBJECTS[MS.subject||'maths'][1]} games</button><button class="big" data-mg="${MS.id}">Play again</button></div></div>`;
-  lspeak(stars===3?'Amazing! You got a new sticker!':'Well done! You got a new sticker!',MS.g.who);
+  if(!playClip('amelia.amazing'))lspeak(stars===3?'Amazing! You got a new sticker!':'Well done! You got a new sticker!',MS.g.who);
 }
 $('#mathcard').addEventListener('click',e=>{
   const b=e.target.closest('.mbtn');if(b){mAnswer(b);return;}
