@@ -302,6 +302,33 @@ button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
 .aview{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;margin-top:calc(var(--u)*1)}
 .aview img{max-width:100%;max-height:100%;background:#fff;border:calc(var(--u)*.35) solid #e8dcc6;border-radius:calc(var(--u)*1)}
 .big.art{background:#c2459a;box-shadow:0 .18em 0 #8f2f71}
+/* sticker book */
+.big.stick{background:#e6a817;box-shadow:0 .18em 0 #b07f0c}
+#sbPanel{z-index:3200}
+.sbcard{position:relative;width:94%;max-width:none;box-sizing:border-box;height:calc(var(--u)*56);max-height:none;display:flex;flex-direction:column;overflow:hidden;
+  padding:calc(var(--u)*1.2) calc(var(--u)*1.6) calc(var(--u)*1.4)}
+.sbtabs{display:flex;gap:calc(var(--u)*.6);justify-content:center;margin-top:calc(var(--u)*.8);flex:none}
+.sbtabs button{display:flex;flex-direction:column;align-items:center;background:#fff;border:calc(var(--u)*.3) solid #e8dcc6;border-radius:calc(var(--u)*1);padding:calc(var(--u)*.3) calc(var(--u)*.8);cursor:pointer;color:var(--ink)}
+.sbtabs i{font-style:normal;font-family:var(--emoji);font-size:calc(var(--u)*2.6);line-height:1.1}
+.sbtabs small{font:700 calc(var(--u)*1.1)/1 var(--body);color:#7a6a5c}
+.sbtabs button.on{border-color:var(--berry);background:#fff0f4}
+.sbtabs button.full{border-color:#e6a817;background:#fff6d6}
+.sbpage{position:relative;flex:1;min-height:0;margin-top:calc(var(--u)*1);border-radius:calc(var(--u)*1.6);padding:calc(var(--u)*1.2) calc(var(--u)*2);display:flex;flex-direction:column;
+  box-shadow:inset 0 0 0 calc(var(--u)*.4) rgba(255,255,255,.7),0 calc(var(--u)*.3) 0 rgba(0,0,0,.08)}
+.sbpage h2{margin:0;font:700 calc(var(--u)*2.6)/1.1 var(--display);color:var(--ink);display:flex;align-items:center;gap:.4em;justify-content:center}
+.sbpage h2 small{font:700 calc(var(--u)*1.5)/1 var(--body);color:#7a6a5c}
+.sbgrid{flex:1;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(2,1fr);gap:calc(var(--u)*1.2);margin-top:calc(var(--u)*1)}
+.sbslot{position:relative;display:grid;place-items:center;background:rgba(255,255,255,.75);border:calc(var(--u)*.3) dashed rgba(0,0,0,.12);border-radius:calc(var(--u)*1.4);cursor:pointer;padding:0}
+.sbslot span{font-family:var(--emoji);font-size:calc(var(--u)*7);line-height:1}
+.sbslot.got{border:calc(var(--u)*.3) solid #fff;background:#fff;box-shadow:0 calc(var(--u)*.3) calc(var(--u)*.6) rgba(0,0,0,.15);transform:rotate(var(--r))}
+.sbslot.no span{filter:brightness(0) opacity(.13)}
+.sbslot.no::after{content:'?';position:absolute;font:700 calc(var(--u)*3)/1 var(--display);color:rgba(0,0,0,.25)}
+.sbslot b{position:absolute;right:-.3em;top:-.4em;background:var(--berry);color:#fff;font:700 calc(var(--u)*1.3)/1 var(--body);padding:.3em .45em;border-radius:999px}
+.sbslot.pop span{animation:sbpop .6s cubic-bezier(.3,1.8,.5,1)}
+@keyframes sbpop{40%{transform:scale(1.4) rotate(-10deg)}}
+.sbdone{position:absolute;left:50%;bottom:calc(var(--u)*-.2);transform:translateX(-50%) rotate(-2deg);background:#e6a817;color:#fff;font:700 calc(var(--u)*1.7)/1 var(--display);padding:.45em 1.2em;border-radius:999px;white-space:nowrap;box-shadow:0 .15em 0 #b07f0c}
+.sbopen{font:700 calc(var(--u)*1.5)/1 var(--display);background:#fff6d6;color:var(--ink);border:calc(var(--u)*.25) solid #e6a817;border-radius:999px;padding:.4em .9em;cursor:pointer;letter-spacing:0;text-transform:none}
+.msticker .sbopen{margin-top:.2em}
 .mathcard{width:92%;max-width:none;box-sizing:border-box;padding:calc(var(--u)*1.8) calc(var(--u)*2.4) calc(var(--u)*2);max-height:94%;overflow-y:auto}
 .mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*1.2);margin-top:calc(var(--u)*1.4)}
 .mtile{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto auto;column-gap:calc(var(--u)*1.2);align-items:center;text-align:left;
@@ -684,6 +711,7 @@ button.mlink{background:none;border:0;padding:0;font:inherit;color:var(--berry);
   <div id="mathPanel" class="overlay" hidden><div class="card mathcard" id="mathcard"></div></div>
   <div id="dressPanel" class="overlay" hidden><div class="card mathcard" id="dresscard"></div></div>
   <div id="artPanel" class="overlay" hidden><div class="card artcard" id="artcard"></div></div>
+  <div id="sbPanel" class="overlay" hidden><div class="card sbcard" id="sbcard"></div></div>
   <div id="mpanel" class="overlay" hidden><div class="card" id="mcard"></div></div>
   <input type="file" id="mfile" accept="audio/*" multiple>
 </div>
@@ -1960,7 +1988,7 @@ function showStart(){
   card.innerHTML=`<h1><em>Amelia's</em>Treasure Forest</h1>
   <p>Help Amelia, Mum and Dad find the hidden treasure!</p>
   <div class="family">${mini('dad','wave','Reaches high and lifts rocks')}${mini('mum','','Checks the water with her net')}${mini('amelia','hop','Fits in tiny places')}</div>
-  ${PARENT.hunt||PARENT.dress?`<div class="startbtns">${PARENT.hunt?'<button class="big" id="play">Play</button>':''}${PARENT.dress?'<button class="big dress" id="dressgo">👗 Dress up</button>':''}</div>`:''}
+  <div class="startbtns">${PARENT.hunt?'<button class="big" id="play">Play</button>':''}${PARENT.dress?'<button class="big dress" id="dressgo">👗 Dress up</button>':''}<button class="big stick" data-sbook>📒 Stickers</button></div>
   <div class="startbtns learn"><span>Learn:</span><button class="big math" id="mathgo">🧮 Maths</button><button class="big eng" id="enggo">📚 English</button><button class="big sci" id="scigo">🔬 Science</button><button class="big art" id="artgo">🎨 Art</button></div>`;
   panel.hidden=false;
   if($('#play'))$('#play').onclick=()=>{ac();sfx.found();state.started=true;musicPlay();showMap(firstOpenWorld());};
@@ -2017,7 +2045,7 @@ function renderRoom(){
   let total=0,got=0;
   const rows=WORLDS.map((w,wi)=>`<div class="rrow"><b>${w.icon} ${w.name}</b><div class="ritems">${levelsOf(wi).map(i=>{const L=LEVELS[i],d=!!PROG.done[L.id];
     total+=L.items.length;if(d)got+=L.items.length;return L.items.map(it=>`<span class="${d?'':'nope'}" title="${esc(it[1])}">${it[0]}</span>`).join('');}).join('')}</div></div>`).join('')
-    +`<div class="rrow"><b>🧮 Maths stickers</b><div class="ritems">${STICKERS.map(s=>`<span class="${MPROG._stickers.includes(s)?'':'nope'}">${s}</span>`).join('')}</div></div>`;
+    +`<div class="rrow"><b>📒 Stickers</b><div class="ritems"><button class="sbopen" data-sbook>📒 Open my Sticker Book (${new Set(MPROG._stickers).size} of ${STICKERS.length})</button></div></div>`;
   $('#mapcard').innerHTML=`<div class="mhead"><button class="marrow" data-back aria-label="Back to the map">◀</button>
     <div class="mtitle"><i>🏆</i><b>Treasure Room</b><span>${got} of ${total} treasures found</span></div><span class="mspacer"></span></div><div class="room">${rows}</div>`;
 }
@@ -2498,7 +2526,25 @@ const SUBJECTS={maths:['🧮','Maths',()=>MGAMES],english:['📚','English',()=>
 const GAME=id=>MGAMES[id]||EGAMES[id]||SGAMES[id];
 const STRIPS={block:['linear-gradient(#d8f0ff,#a8d8ff)','🧱🧱🧱🧱🧱🧱🧱🧱'],coin:['linear-gradient(#fff3d6,#ffd98a)','🍎🍌🥕🧀🍞🥛🍓🥚'],clock:['linear-gradient(#ffe3ec,#ffd0e0)','🌅🥣🎒🏫🍎⚽🛁🌙'],
   slice:['linear-gradient(#e3f7d6,#bfe8a8)','🧺🍓🥪🧃🍰🍇🧁🍌'],gem:['linear-gradient(#efe6ff,#d6c4ff)','🔷🔶🟣🟢🔺⭐💗🟦'],mixed:['linear-gradient(#fff6c8,#ffe27a)','🌟🌟🌟🌟🌟🌟🌟🌟']};
-const STICKERS=['🦄','🐬','🦋','🌈','🚀','🐼','🦊','🐢','🌻','🍦','🎈','🐙','🦁','🐝','🌟','🍓','🐧','🦕','🎨','🧁','🐞','🦜','🍉','🏆'];
+/* sticker book: 8 themed pages of 12 (the first 24 stickers are spread through them, so nothing she has is lost) */
+const SBOOK=[
+  ['🐾','Animal Friends','#ffe9c7',['🦁','🐼','🦊','🐯','🐨','🐰','🐻','🐵','🦒','🐘','🦓','🦔']],
+  ['🌊','Under the Sea','#cdeeff',['🐬','🐙','🐢','🐠','🐳','🦀','🦈','🐡','🐚','🦑','🦭','🦞']],
+  ['🦄','Magic and Fairies','#f1e3ff',['🦄','🌈','🌟','🧚','🧜‍♀️','👑','🔮','🐉','🏰','✨','💎','🎀']],
+  ['🍭','Sweet Treats','#ffe0ec',['🍦','🧁','🍓','🍉','🍩','🍪','🍭','🍫','🎂','🍰','🍒','🍬']],
+  ['🌸','Garden and Bugs','#e2f6d4',['🌻','🐝','🐞','🦋','🌷','🌸','🍄','🐛','🐌','🌳','🌼','🍀']],
+  ['🚀','Space and Travel','#dfe4ff',['🚀','🌙','🪐','☄️','🛸','👽','🌍','⭐','🚂','🚁','⛵','🎈']],
+  ['🦕','Dinos and Birds','#fff3c4',['🦕','🦖','🦜','🐧','🦉','🦅','🦩','🦚','🐥','🦢','🐓','🥚']],
+  ['🏆','Fun and Games','#ffe6d6',['🏆','🎨','⚽','🎠','🎡','🎪','🎸','🥁','🧸','🪁','🎲','🎯']]];
+const STICKERS=SBOOK.flatMap(p=>p[3]);
+const stickerPage=s=>SBOOK.findIndex(p=>p[3].includes(s));
+/* a new sticker: usually one from the page she is closest to finishing, so pages fill up */
+function giveSticker(){const owned=MPROG._stickers,missing=p=>p[3].filter(s=>!owned.includes(s));
+  const open=SBOOK.filter(p=>missing(p).length).sort((a,b)=>missing(a).length-missing(b).length);
+  let st;if(!open.length)st=rnd(STICKERS);else if(Math.random()<.6)st=rnd(missing(open[0]));else st=rnd(missing(rnd(open)));
+  owned.push(st);saveM();return st;}
+function stickerNote(st){const pi=stickerPage(st);if(pi<0)return '';const p=SBOOK[pi],n=p[3].filter(s=>MPROG._stickers.includes(s)).length;
+  return n===12?`🎉 ${p[1]} page complete!`:`${p[0]} ${p[1]}: ${n} of 12`;}
 const PRAISE={amelia:['Yes! Well done!','Brilliant!','You got it!','Super!'],mum:['Excellent!','Clever girl!','That\'s right!','Wonderful!'],dad:['Spot on!','Great work!','Fantastic!','Correct!']};
 
 /* ---- maths screens ---- */
@@ -2517,7 +2563,7 @@ function renderHub(subject){
     return `<button class="mtile" data-mg="${id}"><i>${g.icon}</i><b>${g.name}</b><small>${g.topic}</small><span class="mlv">Level ${p.level} of 5 ${p.best?'· '+'⭐'.repeat(p.best):''}</span></button>`;}).join('')
    +MSOON.map(([i,n,t])=>`<div class="mtile soon"><i>${i}</i><b>${n}</b><small>${t}</small><span class="mlv">Coming soon</span></div>`).join('');
   $('#mathcard').innerHTML=`<div class="mhead"><button class="marrow" data-mback aria-label="Back to the map">◀</button>
-    <div class="mtitle"><i>${sIcon}</i><b>${sName} Adventures</b><span>Year 2 practice · ${MPROG._stickers.length} stickers</span></div><span class="mspacer"></span></div>
+    <div class="mtitle"><i>${sIcon}</i><b>${sName} Adventures</b><span>Year 2 practice · <button class="sbopen" data-sbook>📒 ${MPROG._stickers.length} stickers</button></span></div><span class="mspacer"></span></div>
     <div class="subtabs">${Object.entries(SUBJECTS).map(([k,[i,n]])=>`<button class="${k===subject?'on':''}" data-subject="${k}">${i} ${n}</button>`).join('')}</div>
     <div class="mgrid">${tiles}</div>`;
 }
@@ -2575,14 +2621,14 @@ function endMaths(){
   const p=mp(MS.id),first=MS.first,stars=first>=7?3:first>=5?2:1;
   p.rounds++;p.right+=first;p.asked+=8;p.best=Math.max(p.best,stars);
   let lvl='';if(first>=7&&p.level<5){p.level++;lvl=`Level up! Next time: level ${p.level}.`;}else if(first<=3&&p.level>1){p.level--;lvl=`Next time will be a bit easier.`;}
-  const owned=MPROG._stickers,fresh=STICKERS.filter(s=>!owned.includes(s)),st=rnd(fresh.length?fresh:STICKERS);owned.push(st);saveM();
+  const owned=MPROG._stickers,st=giveSticker();
   const unlocked=HATS.find(x=>x[3]===owned.length);if(unlocked)lvl+=` 🎁 You unlocked the ${unlocked[2]} in Dress Up!`;
   sfx.fanfare();confetti();
   $('#mathcard').innerHTML=`<div class="mend"><div class="mendtop">
     <div class="mendfam">${mini(MS.g.who,'cheer')}</div>
     <div class="mendtxt"><div class="stars">${[1,2,3].map(k=>`<span class="${k<=stars?'':'off'}">⭐</span>`).join('')}</div>
       <h1>${stars===3?'Amazing!':stars===2?'Great job!':'Well done!'}</h1><p>${first} of 8 right first time. ${lvl}</p></div>
-    <div class="msticker"><span>${st}</span><small>New sticker!</small></div></div>
+    <div class="msticker" data-sbook="${stickerPage(st)}"><span>${st}</span><small>New sticker! ${stickerNote(st)}</small><button class="sbopen">📒 Open my Sticker Book</button></div></div>
     <div class="btnrow"><button class="big alt" data-mhub>${SUBJECTS[MS.subject||'maths'][0]} ${SUBJECTS[MS.subject||'maths'][1]} games</button><button class="big" data-mg="${MS.id}">Play again</button></div></div>`;
   if(!playClip('amelia.amazing'))lspeak(stars===3?'Amazing! You got a new sticker!':'Well done! You got a new sticker!',MS.g.who);
 }
@@ -2768,7 +2814,7 @@ function artMenu(){ART.view='menu';
   const tiles=[['free','🖌️','Free Draw','Paint anything you like!'],['cbn','🔢','Colour by Number','Work out the sums to colour the picture'],['trace','✍️','Trace and Write','Trace numbers, letters and words'],
     ['challenge','💡','Draw Challenge','Draw what the challenge says'],['gallery','🖼️','My Gallery','See your saved pictures']];
   $('#artcard').innerHTML=`<div class="mhead"><button class="marrow" data-aclose aria-label="Back">◀</button><div class="mtitle"><i>🎨</i><b>Art Studio</b><span>Draw, paint and learn</span></div><span class="mspacer"></span></div>
-    <div class="artmenu">${tiles.map(([k,i,n,d])=>`<button class="mtile" data-amode="${k}"><i>${i}</i><b>${n}</b><small>${d}</small></button>`).join('')}</div>`;}
+    <div class="artmenu">${tiles.map(([k,i,n,d])=>`<button class="mtile" data-amode="${k}"><i>${i}</i><b>${n}</b><small>${d}</small></button>`).join('')}<button class="mtile" data-sbook><i>📒</i><b>Sticker Book</b><small>See all your stickers</small></button></div>`;}
 
 /* ---------- the drawing canvas ---------- */
 function artCanvasView(title,top,doneLabel){
@@ -2833,11 +2879,11 @@ function artSnapshot(){const o=document.createElement('canvas');o.width=ART.cv.w
   c.drawImage(ART.guide,0,0);c.drawImage(ART.cv,0,0);const t=document.createElement('canvas'),sc=Math.min(1,900/o.width);t.width=o.width*sc;t.height=o.height*sc;
   t.getContext('2d').drawImage(o,0,0,t.width,t.height);return t.toDataURL('image/jpeg',.85);}
 function artReward(stars,msg,again){
-  const owned=MPROG._stickers,fresh=STICKERS.filter(s=>!owned.includes(s)),st=rnd(fresh.length?fresh:STICKERS);owned.push(st);saveM();
+  const owned=MPROG._stickers,st=giveSticker();
   const unlocked=HATS.find(x=>x[3]===owned.length);sfx.fanfare();confetti();
   const box=document.createElement('div');box.className='areward';
   box.innerHTML=`<div class="stars">${[1,2,3].map(k=>`<span class="${k<=stars?'':'off'}">⭐</span>`).join('')}</div><h1>${msg}</h1>
-    <div class="msticker"><span>${st}</span><small>New sticker!${unlocked?` 🎁 ${unlocked[2]} unlocked!`:''}</small></div>
+    <div class="msticker" data-sbook="${stickerPage(st)}"><span>${st}</span><small>New sticker! ${stickerNote(st)}${unlocked?` 🎁 ${unlocked[2]} unlocked!`:''}</small><button class="sbopen">📒 Open my Sticker Book</button></div>
     <div class="btnrow"><button class="big alt" data-amenu>🎨 Art Studio</button><button class="big" data-aagain="${again}">Again!</button></div>`;
   $('#artcard').appendChild(box);if(!playClip('amelia.amazing'))artSay(msg);}
 
@@ -2953,6 +2999,29 @@ $('#artcard').addEventListener('input',e=>{if(e.target.id!=='artrb')return;const
   $('#artcard').querySelectorAll('[data-acol]').forEach(b=>b.classList.remove('on'));});
 $('#artcard').addEventListener('change',e=>{if(e.target.id==='artrb')artRefresh();});
 Object.assign(START_LEVEL,{cbn:1,trace:1,challenge:1});
+
+/* ---------- sticker book ---------- */
+const SBK={page:0};
+function openStickers(page){
+  if(page==null||page<0){const owned=MPROG._stickers,last=owned[owned.length-1];page=last?Math.max(0,stickerPage(last)):0;}
+  SBK.page=page;renderStickers();$('#sbPanel').hidden=false;
+  const n=new Set(MPROG._stickers).size;lspeak(n?`Your sticker book! You have ${n} different stickers.`:'Your sticker book! Play the learning games to win stickers.','amelia');}
+function renderStickers(pop){const owned=MPROG._stickers,cnt=s=>owned.filter(x=>x===s).length,uniq=new Set(owned).size;
+  const [icon,name,bg,list]=SBOOK[SBK.page],have=list.filter(s=>owned.includes(s)).length;
+  $('#sbcard').innerHTML=`<div class="mhead"><button class="marrow" data-sbclose aria-label="Close">◀</button>
+      <div class="mtitle"><i>📒</i><b>My Sticker Book</b><span>${uniq} of ${STICKERS.length} different · ${owned.length} won</span></div><span class="mspacer"></span></div>
+    <div class="sbtabs">${SBOOK.map((p,k)=>{const h=p[3].filter(s=>owned.includes(s)).length;return `<button class="${k===SBK.page?'on':''}${h===12?' full':''}" data-sbpage="${k}" aria-label="${p[1]}"><i>${p[0]}</i><small>${h===12?'⭐':h+'/12'}</small></button>`;}).join('')}</div>
+    <div class="sbpage" style="background:${bg}"><h2>${icon} ${name} <small>${have} of 12</small></h2>
+      <div class="sbgrid">${list.map((s,k)=>{const c=cnt(s);return `<button class="sbslot ${c?'got':'no'}${pop===k?' pop':''}" data-sbst="${k}" style="--r:${((k*37)%7)-3}deg"><span>${s}</span>${c>1?`<b>×${c}</b>`:''}</button>`;}).join('')}</div>
+      ${have===12?'<div class="sbdone">🎉 Page complete!</div>':''}</div>`;}
+document.addEventListener('click',e=>{
+  const o=e.target.closest('[data-sbook]');if(o){ac();sfx.found();openStickers(o.dataset.sbook===''?null:+o.dataset.sbook);return;}
+  if(!e.target.closest('#sbcard'))return;
+  if(e.target.closest('[data-sbclose]')){sfx.tap();$('#sbPanel').hidden=true;try{speechSynthesis.cancel();}catch(err){}return;}
+  const p=e.target.closest('[data-sbpage]');if(p){sfx.tap();SBK.page=+p.dataset.sbpage;renderStickers();const P=SBOOK[SBK.page],h=P[3].filter(s=>MPROG._stickers.includes(s)).length;
+    lspeak(h===12?`${P[1]}. You finished this page!`:`${P[1]}. You have ${h} of 12.`,'amelia');return;}
+  const s=e.target.closest('[data-sbst]');if(s){const k=+s.dataset.sbst;if(s.classList.contains('got')){sfx.ding();renderStickers(k);}else{sfx.tap();lspeak('A mystery sticker! Play a game to win it.','amelia');}}
+});
 
 makeChars();applyLooks();buildLevel(0);showStart();
 })();
