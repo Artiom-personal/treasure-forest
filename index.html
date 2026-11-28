@@ -2931,7 +2931,7 @@ $('#artcard').addEventListener('click',async e=>{
     if(k==='free'){await artSave(artSnapshot(),'My drawing');sfx.found();artSay('Saved to your gallery!');const b=t.closest('[data-adone]');b.textContent='✓ Saved!';setTimeout(()=>{b.textContent='💾 Save';},1500);return;}
     if(k!=='free'&&!ART.undo.length){artSay(k==='trace'?'Trace over the dotted shape with your finger first.':'Draw your picture first, then tap I\'m finished.');return;}
     if(k==='challenge'){await artSave(artSnapshot(),ART.task.text);const p=mp('challenge');p.rounds++;saveM();artReward(3,'Fantastic drawing!','challenge');return;}
-    if(k==='trace'){const s=traceScore();if(s<.15){artSay('Keep going! Trace all of the dotted shape.');return;}conststars=s>=.72?3:s>=.5?2:1,p=mp('trace');p.rounds++;p.asked++;if(stars===3){p.right++;p.level=Math.min(5,p.level+(p.rounds%3===0?1:0));}saveM();
+    if(k==='trace'){const s=traceScore();if(s<.15){artSay('Keep going! Trace all of the dotted shape.');return;}const stars=s>=.72?3:s>=.5?2:1,p=mp('trace');p.rounds++;p.asked++;if(stars===3){p.right++;p.level=Math.min(5,p.level+(p.rounds%3===0?1:0));}saveM();
       if(stars>=2)await artSave(artSnapshot(),'Trace: '+ART.task.text);artReward(stars,stars===3?'Beautiful writing!':stars===2?'Good tracing!':'Nice try! Keep going!','trace');return;}}
   const ck=t.closest('[data-ckey]');if(ck&&ART.task&&ART.task.type==='cbn'){sfx.tap();ART.task.sel=+ck.dataset.ckey;$('#artcard').querySelectorAll('[data-ckey]').forEach(b=>b.classList.toggle('on',b===ck));return;}
   const rg=t.closest('[data-reg]');if(rg&&ART.task&&ART.task.type==='cbn'){const T=ART.task,i=+rg.dataset.reg,r=T.pic.regions[i];if(rg.dataset.done)return;
