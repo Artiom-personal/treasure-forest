@@ -263,6 +263,32 @@ button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
 .mpond .frog{position:absolute;bottom:30%;margin-left:1%;font-family:var(--emoji);font-size:calc(var(--u)*4.2);line-height:1;transition:left .6s cubic-bezier(.3,1.4,.5,1);animation:frog .6s}
 @keyframes frog{50%{translate:0 -40%}}
 .mpond .pgoal{position:absolute;right:1%;bottom:12%;font-family:var(--emoji);font-size:calc(var(--u)*4.5)}
+.mgen{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*1.4);font-family:var(--emoji);font-size:calc(var(--u)*4)}
+.mgen span{filter:grayscale(1) opacity(.3);transition:filter .3s}.mgen span.on{filter:none}.mgen span.new{animation:slotIn .5s cubic-bezier(.3,1.8,.5,1)}
+.mq svg.clock{width:calc(var(--u)*14.5);display:block;margin:0 auto}
+.mq svg.pie{width:calc(var(--u)*13);display:block;margin:0 auto}.mq svg.bar{width:calc(var(--u)*24)}
+.mq svg.shape{width:calc(var(--u)*13);display:block;margin:0 auto}
+.mstrip{height:calc(var(--u)*7)!important}
+.mmain{gap:calc(var(--u)*1.2)!important}
+.mbtn{height:calc(var(--u)*8.5)!important}
+.startbtns .big{font-size:calc(var(--u)*2.6);padding:.5em 1.3em}
+.mq .hblocks{margin:0 auto calc(var(--u)*.6)}
+.qsmall{font:700 calc(var(--u)*3.1)/1.2 var(--display);margin-top:calc(var(--u)*.6)}
+.coins{display:flex;flex-wrap:wrap;gap:calc(var(--u)*1);justify-content:center;align-items:center}
+.crun{display:flex;flex-direction:column;align-items:center;gap:.2em}.crun b{font:700 calc(var(--u)*1.5)/1 var(--body);color:#5a4a3e}
+.shopq{font:700 calc(var(--u)*3.4)/1.3 var(--display);display:flex;align-items:center;justify-content:center;gap:.4em;flex-wrap:wrap}
+.shopq .item{font-family:var(--emoji);font-size:1.4em}.shopq svg.coin{vertical-align:middle}
+.qitems{font-family:var(--emoji);font-size:calc(var(--u)*3.4);line-height:1.2;max-width:calc(var(--u)*50);margin:0 auto;letter-spacing:.1em}
+.fgroups{display:flex;gap:calc(var(--u)*1);flex-wrap:wrap;justify-content:center;font-family:var(--emoji);font-size:calc(var(--u)*2.6)}
+.fgroups span{padding:.2em .4em;border:2px dashed #b9ab9a;border-radius:calc(var(--u)*.8)}.fgroups span.on{border:2px solid #e2456b;background:#fff0f4}
+.mhint svg.clock{width:calc(var(--u)*24)}.mhint svg.pie{width:calc(var(--u)*14)}.mhint svg.shape{width:calc(var(--u)*16)}
+.mbtn.t-block{background:linear-gradient(#ef8a5a,#c8582a);border-radius:calc(var(--u)*.6)}
+.mbtn.t-coin{background:radial-gradient(circle at 35% 30%,#ffe27a,#d4a017);color:#3a2a1a;border-radius:999px}
+.mbtn.t-clock{background:linear-gradient(#ff8fb1,#e2456b);font-size:calc(var(--u)*2.6);min-width:calc(var(--u)*19)}
+.mbtn.t-slice{background:linear-gradient(#ffb070,#f08a3c)}
+.mbtn.t-gem{background:linear-gradient(#8e5bd6,#5b3aa8);font-size:calc(var(--u)*2.8);min-width:calc(var(--u)*16)}
+.mgrid{grid-template-columns:repeat(4,1fr)!important;gap:calc(var(--u)*.9)!important}
+.mtile{padding:calc(var(--u)*.8) calc(var(--u)*1)!important}.mtile i{font-size:calc(var(--u)*3.8)!important}.mtile b{font-size:calc(var(--u)*1.8)!important}
 .mgems,.mcroc{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*1.2);font-family:var(--emoji);font-size:calc(var(--u)*4)}
 .mgems{background:linear-gradient(#6b3e8a,#3e2458)}.mcroc{background:linear-gradient(#bfe8ff,#4fb3a0)}
 .mgems span,.mcroc .fish{filter:grayscale(1) opacity(.3);transition:filter .3s}
@@ -348,6 +374,15 @@ button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
 .dopts .big{font-size:calc(var(--u)*2.6)}
 .dhat{width:calc(var(--u)*5);height:calc(var(--u)*5);border-radius:calc(var(--u)*1.2);border:calc(var(--u)*.3) solid #e8dcc6;background:#fff;font-family:var(--emoji);font-size:calc(var(--u)*3);line-height:1;cursor:pointer;padding:0}
 .dhat.on{border-color:var(--berry);background:#fff0f4}
+.dhat{position:relative}.dhat em{position:absolute;right:-.35em;top:-.45em;font:700 calc(var(--u)*1.05)/1 var(--body);font-style:normal;background:#2a2320;color:#fff;padding:.25em .35em;border-radius:999px}
+.dhat em.new{background:var(--sun);color:var(--ink)}
+.dhat.locked{filter:grayscale(1);opacity:.6}
+.dnote{font:700 calc(var(--u)*1.35)/1.3 var(--body)!important;color:#8e5bd6!important;margin:0!important}
+.pgate{display:flex;align-items:center;gap:calc(var(--u)*1);flex-wrap:wrap;background:#fff6d6;border:calc(var(--u)*.3) solid var(--sun);border-radius:calc(var(--u)*1);padding:calc(var(--u)*.8) calc(var(--u)*1.2);margin-bottom:calc(var(--u)*1);text-align:left}
+.pgate b{font:700 calc(var(--u)*1.7)/1.2 var(--display)}
+.pgate input{width:calc(var(--u)*9);font:700 calc(var(--u)*2.2)/1 var(--display);padding:.3em .4em;border-radius:.4em;border:2px solid #d8ccb6}
+.pgate .big{font-size:calc(var(--u)*1.8);padding:.4em 1em}
+.pgate span{font:700 calc(var(--u)*1.4)/1 var(--body);color:var(--berry)}
 .dstyle{font:700 calc(var(--u)*1.6)/1 var(--display);padding:.5em .9em;border-radius:999px;border:calc(var(--u)*.3) solid #e8dcc6;background:#fff;color:var(--ink);cursor:pointer}
 .dstyle.on{border-color:var(--berry);background:#fff0f4}
 .dopts{gap:calc(var(--u)*.75)!important}
@@ -661,6 +696,13 @@ $('#mcard').addEventListener('change',e=>{const s=e.target.closest('[data-voice]
   state.voices[who]=s.value;try{localStorage.setItem('atf-voices',JSON.stringify(state.voices));}catch(err){}speak(SAMPLE[who],PEOPLE[who].pitch,who);});
 $('#mcard').addEventListener('click',e=>{const b=e.target.closest('[data-tryv]');if(!b)return;const who=b.dataset.tryv;speak(SAMPLE[who],PEOPLE[who].pitch,who);});
 try{if(window.speechSynthesis)speechSynthesis.addEventListener('voiceschanged',()=>{if(!$('#mpanel').hidden&&MUS.view==='sound'&&!$('#mcard select'))renderSound();});}catch(e){}
+$('#mcard').addEventListener('click',e=>{
+  const p=e.target.closest('[data-par]');
+  if(p){sfx.tap();Object.assign(PGATE,{ask:true,key:p.dataset.par,a:ri(6,9),b:ri(6,9),bad:false});renderSound();setTimeout(()=>{const i=$('#pgin');if(i)i.focus();},50);return;}
+  if(e.target.closest('[data-pok]')){const v=+(($('#pgin')||{}).value||-1);
+    if(v===PGATE.a*PGATE.b){PARENT[PGATE.key]=!PARENT[PGATE.key];saveParent();PGATE.ask=false;sfx.ding();}else{PGATE.bad=true;sfx.nope();}
+    renderSound();return;}
+});
 $('#mcard').addEventListener('click',e=>{if(!e.target.closest('[data-upd]'))return;sfx.tap();
   try{AndroidTTS.checkNow();}catch(err){}
   const p=$('#mcard .vinfo');if(p)p.textContent='Checking for updates…';
@@ -677,6 +719,10 @@ function renderSound(){
   <h2 class="sech">Animals</h2><div class="vols set">${aslider('count','🐇','How many',0,5,ANIM_COUNT)}${aslider('speed','🐢','Speed',1,5,ANIM_SPEED)}</div>
   <h2 class="sech">Maths progress</h2>${mathsReport()}
   <a class="wabtn" href="${waLink()}" target="_blank" rel="noopener">📤 Send report on WhatsApp</a>
+  <h2 class="sech">👪 Parent controls</h2>
+  <div class="lvset"><button class="mopt${PARENT.hunt?' on':''}" data-par="hunt"><i>🗺️</i><span>Treasure hunt<small>${PARENT.hunt?'On':'Off: only maths shows'}</small></span></button>
+    <button class="mopt${PARENT.dress?' on':''}" data-par="dress"><i>👗</i><span>Dress up<small>${PARENT.dress?'On':'Off: hidden'}</small></span></button></div>
+  ${PGATE.ask?`<div class="pgate"><b>Parents only: what is ${PGATE.a} × ${PGATE.b}?</b><input id="pgin" type="number" inputmode="numeric" aria-label="Answer"><button class="big alt" data-pok>OK</button>${PGATE.bad?'<span>Not quite. Try again.</span>':''}</div>`:''}
   <h2 class="sech">Levels</h2><div class="lvset">
     <button class="mopt${PROG.all?' on':''}" data-prog="all"><i>🔓</i><span>Unlock all levels<small>${PROG.all?'On: every level is open':'Off: finish one to open the next'}</small></span></button>
     <button class="mopt" data-prog="reset"><i>🔁</i><span>${state.confirmReset?'Tap again to start over':'Start over'}<small>Clears stars and progress</small></span></button></div>
@@ -1691,11 +1737,11 @@ function showStart(){
   card.innerHTML=`<h1><em>Amelia's</em>Treasure Forest</h1>
   <p>Help Amelia, Mum and Dad find the hidden treasure!</p>
   <div class="family">${mini('dad','wave','Reaches high and lifts rocks')}${mini('mum','','Checks the water with her net')}${mini('amelia','hop','Fits in tiny places')}</div>
-  <div class="startbtns"><button class="big" id="play">Play</button><button class="big math" id="mathgo">🧮 Maths</button><button class="big dress" id="dressgo">👗 Dress up</button></div>`;
+  <div class="startbtns">${PARENT.hunt?'<button class="big" id="play">Play</button>':''}<button class="big math" id="mathgo">🧮 Maths</button>${PARENT.dress?'<button class="big dress" id="dressgo">👗 Dress up</button>':''}</div>`;
   panel.hidden=false;
-  $('#play').onclick=()=>{ac();sfx.found();state.started=true;musicPlay();showMap(firstOpenWorld());};
+  if($('#play'))$('#play').onclick=()=>{ac();sfx.found();state.started=true;musicPlay();showMap(firstOpenWorld());};
   $('#mathgo').onclick=()=>{ac();sfx.found();state.started=true;musicPlay();mapWorld=firstOpenWorld();openMaths();};
-  $('#dressgo').onclick=()=>{ac();sfx.found();if(!state.started){state.started=true;musicPlay();}openDress('start');};
+  if($('#dressgo'))$('#dressgo').onclick=()=>{ac();sfx.found();if(!state.started){state.started=true;musicPlay();}openDress('start');};
 }
 function showDone(){
   const i=state.lvl,L=LEVELS[i],stars=!state.hints?3:state.hints<=2?2:1;
@@ -1737,7 +1783,7 @@ function renderMap(){
     <div class="mtitle"><i>${Wd.icon}</i><b>${Wd.name}</b><span>${Wd.soon?'Coming soon':done+' of '+idx.length+' done'}</span></div>
     <button class="marrow" data-mw="1"${mapWorld<WORLDS.length-1?'':' disabled'} aria-label="Next world">▶</button></div>
     <div class="mpath" style="background:${Wd.map}">${deco}<svg class="route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M10 68 C20 68 20 32 29 32 S40 66 50 66 S62 30 71 30 S82 64 90 64" stroke="#fff" stroke-width="7" stroke-dasharray="3 14" stroke-linecap="round" fill="none" vector-effect="non-scaling-stroke"/></svg>${nodes}</div>
-    <div class="mdots">${WORLDS.map((w,k)=>`<button class="${k===mapWorld?'on':''}" data-mwgo="${k}" aria-label="${w.name}">${w.icon}</button>`).join('')}<button class="roomb" data-room>🏆 Treasure Room</button><button class="roomb" data-maths>🧮 Maths</button><button class="roomb" data-dress>👗 Dress up</button></div>`;
+    <div class="mdots">${WORLDS.map((w,k)=>`<button class="${k===mapWorld?'on':''}" data-mwgo="${k}" aria-label="${w.name}">${w.icon}</button>`).join('')}<button class="roomb" data-room>🏆 Treasure Room</button><button class="roomb" data-maths>🧮 Maths</button>${PARENT.dress?'<button class="roomb" data-dress>👗 Dress up</button>':''}</div>`;
 }
 function renderRoom(){
   let total=0,got=0;
@@ -1766,7 +1812,7 @@ $('#mapb').onclick=e=>{e.stopPropagation();if(!state.started)return;ac();sfx.tap
 const MPROG={};
 try{Object.assign(MPROG,JSON.parse(localStorage.getItem('atf-maths')||'{}'));}catch(e){}
 const saveM=()=>{try{localStorage.setItem('atf-maths',JSON.stringify(MPROG));}catch(e){}};
-const START_LEVEL={bridge:2,hop:2,chests:2,croc:2};
+const START_LEVEL={bridge:2,hop:2,chests:2,croc:2,tens:2,market:1,clock:2,pizza:1,shapes:2,mixed:1};
 const mp=id=>MPROG[id]||(MPROG[id]={level:START_LEVEL[id]||1,rounds:0,right:0,asked:0,best:0});
 if(!MPROG._stickers)MPROG._stickers=[];
 const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
@@ -1844,8 +1890,133 @@ const MGAMES={
       labels:{'<':'&lt;<small>less than</small>','>':'&gt;<small>greater than</small>','=':'=<small>the same</small>'},
       hint:`<div class="hcmp">${hintBlocks(a)}${hintBlocks(b)}</div>`,hintSay:a===b?'Are they the same?':`${a} and ${b}. Which has more tens? The crocodile's mouth opens to the bigger number.`};}}
 };
-const MSOON=[['🧱','Tens and Ones','Place value'],['🛒',"Mum's Market",'Money: pounds and pence'],['⏰',"Amelia's Clock",'Telling the time'],
-  ['🍕','Picnic Fractions','Halves, quarters and thirds'],['🔷','Shape Detective','2D and 3D shapes']];
+/* ---- pictures for the Round 2 games ---- */
+function choicesS(ans,cands,n){const s=[ans];for(const c of shuffle(cands))if(s.length<n&&!s.includes(c))s.push(c);return shuffle(s);}
+const money=p=>p>=100?`£${Math.floor(p/100)}${p%100?'.'+String(p%100).padStart(2,'0'):''}`:`${p}p`;
+const sayMoney=p=>p>=100?`${Math.floor(p/100)} pound${p>=200?'s':''}${p%100?' '+(p%100)+'p':''}`:`${p}p`;
+function coinSVG(v){const C={1:['1p','#c8743a',15],2:['2p','#c8743a',19],5:['5p','#d3d7de',13],10:['10p','#d3d7de',19],20:['20p','#d3d7de',17],50:['50p','#d3d7de',21],100:['£1','#e8c04a',18],200:['£2','#e8c04a',21]};
+  const [t,c,r]=C[v],z=2*r+6,m=z/2,edge=v<=2?'#8a4a20':v>=100?'#a8801a':'#8a8f98';
+  const body=(v===20||v===50)?`<polygon points="${Array.from({length:7},(_,i)=>{const a=-Math.PI/2+i*2*Math.PI/7;return (m+Math.cos(a)*r).toFixed(1)+','+(m+Math.sin(a)*r).toFixed(1);}).join(' ')}" fill="${c}" stroke="${edge}" stroke-width="2"/>`
+    :`<circle cx="${m}" cy="${m}" r="${r}" fill="${c}" stroke="${edge}" stroke-width="2"/>`+(v===200?`<circle cx="${m}" cy="${m}" r="${(r*.66).toFixed(1)}" fill="#d3d7de"/>`:'');
+  return `<svg class="coin" viewBox="0 0 ${z} ${z}" style="width:calc(var(--u)*${(z/4.2).toFixed(2)})" aria-label="${t} coin">${body}<text x="${m}" y="${(m+r*.27).toFixed(1)}" text-anchor="middle" font-size="${(r*.72).toFixed(1)}" font-weight="800" fill="#3a2a1a" font-family="Fredoka,sans-serif">${t}</text></svg>`;}
+function timeLabel(h,m){const nh=h%12+1;if(m===0)return `${h} o'clock`;if(m===30)return `half past ${h}`;if(m===15)return `quarter past ${h}`;if(m===45)return `quarter to ${nh}`;return m<30?`${m} past ${h}`:`${60-m} to ${nh}`;}
+function clockSVG(h,m,help){
+  let s=`<svg viewBox="0 0 200 200" class="clock" aria-label="clock"><circle cx="100" cy="100" r="94" fill="#fff" stroke="#e2456b" stroke-width="8"/>`;
+  if(help)s+=`<path d="M100 100 L100 12 A88 88 0 0 1 100 188Z" fill="#e3f7d6"/><path d="M100 100 L100 188 A88 88 0 0 1 100 12Z" fill="#ffe3ec"/>
+    <text x="140" y="104" font-size="13" font-weight="800" fill="#2f8a4a" text-anchor="middle">past</text><text x="60" y="104" font-size="13" font-weight="800" fill="#c0305a" text-anchor="middle">to</text>`;
+  for(let i=0;i<60;i++){const a=i*6*Math.PI/180,r1=i%5?83:77;s+=`<line x1="${(100+Math.sin(a)*r1).toFixed(1)}" y1="${(100-Math.cos(a)*r1).toFixed(1)}" x2="${(100+Math.sin(a)*88).toFixed(1)}" y2="${(100-Math.cos(a)*88).toFixed(1)}" stroke="#5a4a3e" stroke-width="${i%5?1.4:3}"/>`;}
+  for(let n=1;n<=12;n++){const a=n*30*Math.PI/180;s+=`<text x="${(100+Math.sin(a)*63).toFixed(1)}" y="${(100-Math.cos(a)*63+7).toFixed(1)}" text-anchor="middle" font-size="20" font-weight="800" fill="#2a2320" font-family="Fredoka,sans-serif">${n}</text>`;
+    if(help){const b=n*30*Math.PI/180;s+=`<text x="${(100+Math.sin(b)*45).toFixed(1)}" y="${(100-Math.cos(b)*45+4).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="#3fa0e0">${(n*5)%60||"o'clock"}</text>`;}}
+  const ha=((h%12)+m/60)*30*Math.PI/180,ma=m*6*Math.PI/180;
+  s+=`<line x1="100" y1="100" x2="${(100+Math.sin(ha)*44).toFixed(1)}" y2="${(100-Math.cos(ha)*44).toFixed(1)}" stroke="#2a2320" stroke-width="9" stroke-linecap="round"/>
+    <line x1="100" y1="100" x2="${(100+Math.sin(ma)*72).toFixed(1)}" y2="${(100-Math.cos(ma)*72).toFixed(1)}" stroke="#e2456b" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="100" r="7" fill="#2a2320"/>`;
+  return s+'</svg>';}
+const FR={'1/2':'½','1/3':'⅓','1/4':'¼','3/4':'¾','2/3':'⅔','2/4':'²⁄₄'};
+function pieSVG(n,k){let s=`<svg viewBox="0 0 200 200" class="pie">`;
+  if(n===2||n===4||n===3)for(let i=0;i<n;i++){const a0=-Math.PI/2+i*2*Math.PI/n,a1=a0+2*Math.PI/n;
+    s+=`<path d="M100 100 L${(100+Math.cos(a0)*80).toFixed(1)} ${(100+Math.sin(a0)*80).toFixed(1)} A80 80 0 0 1 ${(100+Math.cos(a1)*80).toFixed(1)} ${(100+Math.sin(a1)*80).toFixed(1)}Z" fill="${i<k?'#ff8f4a':'#fff3e0'}" stroke="#a8763e" stroke-width="4"/>`;}
+  return s+'</svg>';}
+function barSVG(n,k){let s=`<svg viewBox="0 0 220 90" class="pie bar">`;const w=200/n;for(let i=0;i<n;i++)s+=`<rect x="${10+i*w}" y="15" width="${w}" height="60" fill="${i<k?'#4fc3a1':'#eafaf4'}" stroke="#2f8a6a" stroke-width="4"/>`;return s+'</svg>';}
+function polyPts(n,r,rot){return Array.from({length:n},(_,i)=>{const a=(rot+i*360/n)*Math.PI/180;return [100+Math.cos(a)*r,100+Math.sin(a)*r];});}
+const SIDES={circle:0,oval:0,triangle:3,square:4,rectangle:4,pentagon:5,hexagon:6,octagon:8};
+function shape2D(name,dots){let el='',pts=null;const f='#8e5bd6';
+  if(name==='circle')el=`<circle cx="100" cy="100" r="72" fill="${f}"/>`;
+  else if(name==='oval')el=`<ellipse cx="100" cy="100" rx="88" ry="56" fill="${f}"/>`;
+  else{pts=name==='square'?[[35,35],[165,35],[165,165],[35,165]]:name==='rectangle'?[[12,55],[188,55],[188,145],[12,145]]:polyPts(SIDES[name],78,name==='octagon'?-67.5:-90);
+    el=`<polygon points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" fill="${f}" stroke="#5b3aa8" stroke-width="5" stroke-linejoin="round"/>`;
+    if(dots)el+=pts.map((p,i)=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="12" fill="#ffc93c" stroke="#fff" stroke-width="2"/><text x="${p[0].toFixed(1)}" y="${(p[1]+5).toFixed(1)}" text-anchor="middle" font-size="14" font-weight="800" fill="#2a2320">${i+1}</text>`).join('');}
+  return `<svg viewBox="0 0 200 200" class="shape">${el}</svg>`;}
+function shape3D(name){const f='#3fa0e0',d='#2a7ab8',l='#9fd8ff';let s='';
+  if(name==='cube')s=`<polygon points="40,75 120,75 120,155 40,155" fill="${f}"/><polygon points="40,75 80,40 160,40 120,75" fill="${l}"/><polygon points="120,75 160,40 160,120 120,155" fill="${d}"/>`;
+  if(name==='cuboid')s=`<polygon points="15,85 140,85 140,155 15,155" fill="${f}"/><polygon points="15,85 55,55 180,55 140,85" fill="${l}"/><polygon points="140,85 180,55 180,125 140,155" fill="${d}"/>`;
+  if(name==='sphere')s=`<defs><radialGradient id="sph" cx=".35" cy=".3"><stop offset="0" stop-color="${l}"/><stop offset="1" stop-color="${d}"/></radialGradient></defs><circle cx="100" cy="100" r="75" fill="url(#sph)"/><ellipse cx="100" cy="100" rx="75" ry="20" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 6" opacity=".6"/>`;
+  if(name==='cylinder')s=`<rect x="50" y="45" width="100" height="110" fill="${f}"/><ellipse cx="100" cy="155" rx="50" ry="16" fill="${d}"/><ellipse cx="100" cy="45" rx="50" ry="16" fill="${l}"/>`;
+  if(name==='cone')s=`<path d="M100 25 L155 150 A55 17 0 0 1 45 150Z" fill="${f}"/><ellipse cx="100" cy="150" rx="55" ry="17" fill="${d}"/>`;
+  if(name==='pyramid')s=`<polygon points="100,25 35,145 125,165" fill="${f}"/><polygon points="100,25 125,165 170,135" fill="${d}"/>`;
+  return `<svg viewBox="0 0 200 200" class="shape">${s}</svg>`;}
+const S3={cube:{faces:6,vertices:8,say:'A cube has 6 square faces, like a dice.'},cuboid:{faces:6,vertices:8,say:'A cuboid is like a box. It has 6 faces.'},
+  pyramid:{faces:5,vertices:5,say:'This pyramid has a square base and 4 triangle faces. That makes 5.'},cylinder:{faces:3,say:'A cylinder has 2 flat circles and 1 curved face.'},
+  cone:{faces:2,say:'A cone has 1 flat circle and 1 curved face.'},sphere:{faces:1,say:'A sphere is like a ball. It has 1 curved face.'}};
+const NUMW=['zero','one','two','three','four'];
+
+/* ---- Round 2 games ---- */
+Object.assign(MGAMES,{
+ tens:{name:'Tens and Ones',icon:'🧱',topic:'Place value: tens and ones',who:'dad',theme:'block',
+  intro:"Let's build a tower! Tell me about tens and ones.",
+  make(L){
+    if(L<=2&&Math.random()<(L<=1?1:.5)){const n=ri(L<=1?11:21,L<=1?49:99);
+      return {show:`${hintBlocks(n).replace(/<b>.*<\/b>/,'')}<div class="qsmall">What number is this? ${QB}</div>`,say:'What number is this? Count the tens, then the ones.',ans:n,
+        opts:choices(n,[n+10,n-10,n+1,n-1,(n%10)*10+Math.floor(n/10)],3),hint:hintBlocks(n),hintSay:`Count the tens sticks: ${Math.floor(n/10)} tens. Then the ones.`};}
+    if(L<=2){const n=ri(21,99),t=Math.random()<.5;const ans=t?Math.floor(n/10):n%10;
+      return {show:`How many <b>${t?'tens':'ones'}</b> in ${n}? ${QB}`,say:`How many ${t?'tens':'ones'} are there in ${n}?`,ans,opts:choices(ans,[ans+1,ans-1,t?n%10:Math.floor(n/10)],3),
+        hint:hintBlocks(n),hintSay:`${n} is ${Math.floor(n/10)} tens and ${n%10} ones.`};}
+    if(L===3){const n=ri(21,99),tt=Math.floor(n/10)*10,o=n%10,f=ri(0,1);
+      return f?{show:`${tt} + ${o} = ${QB}`,say:`${tt} add ${o}?`,ans:n,opts:choices(n,[tt+o*10>99?n+10:o*10+tt/10,n+10,n-10,n+1],4),hint:hintBlocks(n),hintSay:`${tt} is ${tt/10} tens. Add ${o} ones.`}
+        :{show:`${n} = ${tt} + ${QB}`,say:`${n} is ${tt} and what?`,ans:o,opts:choices(o,[o+1,o-1,tt/10,o+10],4),hint:hintBlocks(n),hintSay:`${n} is ${tt} and some ones. How many ones?`};}
+    if(L===4){const n=ri(12,88),more=Math.random()<.5,ans=more?n+10:n-10;
+      return {show:`10 ${more?'more':'less'} than ${n} is ${QB}`,say:`What is 10 ${more?'more':'less'} than ${n}?`,ans,opts:choices(ans,[more?n+1:n-1,more?n-10:n+10,ans+1,ans-1],4),
+        hint:hintBlocks(n),hintSay:`Ten ${more?'more':'less'} means one ${more?'more':'less'} tens stick. The ones stay the same.`};}
+    const n=ri(23,98),d=Math.floor(n/10),ans=d*10;
+    if(Math.random()<.5)return {show:`In <b>${n}</b>, the digit <b>${d}</b> is worth ${QB}`,say:`In ${n}, what is the ${d} worth?`,ans,opts:choices(ans,[d,ans+1,n%10*10||d+1],4),hint:hintBlocks(n),hintSay:`The ${d} is in the tens place, so it is worth ${d} tens.`};
+    const nums=choices(n,[n+9,n-9,n+18,n-1,n+1],3),big=Math.max(...nums);
+    return {show:`Which is the <b>biggest</b>?`,say:`Which number is the biggest: ${nums.join(', ')}?`,ans:big,opts:nums,hint:`<div class="hcmp">${nums.map(hintBlocks).join('')}</div>`,hintSay:'Look at the tens first. More tens means bigger.'};}},
+ market:{name:"Mum's Market",icon:'🛒',topic:'Money: pounds and pence',who:'mum',theme:'coin',
+  intro:"Welcome to my market! Let's count money and give change.",
+  make(L){
+    if(L<=3){const pool=L<=1?[1,2,5,10]:L===2?[2,5,10,20]:[5,10,20,50];let coins;
+      do{coins=Array.from({length:ri(2,L<=1?3:4)},()=>rnd(pool));}while(coins.reduce((a,b)=>a+b,0)>(L<=1?20:L===2?50:100));
+      coins.sort((a,b)=>b-a);const sum=coins.reduce((a,b)=>a+b,0),opts=choices(sum,[sum+1,sum-1,sum+5,sum-5,sum+10,sum-10,sum+2],L<=2?3:4);
+      let run=0;return {show:`<div class="coins">${coins.map(coinSVG).join('')}</div><div class="qsmall">How much money? ${QB}</div>`,say:'How much money is there?',ans:sum,opts,
+        labels:Object.fromEntries(opts.map(o=>[o,money(o)])),boxLabels:{[sum]:money(sum)},
+        hint:`<div class="coins">${coins.map(c=>{run+=c;return `<span class="crun">${coinSVG(c)}<b>${run}p</b></span>`;}).join('')}</div>`,hintSay:'Start with the biggest coin, then count on.'};}
+    const pay=L===4?rnd([20,50]):100,price=L===4?(pay===20?ri(5,18):ri(3,9)*5):ri(3,19)*5,ans=pay-price,item=rnd(['🍎','🍌','🥕','🧀','🍓','🥒','🍐','🥚']);
+    const opts=choices(ans,[ans+5,ans-5,ans+1,ans-1,ans+10,price],4);
+    return {show:`<div class="shopq"><span class="item">${item}</span> costs <b>${money(price)}</b>. Pay with ${coinSVG(pay)}</div><div class="qsmall">Change? ${QB}</div>`,
+      say:`It costs ${sayMoney(price)}. You pay with ${sayMoney(pay)}. How much change?`,ans,opts,labels:Object.fromEntries(opts.map(o=>[o,money(o)])),boxLabels:{[ans]:money(ans)},
+      hint:hintLine(price,ans,false),hintSay:`Count up from ${sayMoney(price)} to ${sayMoney(pay)}.`};}},
+ clock:{name:"Amelia's Clock",icon:'⏰',topic:'Telling the time',who:'amelia',theme:'clock',
+  intro:"Let's tell the time! Look at both hands on the clock.",
+  make(L){const h=ri(1,12),m=L<=1?0:L===2?rnd([0,30]):L===3?rnd([0,15,30,45]):L===4?ri(0,6)*5:ri(0,11)*5,ans=timeLabel(h,m),nh=h%12+1,ph=h===1?12:h-1;
+    const c=[timeLabel(nh,m),timeLabel(ph,m),timeLabel(h,(m+30)%60),timeLabel(ri(1,12),m)];
+    if(L>=3)c.push(timeLabel(h,(m+15)%60),timeLabel(h,(m+45)%60));if(L>=4)c.push(timeLabel(h,(m+5)%60),timeLabel(h,(m+55)%60),timeLabel(nh,(60-m)%60));
+    if(m===0&&L<=2)c.push(`${h} o'clock`.replace(String(h),String(ph)),`half past ${h}`);
+    return {show:`<div class="clockq">${clockSVG(h,m)}</div><div class="qsmall">What time is it?</div>`,say:'What time does the clock say?',ans,opts:choicesS(ans,c.filter(x=>x!==ans),L<=2?3:4),
+      hint:clockSVG(h,m,true),hintSay:m===0?`The long hand points to 12, so it is o'clock. The short hand points to ${h}.`:m===30?`The long hand points to 6. That means half past.`
+        :m<30?`The long hand is on the past side. Count in fives: ${m} minutes past.`:`The long hand is on the to side. ${60-m} minutes to ${nh}.`};}},
+ pizza:{name:'Picnic Fractions',icon:'🍕',topic:'Halves, quarters and thirds',who:'mum',theme:'slice',
+  intro:"Let's share our picnic fairly! Find the fractions.",
+  make(L){
+    if(L<=2||(L===5&&Math.random()<.5)){const pool=L<=1?[[2,1],[4,1]]:[[2,1],[4,1],[3,1],[4,3],[3,2],[4,2]],[n,k]=rnd(pool),ans=`${k}/${n}`,bar=Math.random()<.4;
+      const bad=ans==='2/4'?['1/2']:ans==='1/2'?['2/4']:[];
+      const opts=choicesS(ans,Object.keys(FR).filter(x=>x!==ans&&!bad.includes(x)),L<=1?3:4);
+      return {show:`${bar?barSVG(n,k):pieSVG(n,k)}<div class="qsmall">What fraction is coloured? ${QB}</div>`,say:'What fraction is coloured in?',ans,opts,labels:FR,boxLabels:FR,
+        hint:`${bar?barSVG(n,k):pieSVG(n,k)}<p class="hsmall">${n} equal parts. ${k} coloured.</p>`,hintSay:`Count the equal parts. There are ${n}, and ${k} ${k===1?'is':'are'} coloured.`};}
+    const d=L===3?rnd([2,4]):rnd([2,3,4]),num=L===3?1:(d===4?rnd([1,3]):d===3?rnd([1,2]):1),total=d*ri(1,L===3?5:4),ans=total/d*num,fr=`${num}/${d}`,food=rnd(['🍓','🍎','🧁','🍪','🍇','🥕']);
+    const word=(d===2?'half':d===3?'third':'quarter')+(num>1?'s':'');
+    return {show:`<div class="qitems">${food.repeat(total)}</div><div class="qsmall">What is ${FR[fr]} of ${total}? ${QB}</div>`,say:`What is ${NUMW[num]} ${word} of ${total}?`,ans,opts:choices(ans,[ans+1,ans-1,total/d,total-ans,ans*2,total],L<=3?3:4),
+      hint:`<div class="fgroups">${Array.from({length:d},(_,i)=>`<span class="${i<num?'on':''}">${food.repeat(total/d)}</span>`).join('')}</div>`,
+      hintSay:`Share ${total} into ${d} equal groups. ${num===1?'One group is':num+' groups are'} the answer.`};}},
+ shapes:{name:'Shape Detective',icon:'🔷',topic:'2D and 3D shapes',who:'dad',theme:'gem',
+  intro:"Let's be shape detectives! Look closely at each shape.",
+  make(L){
+    if(L<=2){const names=L<=1?['circle','triangle','square','rectangle']:Object.keys(SIDES),n=rnd(names);
+      if(L===2&&SIDES[n]&&Math.random()<.4)return {show:`${shape2D(n)}<div class="qsmall">How many sides? ${QB}</div>`,say:'How many sides does this shape have?',ans:SIDES[n],opts:choices(SIDES[n],[SIDES[n]+1,SIDES[n]-1,SIDES[n]+2],3),hint:shape2D(n,true),hintSay:'Count the corners. There is one side between each corner.'};
+      return {show:`${shape2D(n)}<div class="qsmall">What is this shape?</div>`,say:'What is this shape called?',ans:n,opts:choicesS(n,names.filter(x=>x!==n),L<=1?3:4),
+        hint:shape2D(n,true),hintSay:SIDES[n]?`It has ${SIDES[n]} sides and ${SIDES[n]} corners.`:'It is round, with no corners at all.'};}
+    if(L===3){const n=rnd(['triangle','square','rectangle','pentagon','hexagon','octagon']),k=Math.random()<.5?'corners':'sides',a=SIDES[n];
+      return {show:`${shape2D(n)}<div class="qsmall">How many ${k}? ${QB}</div>`,say:`How many ${k} does a ${n} have?`,ans:a,opts:choices(a,[a+1,a-1,a+2,a-2],4),hint:shape2D(n,true),hintSay:'Count each yellow dot. Corners and sides are the same number.'};}
+    const names=Object.keys(S3),n=rnd(names);
+    if(L===4)return {show:`${shape3D(n)}<div class="qsmall">What is this 3D shape?</div>`,say:'What is this 3D shape called?',ans:n,opts:choicesS(n,names.filter(x=>x!==n),4),hint:shape3D(n),hintSay:S3[n].say};
+    const vq=S3[n].vertices&&Math.random()<.4,ans=vq?S3[n].vertices:S3[n].faces;
+    return {show:`${shape3D(n)}<div class="qsmall">How many ${vq?'corners (vertices)':'faces'} does a ${n} have? ${QB}</div>`,say:`How many ${vq?'corners':'faces'} does a ${n} have?`,ans,opts:choices(ans,[ans+1,ans-1,ans+2,ans-2],4),
+      hint:shape3D(n),hintSay:vq?`Count the pointy corners. A ${n} has ${ans}.`:S3[n].say};}},
+ mixed:{name:'Mixed Challenge',icon:'🌟',topic:'A bit of everything',who:'mum',theme:'mixed',
+  intro:"A mixed challenge! Questions from every game. You can do it!",
+  make(){const ids=Object.keys(MGAMES).filter(k=>k!=='mixed'),id=rnd(ids),q=MGAMES[id].make(mp(id).level);q.theme=MGAMES[id].theme;return q;}}
+});
+const MSOON=[];
+const STRIPS={block:['linear-gradient(#d8f0ff,#a8d8ff)','🧱🧱🧱🧱🧱🧱🧱🧱'],coin:['linear-gradient(#fff3d6,#ffd98a)','🍎🍌🥕🧀🍞🥛🍓🥚'],clock:['linear-gradient(#ffe3ec,#ffd0e0)','🌅🥣🎒🏫🍎⚽🛁🌙'],
+  slice:['linear-gradient(#e3f7d6,#bfe8a8)','🧺🍓🥪🧃🍰🍇🧁🍌'],gem:['linear-gradient(#efe6ff,#d6c4ff)','🔷🔶🟣🟢🔺⭐💗🟦'],mixed:['linear-gradient(#fff6c8,#ffe27a)','🌟🌟🌟🌟🌟🌟🌟🌟']};
 const STICKERS=['🦄','🐬','🦋','🌈','🚀','🐼','🦊','🐢','🌻','🍦','🎈','🐙','🦁','🐝','🌟','🍓','🐧','🦕','🎨','🧁','🐞','🦜','🍉','🏆'];
 const PRAISE={amelia:['Yes! Well done!','Brilliant!','You got it!','Super!'],mum:['Excellent!','Clever girl!','That\'s right!','Wonderful!'],dad:['Spot on!','Great work!','Fantastic!','Correct!']};
 
@@ -1856,7 +2027,8 @@ function openMaths(){
   chest.hidden=true;dim.hidden=true;panel.hidden=true;$('#mapPanel').hidden=true;stage.classList.add('onmap');
   renderHub();$('#mathPanel').hidden=false;
 }
-function closeMaths(){$('#mathPanel').hidden=true;try{speechSynthesis.cancel();}catch(e){}showMap(mapWorld);}
+function closeMaths(){$('#mathPanel').hidden=true;try{speechSynthesis.cancel();}catch(e){}
+  if(PARENT.hunt)showMap(mapWorld);else{stage.classList.remove('onmap');showStart();}}
 function renderHub(){
   const tiles=Object.entries(MGAMES).map(([id,g])=>{const p=mp(id);
     return `<button class="mtile" data-mg="${id}"><i>${g.icon}</i><b>${g.name}</b><small>${g.topic}</small><span class="mlv">Level ${p.level} of 5 ${p.best?'· '+'⭐'.repeat(p.best):''}</span></button>`;}).join('')
@@ -1878,6 +2050,7 @@ function stripHTML(){
     return s+`<text x="60" y="34" text-anchor="middle" font-size="30">${n>=8?'':'👨‍👩‍👧'}</text><text x="740" y="34" text-anchor="middle" font-size="30">${n>=8?'👨‍👩‍👧':'🏰'}</text></svg>`;}
   if(g.theme==='stone')return `<div class="mpond">${Array.from({length:9},(_,i)=>`<span class="pad${i<=n?' done':''}" style="left:${4+i*11.5}%"></span>`).join('')}<span class="frog" style="left:${4+Math.min(n,8)*11.5}%">🐸</span><span class="pgoal">🏝️</span></div>`;
   if(g.theme==='chest')return `<div class="mgems">${Array.from({length:8},(_,i)=>`<span class="${i<n?'on':''}${i===n-1?' new':''}">💎</span>`).join('')}</div>`;
+  if(STRIPS[g.theme]){const [bg,items]=STRIPS[g.theme];return `<div class="mgen" style="background:${bg}">${[...items].filter(c=>c.trim()).slice(0,8).map((e,i)=>`<span class="${i<n?'on':''}${i===n-1?' new':''}">${e}</span>`).join('')}</div>`;}
   return `<div class="mcroc"><span class="croc">🐊</span>${Array.from({length:8},(_,i)=>`<span class="fish${i<n?' on':''}">🐟</span>`).join('')}</div>`;
 }
 function renderGame(){
@@ -1892,14 +2065,14 @@ function nextQ(){
   if(MS.n>=8)return endMaths();
   const q=MS.q=MS.g.make(MS.level);MS.tries=0;MS.lock=false;
   $('#mq').innerHTML=q.show;$('#mqn').textContent=MS.n+1;$('#mhint').hidden=true;
-  $('#mans').innerHTML=q.opts.map(v=>`<button class="mbtn t-${MS.g.theme}" data-v="${esc(String(v))}">${q.labels&&q.labels[v]?q.labels[v]:v}</button>`).join('');
+  $('#mans').innerHTML=q.opts.map(v=>`<button class="mbtn t-${q.theme||MS.g.theme}" data-v="${esc(String(v))}">${q.labels&&q.labels[v]?q.labels[v]:v}</button>`).join('');
   mSay(MS.g.who,q.say);
 }
 async function mAnswer(btn){
   if(MS.lock||btn.disabled)return;const q=MS.q,v=btn.dataset.v;ac();
   if(String(q.ans)===v){
     MS.lock=true;if(!MS.tries)MS.first++;MS.n++;sfx.found();btn.classList.add('right');
-    const box=$('#mq .qbox');if(box){box.textContent=q.labels?(v):v;box.classList.add('done');}
+    const box=$('#mq .qbox');if(box){box.innerHTML=(q.boxLabels&&q.boxLabels[v])||esc(v);box.classList.add('done');}
     if(MS.g.theme==='sign'&&q.big){$('#mq').innerHTML=`🐊 eats <b>${v}</b>!`;}
     $('#mathcard .mstrip').innerHTML=stripHTML();
     if(MS.g.theme==='sign'){const c=$('#mathcard .croc');if(c){c.classList.add('chomp');}}
@@ -1916,6 +2089,7 @@ function endMaths(){
   p.rounds++;p.right+=first;p.asked+=8;p.best=Math.max(p.best,stars);
   let lvl='';if(first>=7&&p.level<5){p.level++;lvl=`Level up! Next time: level ${p.level}.`;}else if(first<=3&&p.level>1){p.level--;lvl=`Next time will be a bit easier.`;}
   const owned=MPROG._stickers,fresh=STICKERS.filter(s=>!owned.includes(s)),st=rnd(fresh.length?fresh:STICKERS);owned.push(st);saveM();
+  const unlocked=HATS.find(x=>x[3]===owned.length);if(unlocked)lvl+=` 🎁 You unlocked the ${unlocked[2]} in Dress Up!`;
   sfx.fanfare();confetti();
   $('#mathcard').innerHTML=`<div class="mend"><div class="stars">${[1,2,3].map(k=>`<span class="${k<=stars?'':'off'}">⭐</span>`).join('')}</div>
     <h1>${stars===3?'Amazing!':stars===2?'Great job!':'Well done!'}</h1><p>${first} of 8 right first time. ${lvl}</p>
@@ -1969,7 +2143,14 @@ function patternSVG(p,x1,y1,x2,y2,top){if(!p||p==='plain')return '';const c=top=
   if(p==='stars')for(let y=y1+14,r=0;y<y2-6;y+=20,r++)for(let x=x1+10+(r%2?10:0);x<x2-6;x+=20)s+=starfish(x,y,5.5,c);
   if(p==='hearts')for(let y=y1+14,r=0;y<y2-6;y+=18,r++)for(let x=x1+10+(r%2?9:0);x<x2-6;x+=18)s+=`<path d="M${x} ${y+4} l-5 -5 a2.8 2.8 0 0 1 5 -3.5 a2.8 2.8 0 0 1 5 3.5z" fill="${c}"/>`;
   return s;}
-const HATS=[['none','✖️','No hat'],['crown','👑','Crown'],['cap','🧢','Cap'],['sunhat','👒','Sun hat'],['flowers','🌸','Flower crown'],['wizard','🧙','Wizard hat'],['bunny','🐰','Bunny ears']];
+/* hats; the last four are rewards unlocked by collecting maths stickers */
+const HATS=[['none','✖️','No hat'],['crown','👑','Crown'],['cap','🧢','Cap'],['sunhat','👒','Sun hat'],['flowers','🌸','Flower crown'],['wizard','🧙','Wizard hat'],['bunny','🐰','Bunny ears'],
+  ['tiara','💎','Tiara',3],['party','🥳','Party hat',5],['pirate','🏴‍☠️','Pirate hat',8],['unicorn','🦄','Unicorn horn',12]];
+const stickerCount=()=>(MPROG._stickers||[]).length;
+/* parent controls: switch off the fun parts so only maths shows */
+const PARENT={hunt:true,dress:true};try{Object.assign(PARENT,JSON.parse(localStorage.getItem('atf-parent')||'{}'));}catch(e){}
+const saveParent=()=>{try{localStorage.setItem('atf-parent',JSON.stringify(PARENT));}catch(e){}};
+const PGATE={ask:false,key:'',a:0,b:0,bad:false};
 function hatSVG(kind,kid){const hr=kid?29:24,top=(kid?48:46)-hr;
   if(kind==='crown')return `<path d="M${50-hr*.7} ${top+8} L${50-hr*.7} ${top-12} L${50-hr*.35} ${top} L50 ${top-17} L${50+hr*.35} ${top} L${50+hr*.7} ${top-12} L${50+hr*.7} ${top+8}Z" fill="#ffc93c" stroke="#d4a017" stroke-width="2" stroke-linejoin="round"/><circle cx="50" cy="${top+1}" r="3" fill="#e2456b"/><circle cx="${50-hr*.42}" cy="${top+3}" r="2.2" fill="#3fa0e0"/><circle cx="${50+hr*.42}" cy="${top+3}" r="2.2" fill="#4fc3a1"/>`;
   if(kind==='cap')return `<path d="M${50-hr-1} ${top+15} Q50 ${top-16} ${50+hr+1} ${top+15}Z" fill="#3fa0e0"/><path d="M${50+hr*.3} ${top+12} Q${50+hr+18} ${top+10} ${50+hr+20} ${top+17} Q${50+hr*.6} ${top+20} ${50+hr*.2} ${top+16}Z" fill="#2a7ab8"/><circle cx="50" cy="${top-1}" r="3" fill="#2a7ab8"/>`;
@@ -1979,6 +2160,11 @@ function hatSVG(kind,kid){const hr=kid?29:24,top=(kid?48:46)-hr;
   if(kind==='wizard')return `<ellipse cx="50" cy="${top+9}" rx="${hr+10}" ry="5" fill="#5b3aa8"/><path d="M${50-hr*.72} ${top+9} L${50+6} ${top-36} L${50+hr*.72} ${top+9}Z" fill="#7b4fc9"/><path d="M${50-3} ${top-14} l2 5 5 .5 -4 3 1.5 5 -4.5-3 -4.5 3 1.5-5 -4-3 5-.5z" fill="#ffd447"/><circle cx="${50+12}" cy="${top-2}" r="2" fill="#ffd447"/>`;
   if(kind==='bunny')return `<ellipse cx="${50-hr*.42}" cy="${top-12}" rx="7" ry="18" fill="#fff" stroke="#e8dcc6" stroke-width="2" transform="rotate(-12 ${50-hr*.42} ${top-12})"/><ellipse cx="${50-hr*.42}" cy="${top-12}" rx="3.5" ry="12" fill="#ffb3c9" transform="rotate(-12 ${50-hr*.42} ${top-12})"/>
     <ellipse cx="${50+hr*.42}" cy="${top-12}" rx="7" ry="18" fill="#fff" stroke="#e8dcc6" stroke-width="2" transform="rotate(12 ${50+hr*.42} ${top-12})"/><ellipse cx="${50+hr*.42}" cy="${top-12}" rx="3.5" ry="12" fill="#ffb3c9" transform="rotate(12 ${50+hr*.42} ${top-12})"/><path d="M${50-hr*.75} ${top+6} Q50 ${top-4} ${50+hr*.75} ${top+6}" stroke="#ff8fb1" stroke-width="4" fill="none"/>`;
+  if(kind==='tiara')return `<path d="M${50-hr*.7} ${top+9} Q50 ${top-4} ${50+hr*.7} ${top+9}" stroke="#d8dce6" stroke-width="4" fill="none"/><path d="M42 ${top+3} L50 ${top-13} L58 ${top+3}Z" fill="#e6e9f0" stroke="#b8bcc8" stroke-width="1.5"/><circle cx="50" cy="${top-2}" r="3.6" fill="#ff8fb1"/><circle cx="${50-hr*.42}" cy="${top+4}" r="2.4" fill="#8fd0ff"/><circle cx="${50+hr*.42}" cy="${top+4}" r="2.4" fill="#8fd0ff"/>`;
+  if(kind==='party')return `<path d="M${50-hr*.5} ${top+9} L53 ${top-30} L${50+hr*.5} ${top+9}Z" fill="#3fa0e0"/><path d="M${50-hr*.35} ${top-2} L${50+hr*.42} ${top+2} M${50-hr*.18} ${top-14} L${50+hr*.3} ${top-11}" stroke="#ffd447" stroke-width="4"/><circle cx="53" cy="${top-31}" r="5" fill="#e2456b"/>`;
+  if(kind==='pirate')return `<path d="M${50-hr-7} ${top+11} Q${50-hr*.4} ${top-18} 50 ${top-10} Q${50+hr*.4} ${top-18} ${50+hr+7} ${top+11} Q50 ${top+3} ${50-hr-7} ${top+11}Z" fill="#2a2a3a"/><circle cx="50" cy="${top-1}" r="5" fill="#fff"/><circle cx="48" cy="${top-2}" r="1.3" fill="#2a2a3a"/><circle cx="52" cy="${top-2}" r="1.3" fill="#2a2a3a"/><path d="M${50-hr*.8} ${top+8} Q50 ${top+2} ${50+hr*.8} ${top+8}" stroke="#ffd447" stroke-width="2" fill="none"/>`;
+  if(kind==='unicorn')return `<path d="M44 ${top+5} L50 ${top-27} L56 ${top+5}Z" fill="#ffd447" stroke="#e0a800" stroke-width="1.5"/><path d="M46 ${top-3} L54 ${top-7} M47 ${top-12} L53 ${top-15}" stroke="#e0a800" stroke-width="2"/>
+    <path d="M${50-hr*.75} ${top+8} L${50-hr*.55} ${top-8} L${50-hr*.35} ${top+6}Z M${50+hr*.75} ${top+8} L${50+hr*.55} ${top-8} L${50+hr*.35} ${top+6}Z" fill="#fff" stroke="#ffb3c9" stroke-width="2"/><circle cx="${50-hr*.5}" cy="${top+9}" r="3" fill="#b48cff"/><circle cx="${50+hr*.5}" cy="${top+9}" r="3" fill="#ff8fb1"/>`;
   return '';}
 function lookFor(w){const b=BASE_LOOKS[w],s=DRESS[w]||{},o=Object.assign({},b);
   if(s.top)o.top=s.top;if(s.shoes)o.shoes=s.shoes;
@@ -2028,7 +2214,9 @@ function renderDress(){
       ${out==='everyday'&&w!=='dad'?`<div class="drow"><b>✂️ Wear</b><div class="dsw"><button class="dstyle${styleOf(w)==='skirt'?' on':''}" data-style="skirt">👗 Skirt</button><button class="dstyle${styleOf(w)==='trousers'?' on':''}" data-style="trousers">👖 Trousers</button></div></div>`:''}
       ${out==='pyjamas'?'':row('bottom',out==='everyday'?(styleOf(w)==='skirt'&&w!=='dad'?'👗 Skirt':'👖 Trousers'):out==='hero'?'🦸 Cape':out==='suit'?'👔 Tie':out==='tutu'?'🩰 Tutu':out==='princess'?'✨ Frills':'🎀 Belt')}
       ${row('shoes','👟 Shoes')}${row('hair','💇 Hair')}
-      <div class="drow"><b>🎩 Hat</b><div class="dsw">${HATS.map(([k,i,n])=>`<button class="dhat${current(w,'hat')===k?' on':''}" data-hat="${k}" aria-label="${n}">${i}</button>`).join('')}</div></div>
+      <div class="drow"><b>🎩 Hat</b><div class="dsw">${HATS.map(([k,i,n,need])=>{const lock=need&&stickerCount()<need;
+        return `<button class="dhat${current(w,'hat')===k?' on':''}${lock?' locked':''}" data-hat="${k}"${lock?` data-need="${need}"`:''} aria-label="${n}${lock?', locked':''}">${i}${lock?`<em>🔒${need}</em>`:need?'<em class="new">★</em>':''}</button>`;}).join('')}</div></div>
+      <p class="dnote">🌟 Win stickers in Maths to unlock special hats! You have ${stickerCount()}.</p>
       <div class="btnrow"><button class="big alt" data-dreset>Reset ${p.name}</button><button class="big" data-dback>Done</button></div></div></div>`;}
 $('#dresscard').addEventListener('click',e=>{
   const t=e.target.closest('[data-dwho]');if(t){sfx.tap();dressWho=t.dataset.dwho;renderDress();say(dressWho,rnd(["Let's pick something nice!","What shall I wear?"]));return;}
@@ -2038,7 +2226,9 @@ $('#dresscard').addEventListener('click',e=>{
   const st=e.target.closest('[data-style]');if(st){sfx.ding();const d=(DRESS[dressWho]=DRESS[dressWho]||{});if(d.style!==st.dataset.style){d.style=st.dataset.style;delete d.bottom;}
     saveDress();applyLooks();renderDress();return;}
   const c=e.target.closest('[data-k]');if(c){sfx.ding();(DRESS[dressWho]=DRESS[dressWho]||{})[c.dataset.k]=c.dataset.c;saveDress();applyLooks();renderDress();return;}
-  const h=e.target.closest('[data-hat]');if(h){sfx.found();(DRESS[dressWho]=DRESS[dressWho]||{}).hat=h.dataset.hat;saveDress();applyLooks();renderDress();
+  const h=e.target.closest('[data-hat]');
+  if(h&&h.dataset.need){sfx.nope();speak(`Win ${h.dataset.need} stickers in the maths games to unlock this!`,1.4,'amelia');return;}
+  if(h){sfx.found();(DRESS[dressWho]=DRESS[dressWho]||{}).hat=h.dataset.hat;saveDress();applyLooks();renderDress();
     if(h.dataset.hat!=='none')speak(rnd(['I love it!','So pretty!','Ha ha! Brilliant!']),PEOPLE[dressWho].pitch,dressWho);return;}
   if(e.target.closest('[data-dreset]')){sfx.tap();delete DRESS[dressWho];saveDress();applyLooks();renderDress();return;}
   if(e.target.closest('[data-dback]')){sfx.tap();closeDress();}
