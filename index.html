@@ -253,6 +253,13 @@ button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
 .mdots{display:flex;justify-content:center;gap:calc(var(--u)*1.2)}
 .mdots button{font-family:var(--emoji);font-size:calc(var(--u)*2.6);line-height:1.2;background:#fff;border:calc(var(--u)*.3) solid #e8dcc6;border-radius:999px;padding:.15em .6em;cursor:pointer}
 .mdots button.on{border-color:var(--berry);background:#fff0f4}
+.mdots .roomb{font:700 calc(var(--u)*1.8)/1.2 var(--display);color:var(--ink);background:#fff6d6;border-color:var(--sun);margin-left:calc(var(--u)*1.5);padding:.35em .9em}
+.mspacer{width:calc(var(--u)*6);flex:none}
+.room{display:flex;flex-direction:column;gap:calc(var(--u)*1.1);margin-top:calc(var(--u)*1.6);text-align:left}
+.rrow{display:grid;grid-template-columns:calc(var(--u)*19) 1fr;align-items:center;gap:calc(var(--u)*1);background:#fff;border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*.8) calc(var(--u)*1.4);border:calc(var(--u)*.25) solid #efe4cf}
+.rrow b{font:700 calc(var(--u)*1.9)/1.1 var(--display);color:var(--moss)}
+.ritems{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.35);font-family:var(--emoji);font-size:calc(var(--u)*2.5);line-height:1.2}
+.ritems span.nope{filter:grayscale(1) opacity(.22)}
 .btnrow{display:flex;gap:calc(var(--u)*2);justify-content:center;flex-wrap:wrap}
 .big.alt{background:#fff;color:var(--berry);box-shadow:0 .18em 0 #e8c9d3;border:calc(var(--u)*.3) solid var(--berry)}
 .stars span.off{filter:grayscale(1) opacity(.3)}
@@ -262,6 +269,20 @@ button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
   background-image:radial-gradient(1.5px 16px at 20px 20px,rgba(225,238,255,.85) 98%,transparent),radial-gradient(1.5px 12px at 60px 70px,rgba(225,238,255,.7) 98%,transparent),radial-gradient(1px 10px at 35px 40px,rgba(225,238,255,.6) 98%,transparent);
   background-size:90px 110px,130px 150px,70px 90px;animation:rainfall .7s linear infinite}
 @keyframes rainfall{to{background-position:0 110px,0 150px,0 90px}}
+.snowfall{position:absolute;inset:0;z-index:1150;pointer-events:none;
+  background-image:radial-gradient(circle at 20px 20px,rgba(255,255,255,.95) 2.5px,transparent 3.5px),radial-gradient(circle at 70px 60px,rgba(255,255,255,.8) 2px,transparent 3px),radial-gradient(circle at 40px 95px,rgba(255,255,255,.7) 1.5px,transparent 2.5px);
+  background-size:100px 120px,140px 140px,80px 110px;animation:snowfall 7s linear infinite}
+@keyframes snowfall{to{background-position:0 120px,0 140px,0 110px}}
+.prints{position:absolute;inset:0;width:100%;height:100%;z-index:90;pointer-events:none}
+.aurora{animation:aur 6s ease-in-out infinite alternate}
+@keyframes aur{from{opacity:.4;transform:translateX(-25px)}to{opacity:.9;transform:translateX(25px)}}
+.spot .blocker{transform-box:fill-box;transition:transform .9s cubic-bezier(.3,1.3,.5,1)}
+.spot .boulder{transform-origin:center}.spot.opened .boulder{transform:translateX(80%) rotate(110deg)}
+.spot .door{transform-origin:50% 0}.spot.opened .door{transform:scaleY(-.55)}
+.spot .lid2{transform-box:view-box;transform-origin:20px 60px;transition:transform .6s cubic-bezier(.3,1.5,.5,1)}
+.spot.opened .lid2{transform:translateY(-16px) rotate(-24deg)}.spot.opened .padlock,.spot.unlockable .padlock{opacity:0;transition:opacity .4s}
+.spot.unlockable{filter:drop-shadow(0 0 calc(var(--u)*1) #ffd447)}
+.slot.keyslot{background:rgba(255,201,60,.22);margin-left:calc(var(--u)*.6)}
 .beam{animation:beam 2.4s ease-in-out infinite alternate}
 @keyframes beam{from{opacity:.12}to{opacity:.45}}
 .jumpx{animation:dolph 1.8s ease-in-out infinite}
@@ -550,7 +571,15 @@ const TRACKS={
   beach:{bpm:112,pad:'triangle',lead:'triangle',lv:.07,
     chords:[[60,64,67],[53,57,60],[55,59,62],[60,64,67]],
     mel:[72,_,76,79,_,76,72,_, 77,_,77,81,_,77,72,_, 74,_,79,83,_,79,74,_, 76,74,72,_,67,_,72,_],
-    bass:[1,0,0,1,0,0,1,0],drums:{k:[1,0,0,1,0,0,1,0],s:[0,0,1,0,0,0,1,0],h:[1,0,1,0,1,0,1,1]}}
+    bass:[1,0,0,1,0,0,1,0],drums:{k:[1,0,0,1,0,0,1,0],s:[0,0,1,0,0,0,1,0],h:[1,0,1,0,1,0,1,1]}},
+  snow:{bpm:120,pad:'sine',lead:'sine',lv:.08,
+    chords:[[60,64,67],[53,57,60],[53,57,60],[55,59,62]],
+    mel:[76,_,79,_,84,_,79,_, 81,_,77,_,72,_,_,_, 77,_,81,_,84,_,81,_, 79,_,74,_,71,_,_,_],
+    bass:[1,0,0,0,1,0,0,0],drums:{k:[1,0,0,0,1,0,0,0],s:[0,0,0,0,0,0,0,0],h:[1,1,1,1,1,1,1,1]}},
+  castle:{bpm:84,pad:'sine',lead:'triangle',lv:.07,arp:true,
+    chords:[[55,59,62],[52,55,59],[60,64,67],[62,66,69]],
+    mel:[79,_,_,83,_,81,79,_, 76,_,_,79,_,78,76,_, 72,_,_,76,_,79,84,_, 81,_,_,_,78,_,_,_],
+    bass:[1,0,0,0,1,0,0,0]}
 };
 const MUS={id:'forest',g:null,timer:0,step:0,next:0,audio:null,list:[],idx:0,noise:null};
 try{const m=localStorage.getItem('atf-music');if(m&&(TRACKS[m]||m==='off'))MUS.id=m;if(m==='mine')MUS.wantMine=true;MUS.shuffle=localStorage.getItem('atf-shuffle')==='on';}catch(e){}
@@ -603,7 +632,7 @@ function playMine(){
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function renderMusic(){
   if(MUS.view==='sound'){renderSound();return;}
-  const opts=[['forest','🌳','Forest Walk','Happy and bouncy'],['pop','🎤','Pop Party','Dance music'],['lullaby','🌙','Firefly Lullaby','Soft and sleepy'],['beach','🏝️','Beach Party','Sunny and fun'],['off','🔇','No music','A quiet forest']];
+  const opts=[['forest','🌳','Forest Walk','Happy and bouncy'],['pop','🎤','Pop Party','Dance music'],['lullaby','🌙','Firefly Lullaby','Soft and sleepy'],['beach','🏝️','Beach Party','Sunny and fun'],['snow','❄️','Snow Bells','Twinkly and bright'],['castle','🏰','Fairy Waltz','Magical and gentle'],['off','🔇','No music','A quiet forest']];
   const n=MUS.list.length,ticked=MUS.list.filter(s=>s.on).length;
   const mine=n
     ?`<button class="mopt wide${MUS.id==='mine'?' on':''}" data-m="mine"><i>📱</i><span>My songs<small>${ticked} of ${n} ticked</small></span></button>`
@@ -750,13 +779,46 @@ const CRITTERS={
   barrel:[['🐈','A ship cat! Meow!'],['🐟','Smelly fish! Pooh!'],['🐭','A little mouse! Squeak!']]
 };
 
+/* ---- Snowy Mountain and Fairy Castle hiding places ('team' = Dad opens it, then Amelia goes in) ---- */
+Object.assign(ROLE,{snowman:'any',drift:'any',icehole:'mum',igloo:'amelia',pine:'dad',sledge:'dad',icecave:'amelia',bigcave:'team',
+  flowerbed:'any',hedge:'any',fountain:'mum',well:'mum',mousehole:'amelia',fairyhouse:'amelia',window:'dad',statue:'dad',lockbox:'any',cellar:'team'});
+Object.assign(KIND,{icehole:'water',igloo:'small',pine:'high',sledge:'heavy',icecave:'small',fountain:'water',well:'water',mousehole:'small',fairyhouse:'small',window:'high',statue:'heavy'});
+Object.assign(LABEL,{snowman:'snowman',drift:'snow drift',icehole:'hole in the ice',igloo:'igloo',pine:'birdhouse high in the pine tree',sledge:'heavy sledge of logs',icecave:'little ice cave',bigcave:'cave blocked by a boulder',
+  flowerbed:'flower bed',hedge:'hedge',fountain:'fountain',well:'wishing well',mousehole:'mouse hole',fairyhouse:'fairy house',window:'tower window',statue:'heavy stone vase',lockbox:'locked box',cellar:'cellar door'});
+Object.assign(CRITTERS,{
+  snowman:[['🐦','A robin on the snowman!'],['❄️','Just snow!'],['🐇','A snow bunny!']],
+  drift:[['🐇','A white bunny!'],['❄️','Only snow. Brrr!'],['🐧','A penguin was hiding!']],
+  icehole:[['🐟','A cold little fish!'],['🐧','A penguin popped up!'],['🦭','A seal! Hello!']],
+  igloo:[['🐧','A penguin lives here!'],['🦊','A snow fox! Shh!'],['❄️','Just a cosy igloo.']],
+  pine:[['🐦','A robin in the birdhouse!'],['🦉','A snowy owl!'],['🌰','Only nuts.']],
+  sledge:[['🐿️','A squirrel!'],['❄️','Just snowy logs.'],['🐇','A bunny under the logs!']],
+  icecave:[['🦇','A sleepy bat!'],['🐧','A penguin!'],['❄️','Just icicles.']],
+  bigcave:[['🐻','A sleepy bear cub! Shh!'],['🦇','A little bat!'],['❄️','Only ice inside.']],
+  flowerbed:[['🐝','A busy bee! Buzz!'],['🐞','A ladybird!'],['🦋','A butterfly!']],
+  hedge:[['🐇','A bunny in the hedge!'],['🐦','A little bird!'],['🦔','A hedgehog!']],
+  fountain:[['🐸','A frog in the fountain!'],['🐟','A goldfish!'],['🦆','A duck!']],
+  well:[['🐸','A frog in the well!'],['🐟','A little fish!'],['💧','Just water.']],
+  mousehole:[['🐭','A little mouse! Squeak!'],['🧀','Only cheese!'],['🐭','A mouse family!']],
+  fairyhouse:[['🧚','A tiny fairy! Hello!'],['🐞','A ladybird lives here.'],['🐌','A snail!']],
+  window:[['🐦','A bird in the window!'],['🐈','A castle cat! Meow!'],['🌸','Only flowers.']],
+  statue:[['🐞','A ladybird!'],['🐌','A snail under the vase!'],['🐜','Just ants.']],
+  lockbox:[['✨','It was empty!']],
+  cellar:[['🐭','A mouse in the cellar!'],['🕯️','Just old candles.'],['🐈','A cat!']]
+});
+
 /* ---------- worlds and levels ---------- */
 const WORLDS=[
   {name:'Forest',icon:'🌳',map:'linear-gradient(#c6ecb0,#7cc35a)'},
   {name:'Seaside',icon:'🏖️',map:'linear-gradient(#9fe0ff 0 42%,#4fb3e8 42% 52%,#f5dca0 52%)'},
-  {name:'Snowy Mountain',icon:'❄️',map:'linear-gradient(#eaf4ff,#c4d8f0)',soon:true},
-  {name:'Fairy Castle',icon:'🏰',map:'linear-gradient(#ffd9ec,#cdbaff)',soon:true}
+  {name:'Snowy Mountain',icon:'❄️',map:'linear-gradient(#eaf4ff,#c4d8f0)'},
+  {name:'Fairy Castle',icon:'🏰',map:'linear-gradient(#ffd9ec,#cdbaff)'}
 ];
+const SNOW_DAY={sky1:'#8fcaf5',sky2:'#eef8ff',orb:'#fff3b0',mount:'#c9d8ea',far:'#5f8a7a',g1:'#ffffff',g2:'#d4e4f4',trunk:'#6b4a30',pine:'#2f6b4f'};
+const SNOW_NIGHT={sky1:'#0b1533',sky2:'#2a3f74',orb:'#f4f1d0',mount:'#4a5a80',far:'#1f3a3a',g1:'#dbe6f7',g2:'#9fb3d4',trunk:'#4a3220',pine:'#1f4a3a'};
+const CASTLE_DAY={sky1:'#9fd0ff',sky2:'#fff0f8',orb:'#ffe27a',hill:'#a6dd8a',castle:'#efe6f5',shade:'#cdbfe0',roof:'#c0508a',g1:'#8fd06a',g2:'#56a646',path:'#f2e2c4',
+  bark:'#7a4b28',l1:'#3f8f4a',l2:'#56b04a',l3:'#a6e07a',grass:'#3f8a35',flowers:['#ff8fb1','#ffd447','#b48cff','#ffffff','#ff6b6b'],cloud:'#ffffff'};
+const CASTLE_NIGHT={sky1:'#1a1840',sky2:'#5a3f8a',orb:'#fff6d0',hill:'#3f5a4a',castle:'#8f84b0',shade:'#6a5f8f',roof:'#7a3a6a',g1:'#3f6b46',g2:'#1f3d27',path:'#8a7a90',
+  bark:'#4a2e1c',l1:'#22503a',l2:'#2f6a45',l3:'#4a8a5a',grass:'#1d3d26',flowers:['#ffe9a8','#c9b6ff','#ffb3c9'],cloud:'#9a8fc0'};
 const SEA_DAY={sky1:'#62c2ff',sky2:'#e4f7ff',orb:'#ffe066',sea1:'#86dbf4',sea2:'#2f95d6',sand1:'#f7dfa6',sand2:'#e7c07a',wet:'#c9a45f',trunk:'#9a6a3a',trunkDark:'#7a4f28',
   leaf:'#3e9a4a',leaf2:'#7bd66a',rock:'#8f8578',rockLight:'#b5ab9d',rockLine:'#6d655b',island:'#5fae6a',boat:'#e2456b',cloud:'#ffffff'};
 const LEVELS=[
@@ -833,7 +895,72 @@ const LEVELS=[
     {t:'boat',x:1000,y:660,w:260,h:120,sx:880,sy:752},{t:'crabhole',x:1190,y:700,w:180,h:100,sx:1120,sy:790},{t:'rockpool',x:1120,y:885,w:360,h:150,sx:900,sy:915},
     {t:'seaweed',x:560,y:900,w:180,h:150,sx:460,sy:957},{t:'sandcastle',x:790,y:880,w:220,h:170,sx:700,sy:960},{t:'shells',x:1460,y:905,w:200,h:100,sx:1350,sy:955},
     {t:'bucket',x:500,y:700,w:130,h:130,sx:520,sy:805}],
-  items:[['🌟','evening star'],['🪙','gold coin'],['💎','sunset gem'],['👑','sea queen crown'],['🧜‍♀️','mermaid toy']]}
+  items:[['🌟','evening star'],['🪙','gold coin'],['💎','sunset gem'],['👑','sea queen crown'],['🧜‍♀️','mermaid toy']]},
+
+ /* ---- Snowy Mountain ---- */
+ {id:'w1',world:2,amb:'snow',snow:true,prints:true,intro:[['amelia',"Snow! Everything is white!"],['dad',"Look, footprints in the snow!"],['mum',"Let's follow them!"]],
+  name:'Snowy Hill',pal:SNOW_DAY,trees:[{x:1560,b:640,s:.8},{x:780,b:596,s:.45}],
+  spots:[{t:'pine',x:410,y:470,w:150,h:110,sx:410,sy:800},{t:'snowman',x:700,y:660,w:160,h:200,sx:610,sy:785},{t:'igloo',x:980,y:650,w:220,h:150,sx:890,sy:748},
+    {t:'sledge',x:1330,y:680,w:220,h:120,sx:1210,sy:785},{t:'icehole',x:1120,y:875,w:300,h:140,sx:930,sy:912},{t:'drift',x:600,y:905,w:220,h:110,sx:490,sy:952},
+    {t:'icecave',x:1460,y:900,w:200,h:130,sx:1330,sy:957}],
+  items:[['❄️','magic snowflake'],['🪙','gold coin'],['💎','ice gem'],['🧤','golden mitten']]},
+ {id:'w2',world:2,amb:'snow',intro:[['dad',"That cave is blocked by a big boulder."],['amelia',"Dad can move it, then I can crawl in!"]],
+  name:'Snowman Park',pal:SNOW_DAY,trees:[{x:1570,b:640,s:.75}],
+  spots:[{t:'pine',x:330,y:470,w:150,h:110,sx:330,sy:800},{t:'snowman',x:620,y:660,w:160,h:200,sx:530,sy:785},{t:'snowman',x:900,y:650,w:160,h:200,sx:815,sy:775},
+    {t:'bigcave',x:1300,y:650,w:240,h:170,sx:1180,sy:778},{t:'icehole',x:760,y:885,w:300,h:140,sx:560,sy:915},{t:'drift',x:1100,y:905,w:220,h:110,sx:990,sy:952},
+    {t:'igloo',x:1450,y:880,w:220,h:150,sx:1320,sy:955}],
+  items:[['🔮','snow globe'],['🪙','gold coin'],['🎁','little present'],['💍','frosty ring']]},
+ {id:'w3',world:2,amb:'snow',snow:true,intro:[['mum',"Look at all the penguins!"],['amelia',"I'll check inside the igloos!"]],
+  name:'Penguin Bay',pal:Object.assign({},SNOW_DAY,{sky1:'#7cc0f0',far:'#4f7a8a'}),trees:[{x:60,b:630,s:.7}],
+  spots:[{t:'pine',x:1380,y:470,w:150,h:110,sx:1380,sy:800},{t:'icehole',x:700,y:880,w:300,h:140,sx:480,sy:915},{t:'icehole',x:1150,y:690,w:300,h:140,sx:1010,sy:790},
+    {t:'igloo',x:560,y:660,w:220,h:150,sx:470,sy:765},{t:'drift',x:880,y:650,w:220,h:110,sx:830,sy:742},{t:'sledge',x:1480,y:900,w:220,h:120,sx:1350,sy:957},
+    {t:'icecave',x:1060,y:905,w:200,h:130,sx:950,sy:957},{t:'snowman',x:380,y:690,w:160,h:200,sx:470,sy:800}],
+  items:[['🐧','penguin toy'],['💎','blue crystal'],['🪙','gold coin'],['🐟','golden fish'],['⭐','star badge']]},
+ {id:'w4',world:2,amb:'snow',snow:true,intro:[['amelia',"An ice village!"],['dad',"Some places need teamwork today."]],
+  name:'Ice Village',pal:SNOW_DAY,trees:[{x:1580,b:630,s:.7}],
+  spots:[{t:'pine',x:330,y:470,w:150,h:110,sx:330,sy:800},{t:'igloo',x:640,y:650,w:220,h:150,sx:560,sy:752},{t:'igloo',x:1480,y:690,w:220,h:150,sx:1390,sy:795},
+    {t:'snowman',x:900,y:650,w:160,h:200,sx:815,sy:775},{t:'bigcave',x:1180,y:660,w:240,h:170,sx:1060,sy:788},{t:'icehole',x:760,y:885,w:300,h:140,sx:560,sy:915},
+    {t:'sledge',x:1130,y:900,w:220,h:120,sx:1010,sy:957},{t:'drift',x:1460,y:905,w:220,h:110,sx:1350,sy:955},{t:'icecave',x:500,y:905,w:200,h:130,sx:430,sy:957}],
+  items:[['🔔','silver bell'],['🎁','present'],['💎','ice diamond'],['🪙','gold coin'],['🧣','magic scarf']]},
+ {id:'w5',world:2,amb:'snowNight',aurora:true,prints:true,intro:[['mum',"Wow! The northern lights!"],['amelia',"Let's follow the footprints!"]],
+  name:'Northern Lights',pal:SNOW_NIGHT,trees:[],
+  spots:[{t:'pine',x:330,y:470,w:150,h:110,sx:330,sy:800},{t:'pine',x:1380,y:480,w:150,h:110,sx:1380,sy:800},{t:'snowman',x:600,y:650,w:160,h:200,sx:520,sy:775},
+    {t:'igloo',x:860,y:640,w:220,h:150,sx:780,sy:742},{t:'bigcave',x:1120,y:690,w:240,h:170,sx:985,sy:808},{t:'icehole',x:1150,y:885,w:300,h:140,sx:920,sy:915},
+    {t:'drift',x:620,y:905,w:220,h:110,sx:500,sy:952},{t:'sledge',x:1470,y:900,w:220,h:120,sx:1350,sy:957},{t:'icecave',x:840,y:905,w:200,h:130,sx:840,sy:962}],
+  items:[['🌟','aurora star'],['👑','snow queen crown'],['💎','glowing gem'],['🔮','crystal ball'],['🪙','gold coin']]},
+
+ /* ---- Fairy Castle ---- */
+ {id:'c1',world:3,amb:'castle',key:true,intro:[['amelia',"A fairy castle!"],['mum',"That box is locked. We need to find the key!"]],
+  name:'Flower Garden',clouds:true,pal:CASTLE_DAY,trees:[{x:60,b:650,s:.8}],
+  spots:[{t:'window',x:1300,y:440,w:120,h:130,sx:1300,sy:800},{t:'flowerbed',x:600,y:650,w:230,h:110,sx:600,sy:760},{t:'fountain',x:1000,y:870,w:300,h:170,sx:800,sy:912},
+    {t:'mousehole',x:900,y:650,w:160,h:120,sx:830,sy:752},{t:'fairyhouse',x:450,y:690,w:160,h:170,sx:550,sy:795},{t:'hedge',x:1500,y:880,w:200,h:150,sx:1380,sy:957},
+    {t:'lockbox',x:640,y:905,w:170,h:130,sx:530,sy:957},{t:'statue',x:1100,y:650,w:150,h:200,sx:1010,sy:775}],
+  items:[['🌹','magic rose'],['💍','fairy ring'],['🪙','gold coin'],['🦋','butterfly brooch']]},
+ {id:'c2',world:3,amb:'castle',intro:[['dad',"I can lift the heavy cellar door."],['amelia',"Then I'll climb down inside!"]],
+  name:'Hedge Maze',clouds:true,pal:CASTLE_DAY,trees:[{x:1580,b:640,s:.7}],
+  spots:[{t:'window',x:330,y:450,w:120,h:130,sx:330,sy:800},{t:'hedge',x:520,y:650,w:200,h:150,sx:620,sy:770},{t:'hedge',x:1450,y:660,w:200,h:150,sx:1340,sy:780},
+    {t:'hedge',x:900,y:900,w:200,h:150,sx:780,sy:957},{t:'cellar',x:1150,y:680,w:240,h:130,sx:1030,sy:790},{t:'well',x:800,y:660,w:160,h:170,sx:720,sy:780},
+    {t:'flowerbed',x:1180,y:905,w:230,h:110,sx:1060,sy:955},{t:'mousehole',x:1480,y:900,w:160,h:120,sx:1380,sy:957}],
+  items:[['🎀','silk ribbon'],['💎','pink gem'],['🪙','gold coin'],['⭐','wishing star']]},
+ {id:'c3',world:3,amb:'castle',key:true,intro:[['mum',"Find the key, then open the locked box!"],['dad',"And the cellar needs teamwork!"]],
+  name:'Castle Courtyard',pal:CASTLE_DAY,trees:[],
+  spots:[{t:'window',x:1300,y:440,w:120,h:130,sx:1300,sy:800},{t:'window',x:330,y:450,w:120,h:130,sx:330,sy:800},{t:'fountain',x:760,y:880,w:300,h:170,sx:560,sy:915},
+    {t:'statue',x:620,y:650,w:150,h:200,sx:520,sy:775},{t:'well',x:960,y:660,w:160,h:170,sx:870,sy:780},{t:'cellar',x:1120,y:905,w:240,h:130,sx:1000,sy:957},
+    {t:'lockbox',x:1450,y:905,w:170,h:130,sx:1340,sy:957},{t:'mousehole',x:1100,y:650,w:160,h:120,sx:1040,sy:750}],
+  items:[['👑','princess crown'],['💎','royal ruby'],['🪙','gold coin'],['🏆','golden cup'],['🔮','magic orb']]},
+ {id:'c4',world:3,amb:'castle',rainbow:true,intro:[['amelia',"A rainbow! So pretty!"],['mum',"Let's find the treasure under the rainbow."]],
+  name:'Rainbow Bridge',clouds:true,pal:CASTLE_DAY,trees:[{x:60,b:650,s:.8}],
+  spots:[{t:'window',x:1300,y:440,w:120,h:130,sx:1300,sy:800},{t:'fairyhouse',x:520,y:680,w:160,h:170,sx:610,sy:790},{t:'fairyhouse',x:1480,y:880,w:160,h:170,sx:1370,sy:957},
+    {t:'flowerbed',x:860,y:650,w:230,h:110,sx:860,sy:762},{t:'fountain',x:1080,y:870,w:300,h:170,sx:880,sy:912},{t:'hedge',x:640,y:900,w:200,h:150,sx:520,sy:957},
+    {t:'statue',x:1120,y:650,w:150,h:200,sx:1010,sy:778},{t:'mousehole',x:1500,y:680,w:160,h:120,sx:1420,sy:785}],
+  items:[['🌈','rainbow gem'],['🦄','unicorn toy'],['🪙','gold coin'],['💍','rainbow ring'],['⭐','lucky star']]},
+ {id:'c5',world:3,amb:'castleNight',dusk:true,fireflies:true,key:true,intro:[['dad',"The last level! The Starry Tower!"],['amelia',"Let's find every treasure!"]],
+  name:'Starry Tower',pal:CASTLE_NIGHT,trees:[],
+  spots:[{t:'window',x:1300,y:440,w:120,h:130,sx:1300,sy:800},{t:'window',x:330,y:450,w:120,h:130,sx:330,sy:800},{t:'lockbox',x:640,y:905,w:170,h:130,sx:530,sy:957},
+    {t:'cellar',x:1120,y:900,w:240,h:130,sx:1000,sy:957},{t:'fountain',x:800,y:660,w:300,h:170,sx:640,sy:785},{t:'well',x:1050,y:660,w:160,h:170,sx:1150,sy:785},
+    {t:'fairyhouse',x:520,y:690,w:160,h:170,sx:470,sy:805},{t:'hedge',x:1470,y:890,w:200,h:150,sx:1350,sy:957},{t:'statue',x:1470,y:660,w:150,h:200,sx:1460,sy:795},
+    {t:'flowerbed',x:880,y:905,w:230,h:110,sx:880,sy:962}],
+  items:[['🌟','shooting star'],['👑','queen crown'],['💎','moon diamond'],['🔮','crystal ball'],['🪄','magic wand'],['🪙','gold coin']]}
 ];
 const levelsOf=w=>LEVELS.map((L,i)=>i).filter(i=>LEVELS[i].world===w);
 
@@ -909,8 +1036,75 @@ function seaSVG(L,li){
   return s+'</svg>';
 }
 
+/* ---------- drawing the snowy mountain ---------- */
+function snowPine(x,base,s,P){const h=380*s,w=150*s;let o=`<rect x="${x-10*s}" y="${base-44*s}" width="${20*s}" height="${46*s}" fill="${P.trunk}"/>`;
+  for(let k=0;k<4;k++){const ty=base-40*s-k*h*.22,ww=w*(1-k*.2),tip=ty-h*.34;
+    o+=`<path d="M${x-ww/2} ${ty} L${x} ${tip} L${x+ww/2} ${ty}Z" fill="${P.pine}"/><path d="M${x-ww/2+4} ${ty} Q${x-ww*.25} ${ty-16*s} ${x} ${ty-10*s} Q${x+ww*.25} ${ty-16*s} ${x+ww/2-4} ${ty} Q${x} ${ty-4*s} ${x-ww/2+4} ${ty}Z" fill="#fff" opacity=".9"/><path d="M${x-ww*.16} ${tip+h*.1} L${x} ${tip} L${x+ww*.16} ${tip+h*.1}Z" fill="#fff" opacity=".9"/>`;}
+  return o;}
+function snowSVG(L,li){
+  const P=L.pal,R=rng(li*977+41);
+  let s=`<svg id="scene" viewBox="0 0 1600 1000" preserveAspectRatio="none" aria-hidden="true"><defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P.sky1}"/><stop offset="1" stop-color="${P.sky2}"/></linearGradient>
+  <linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P.g1}"/><stop offset="1" stop-color="${P.g2}"/></linearGradient>
+  <linearGradient id="aur" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5dffb0" stop-opacity="0"/><stop offset=".3" stop-color="#5dffb0"/><stop offset=".65" stop-color="#7fb8ff"/><stop offset="1" stop-color="#c88bff" stop-opacity="0"/></linearGradient>
+  <radialGradient id="orb"><stop offset="0" stop-color="${P.orb}"/><stop offset="1" stop-color="${P.orb}" stop-opacity="0"/></radialGradient></defs>
+  <rect width="1600" height="1000" fill="url(#sky)"/>`;
+  if(L.aurora){for(let i=0;i<60;i++)s+=`<circle cx="${R()*1600}" cy="${R()*420}" r="${1+R()*2}" fill="#fff" opacity="${(.4+R()*.6).toFixed(2)}"/>`;
+    s+=`<g class="aurora"><path d="M0 170 C300 90 600 230 900 140 S1400 110 1600 190 L1600 260 C1300 200 1000 300 700 230 S200 230 0 270Z" fill="url(#aur)" opacity=".6"/>
+    <path d="M0 260 C350 200 650 320 1000 240 S1450 230 1600 280 L1600 320 C1300 290 1000 360 700 310 S250 300 0 330Z" fill="url(#aur)" opacity=".35"/></g>
+    <circle cx="1300" cy="150" r="46" fill="${P.orb}"/><circle cx="1318" cy="140" r="40" fill="${P.sky1}"/>`;}
+  else s+=`<circle cx="1290" cy="150" r="150" fill="url(#orb)" opacity=".6"/><circle cx="1290" cy="150" r="58" fill="${P.orb}"/>`;
+  s+=`<path d="M0 560 L180 330 L300 430 L470 250 L640 470 L800 320 L980 500 L1150 290 L1330 450 L1450 340 L1600 470 V620 H0Z" fill="${P.mount}"/>`;
+  for(const [px,py] of [[180,330],[470,250],[800,320],[1150,290],[1450,340]])s+=`<path d="M${px-48} ${py+58} L${px} ${py} L${px+48} ${py+58} L${px+22} ${py+46} L${px} ${py+64} L${px-22} ${py+46}Z" fill="#fff"/>`;
+  for(let i=0;i<34;i++){const x=i*48+R()*24,y=585+R()*22,h=34+R()*30;s+=`<path d="M${x-14} ${y} L${x} ${y-h} L${x+14} ${y}Z" fill="${P.far}"/>`;}
+  s+=`<path d="M0 600 C300 575 520 615 800 596 S1300 572 1600 602 V1000 H0Z" fill="url(#gr)"/>`;
+  for(let i=0;i<14;i++){const x=R()*1600,y=660+R()*320;s+=`<ellipse cx="${x}" cy="${y}" rx="${40+R()*60}" ry="${8+R()*8}" fill="${P.g2}" opacity=".6"/>`;}
+  for(const t of L.trees)s+=snowPine(t.x,t.b,t.s,P);
+  for(const sp of L.spots)if(sp.t==='pine')s+=snowPine(sp.x-110,812,1.6,P);
+  for(let i=0;i<30;i++)s+=`<circle cx="${R()*1600}" cy="${640+R()*350}" r="2" fill="#bfe3ff"/>`;
+  return s+'</svg>';
+}
+/* ---------- drawing the fairy castle ---------- */
+function castleTower(x,y,P,night){const top=y-120,w=90;
+  let o=`<rect x="${x-w}" y="${top}" width="${w*2}" height="${812-top}" fill="${P.castle}"/><rect x="${x+w-36}" y="${top}" width="36" height="${812-top}" fill="${P.shade}" opacity=".6"/>`;
+  for(let yy=top+40;yy<800;yy+=48)o+=`<path d="M${x-w} ${yy} H${x+w}" stroke="${P.shade}" stroke-width="3"/>`;
+  o+=`<path d="M${x-w-14} ${top} L${x} ${top-200} L${x+w+14} ${top}Z" fill="${P.roof}"/><path d="M${x} ${top-200} V${top-250}" stroke="#7a4b28" stroke-width="5"/><path d="M${x} ${top-250} L${x+44} ${top-236} L${x} ${top-222}Z" fill="${night?'#ffd447':'#ffc93c'}"/>`;
+  return o;}
+function castleSVG(L,li){
+  const P=L.pal,R=rng(li*977+53),night=!!L.dusk;
+  let s=`<svg id="scene" viewBox="0 0 1600 1000" preserveAspectRatio="none" aria-hidden="true"><defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P.sky1}"/><stop offset="1" stop-color="${P.sky2}"/></linearGradient>
+  <linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P.g1}"/><stop offset="1" stop-color="${P.g2}"/></linearGradient>
+  <radialGradient id="orb"><stop offset="0" stop-color="${P.orb}"/><stop offset="1" stop-color="${P.orb}" stop-opacity="0"/></radialGradient></defs>
+  <rect width="1600" height="1000" fill="url(#sky)"/>`;
+  if(night){for(let i=0;i<70;i++)s+=`<circle cx="${R()*1600}" cy="${R()*450}" r="${1+R()*2.2}" fill="#fff" opacity="${(.4+R()*.6).toFixed(2)}"/>`;
+    s+=`<circle cx="1250" cy="160" r="120" fill="url(#orb)" opacity=".5"/><circle cx="1250" cy="160" r="54" fill="${P.orb}"/><circle cx="1272" cy="146" r="48" fill="${P.sky1}" opacity=".95"/>`;}
+  else s+=`<circle cx="1290" cy="140" r="150" fill="url(#orb)" opacity=".6"/><circle cx="1290" cy="140" r="58" fill="${P.orb}"/>`;
+  if(L.rainbow){const cols=['#ff6b6b','#ffa94d','#ffe066','#69db7c','#4dabf7','#9775fa'];cols.forEach((c,k)=>{const r=560-k*26;s+=`<path d="M${800-r} 620 A${r} ${r} 0 0 1 ${800+r} 620" stroke="${c}" stroke-width="26" fill="none" opacity=".75"/>`;});}
+  if(L.clouds)s+=`<g class="cloud" fill="${P.cloud}" opacity=".9"><ellipse cx="200" cy="210" rx="90" ry="30"/><ellipse cx="250" cy="190" rx="55" ry="36"/><ellipse cx="1480" cy="300" rx="80" ry="26"/></g>`;
+  s+=`<path d="M0 520 C220 450 420 500 600 520 S1000 470 1200 500 S1460 470 1600 510 V1000 H0Z" fill="${P.hill}"/>`;
+  /* the castle on the hill */
+  const win=night?'#ffd75e':'#5a4a7a';
+  s+=`<rect x="560" y="380" width="480" height="230" fill="${P.castle}"/><rect x="560" y="380" width="480" height="230" fill="${P.shade}" opacity=".25"/>`;
+  for(let x=560;x<1040;x+=40)s+=`<rect x="${x}" y="360" width="24" height="22" fill="${P.castle}"/>`;
+  for(const [tx,tt,tw] of [[560,250,70],[1040,250,70],[800,180,60]]){s+=`<rect x="${tx-tw}" y="${tt}" width="${tw*2}" height="${610-tt}" fill="${P.castle}"/><path d="M${tx-tw-12} ${tt} L${tx} ${tt-150} L${tx+tw+12} ${tt}Z" fill="${P.roof}"/>
+    <path d="M${tx} ${tt-150} V${tt-190}" stroke="#7a4b28" stroke-width="4"/><path d="M${tx} ${tt-190} L${tx+34} ${tt-180} L${tx} ${tt-170}Z" fill="#ffc93c"/><path d="M${tx-14} ${tt+70} V${tt+46} Q${tx} ${tt+30} ${tx+14} ${tt+46} V${tt+70}Z" fill="${win}"/>`;}
+  s+=`<path d="M760 610 V540 Q800 500 840 540 V610Z" fill="#5a3a6a"/>`;
+  for(const wx of [650,950])s+=`<path d="M${wx-14} 500 V472 Q${wx} 456 ${wx+14} 472 V500Z" fill="${win}"/>`;
+  s+=`<path d="M0 600 C300 575 520 615 800 596 S1300 572 1600 602 V1000 H0Z" fill="url(#gr)"/>`;
+  s+=`<path d="M800 600 C820 700 700 800 560 1010 L760 1010 C860 820 860 700 830 600Z" fill="${P.path}" opacity=".7"/>`;
+  for(const t of L.trees)s+=tree(t.x,t.b,t.s,P);
+  for(const sp of L.spots)if(sp.t==='window')s+=castleTower(sp.x,sp.y,P,night);
+  for(let i=0;i<50;i++){const x=R()*1600,y=640+R()*350;s+=`<path d="M${x} ${y} q4 -18 8 0 q4 -14 8 0" stroke="${P.grass}" stroke-width="4" fill="none" stroke-linecap="round"/>`;}
+  for(let i=0;i<40;i++){const x=R()*1600,y=650+R()*340,c=P.flowers[Math.floor(R()*P.flowers.length)];
+    s+=`<g transform="translate(${x} ${y})"><circle cx="-5" r="5" fill="${c}"/><circle cx="5" r="5" fill="${c}"/><circle cy="-5" r="5" fill="${c}"/><circle cy="5" r="5" fill="${c}"/><circle r="3.5" fill="#ffc93c"/></g>`;}
+  return s+'</svg>';
+}
+
 function sceneSVG(L,li){
   if(L.world===1)return seaSVG(L,li);
+  if(L.world===2)return snowSVG(L,li);
+  if(L.world===3)return castleSVG(L,li);
   const P=L.pal,R=rng(li*977+13);
   let s=`<svg id="scene" viewBox="0 0 1600 1000" preserveAspectRatio="none" aria-hidden="true"><defs>
   <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P.sky1}"/><stop offset="1" stop-color="${P.sky2}"/></linearGradient>
@@ -973,7 +1167,51 @@ const SPOT_SVG={
   <path d="M50 32 Q42 100 50 170 M80 32 V170 M110 32 Q118 100 110 170" stroke="#7a4420" stroke-width="4" fill="none"/>
   <path d="M15 64 Q80 76 145 64 M13 138 Q80 150 147 138" stroke="#5c5c66" stroke-width="10" fill="none"/><ellipse cx="80" cy="30" rx="58" ry="14" fill="#b87038" stroke="#5c5c66" stroke-width="6"/></svg>`,
  boat:`<svg viewBox="0 0 260 120"><ellipse cx="130" cy="112" rx="124" ry="8" fill="#000" opacity=".2"/><path d="M10 104 Q20 30 130 22 Q240 30 250 104Z" fill="#e2456b"/>
-  <path d="M24 72 Q130 46 236 72" stroke="#fff" stroke-width="10" fill="none"/><path d="M130 22 V104" stroke="#b5345a" stroke-width="5"/><ellipse cx="130" cy="106" rx="112" ry="9" fill="#2a1a10"/></svg>`
+  <path d="M24 72 Q130 46 236 72" stroke="#fff" stroke-width="10" fill="none"/><path d="M130 22 V104" stroke="#b5345a" stroke-width="5"/><ellipse cx="130" cy="106" rx="112" ry="9" fill="#2a1a10"/></svg>`,
+ /* snowy mountain */
+ snowman:`<svg viewBox="0 0 160 200"><ellipse cx="80" cy="192" rx="62" ry="8" fill="#000" opacity=".12"/><circle cx="80" cy="150" r="44" fill="#fff" stroke="#d0e2f3" stroke-width="4"/><circle cx="80" cy="90" r="32" fill="#fff" stroke="#d0e2f3" stroke-width="4"/><circle cx="80" cy="44" r="25" fill="#fff" stroke="#d0e2f3" stroke-width="4"/>
+  <path d="M50 90 L16 64 M110 90 L144 64" stroke="#6b4a30" stroke-width="5" stroke-linecap="round"/><rect x="57" y="14" width="46" height="9" rx="3" fill="#2a2a3a"/><rect x="65" y="-12" width="30" height="28" rx="3" fill="#2a2a3a"/><rect x="65" y="6" width="30" height="6" fill="#e2456b"/>
+  <circle cx="72" cy="40" r="3.5" fill="#2a2a3a"/><circle cx="88" cy="40" r="3.5" fill="#2a2a3a"/><path d="M80 47 L104 52 L80 54Z" fill="#f08a3c"/>
+  <path d="M52 68 Q80 80 108 68 L108 78 Q80 90 52 78Z" fill="#e2456b"/><rect x="94" y="72" width="12" height="30" rx="4" fill="#e2456b"/><circle cx="80" cy="96" r="3" fill="#2a2a3a"/><circle cx="80" cy="110" r="3" fill="#2a2a3a"/></svg>`,
+ drift:`<svg viewBox="0 0 220 110"><path d="M4 104 Q30 40 90 44 Q120 20 160 40 Q210 44 216 104Z" fill="#fff"/><path d="M30 82 Q90 60 150 74" stroke="#d0e2f3" stroke-width="8" fill="none" stroke-linecap="round"/><g fill="#9fd0ff"><circle cx="70" cy="60" r="3"/><circle cx="150" cy="56" r="2.5"/><circle cx="120" cy="86" r="2"/></g></svg>`,
+ icehole:`<svg viewBox="0 0 300 140"><ellipse cx="150" cy="74" rx="146" ry="60" fill="#bfe0f5"/><ellipse cx="150" cy="70" rx="122" ry="45" fill="#e3f4ff"/><path d="M60 60 L92 76 M200 50 L232 66 M118 98 L168 92" stroke="#a8cfe8" stroke-width="3"/>
+  <ellipse cx="150" cy="78" rx="48" ry="21" fill="#1f5c8a"/><ellipse cx="150" cy="76" rx="38" ry="13" fill="#2f7ab8"/><path d="M134 74 q16 -6 32 0" stroke="#bfe3ff" stroke-width="3" fill="none"/></svg>`,
+ igloo:`<svg viewBox="0 0 220 150"><path d="M10 146 Q10 20 110 18 Q210 20 210 146Z" fill="#f4fbff" stroke="#bcd7ee" stroke-width="4"/>
+  <path d="M20 112 H200 M13 78 Q110 66 207 78 M38 46 Q110 34 182 46 M70 112 V78 M150 112 V78 M110 78 V44 M50 146 V112 M170 146 V112" stroke="#bcd7ee" stroke-width="3" fill="none"/><path d="M80 146 V112 Q110 86 140 112 V146Z" fill="#2a3a52"/></svg>`,
+ pine:`<svg viewBox="0 0 150 110"><path d="M-70 88 Q40 74 110 86" stroke="#6b4a30" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M-50 80 q20 -10 40 0" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <rect x="74" y="36" width="56" height="50" fill="#c9773a"/><path d="M66 40 L102 8 L138 40Z" fill="#e2456b"/><path d="M64 38 L102 4 L140 38" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="102" cy="60" r="10" fill="#2a1a10"/><rect x="99" y="74" width="6" height="12" fill="#6b4a30"/></svg>`,
+ sledge:`<svg viewBox="0 0 220 120"><ellipse cx="110" cy="114" rx="104" ry="6" fill="#000" opacity=".12"/><path d="M14 100 Q8 112 24 112 L198 112 Q214 112 208 96" stroke="#5c5c66" stroke-width="6" fill="none"/>
+  <path d="M40 100 V88 M110 100 V88 M180 100 V88" stroke="#6b4220" stroke-width="6"/><rect x="18" y="74" width="186" height="16" rx="4" fill="#a8763e"/>
+  <rect x="30" y="44" width="160" height="26" rx="13" fill="#8b5a2b"/><rect x="42" y="18" width="136" height="26" rx="13" fill="#9a6a3a"/><circle cx="30" cy="57" r="13" fill="#d4a36a"/><circle cx="42" cy="31" r="13" fill="#d4a36a"/>
+  <path d="M46 18 Q110 6 176 18" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round"/></svg>`,
+ icecave:`<svg viewBox="0 0 200 130"><path d="M4 126 Q20 30 100 20 Q180 30 196 126Z" fill="#dff1ff" stroke="#a8cfe8" stroke-width="4"/><path d="M64 126 Q64 78 100 72 Q136 78 136 126Z" fill="#1f3550"/>
+  <path d="M72 80 l6 16 l6 -16Z M108 74 l5 18 l5 -18Z M126 84 l4 12 l4 -12Z" fill="#bfe3ff"/></svg>`,
+ bigcave:`<svg viewBox="0 0 240 170"><path d="M6 166 Q20 40 120 30 Q220 40 234 166Z" fill="#8e9bb0"/><path d="M30 72 Q120 20 210 72 Q180 56 120 52 Q60 56 30 72Z" fill="#fff"/><path d="M80 166 Q80 106 120 98 Q160 106 160 166Z" fill="#1d2433"/>
+  <g class="blocker boulder"><circle cx="120" cy="128" r="44" fill="#7a8396"/><circle cx="104" cy="114" r="14" fill="#9aa3b6"/><path d="M96 150 q20 6 40 -4" stroke="#5f6779" stroke-width="4" fill="none"/><path d="M88 96 q32 -14 64 0" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/></g></svg>`,
+ /* fairy castle */
+ flowerbed:`<svg viewBox="0 0 230 110"><path d="M6 106 Q20 70 115 64 Q210 70 224 106Z" fill="#7a5034"/>${[30,58,86,114,142,170,198].map((x,k)=>`<path d="M${x} 90 V58" stroke="#3f8f4a" stroke-width="4"/><path d="M${x} 78 q-12 -4 -14 -14 M${x} 82 q12 -4 14 -14" stroke="#56a85c" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M${x-11} 46 Q${x-11} 64 ${x} 64 Q${x+11} 64 ${x+11} 46 L${x+5} 54 L${x} 42 L${x-5} 54Z" fill="${['#ff6b8a','#ffd447','#b48cff','#ff8f4a'][k%4]}"/>`).join('')}</svg>`,
+ hedge:`<svg viewBox="0 0 200 150"><ellipse cx="100" cy="144" rx="92" ry="6" fill="#000" opacity=".15"/><rect x="14" y="30" width="172" height="112" rx="28" fill="#3f8f4a"/><rect x="26" y="38" width="148" height="40" rx="20" fill="#56a85c" opacity=".7"/>
+  <g fill="#2f7a3a"><circle cx="50" cy="100" r="6"/><circle cx="96" cy="112" r="6"/><circle cx="146" cy="96" r="6"/><circle cx="120" cy="74" r="5"/></g><g fill="#ff8fb1"><circle cx="64" cy="60" r="5"/><circle cx="138" cy="122" r="5"/><circle cx="160" cy="58" r="5"/></g></svg>`,
+ fountain:`<svg viewBox="0 0 300 170"><ellipse cx="150" cy="142" rx="146" ry="27" fill="#c9c2d6"/><ellipse cx="150" cy="136" rx="128" ry="19" fill="#6ac8ee"/><rect x="140" y="62" width="20" height="74" fill="#d8d0e6"/>
+  <ellipse cx="150" cy="62" rx="48" ry="12" fill="#c9c2d6"/><ellipse cx="150" cy="58" rx="40" ry="7" fill="#6ac8ee"/><path d="M150 54 V14 M150 20 Q112 22 104 60 M150 20 Q188 22 196 60" stroke="#9fe0ff" stroke-width="6" fill="none" stroke-linecap="round" class="spray"/></svg>`,
+ well:`<svg viewBox="0 0 160 170"><rect x="24" y="96" width="112" height="68" rx="8" fill="#b7aec4"/><path d="M24 114 H136 M24 134 H136 M24 152 H136 M60 96 V164 M100 96 V164" stroke="#8f86a0" stroke-width="3"/>
+  <ellipse cx="80" cy="96" rx="56" ry="12" fill="#2a4a6a"/><path d="M34 96 V32 M126 96 V32" stroke="#7a4b28" stroke-width="8"/><path d="M12 38 L80 2 L148 38Z" fill="#c0508a"/><path d="M34 48 H126" stroke="#7a4b28" stroke-width="5"/>
+  <path d="M80 48 V66" stroke="#555" stroke-width="2"/><path d="M69 66 H91 L88 82 H72Z" fill="#7a4b28"/></svg>`,
+ mousehole:`<svg viewBox="0 0 160 120"><rect x="0" y="8" width="160" height="112" rx="6" fill="#c9bfd8"/><path d="M0 40 H160 M0 74 H160 M50 8 V40 M110 8 V40 M24 40 V74 M136 40 V74 M50 74 V120 M110 74 V120" stroke="#a89dbc" stroke-width="4"/>
+  <path d="M58 120 V96 Q80 70 102 96 V120Z" fill="#2a2030"/><path d="M110 112 L128 104 L128 116Z" fill="#ffd447"/></svg>`,
+ fairyhouse:`<svg viewBox="0 0 160 170"><ellipse cx="80" cy="166" rx="56" ry="5" fill="#000" opacity=".15"/><path d="M44 166 L52 84 H108 L116 166Z" fill="#fff4e0"/><path d="M8 92 Q80 -10 152 92 Q80 80 8 92Z" fill="#e2456b"/>
+  <g fill="#fff"><circle cx="50" cy="56" r="9"/><circle cx="92" cy="34" r="8"/><circle cx="120" cy="62" r="7"/><circle cx="74" cy="70" r="5"/></g><path d="M68 166 V136 Q80 120 92 136 V166Z" fill="#a8763e"/><circle cx="98" cy="108" r="9" fill="#ffd75e" stroke="#a8763e" stroke-width="3"/></svg>`,
+ window:`<svg viewBox="0 0 120 130"><path d="M20 118 V44 Q60 0 100 44 V118Z" fill="#7a6a8f"/><path d="M30 110 V48 Q60 14 90 48 V110Z" fill="#2a2a4a"/><path d="M60 18 V110 M30 68 H90" stroke="#7a6a8f" stroke-width="5"/>
+  <rect x="8" y="106" width="104" height="18" rx="4" fill="#a8763e"/><g fill="#ff8fb1"><circle cx="24" cy="104" r="7"/><circle cx="50" cy="102" r="7"/><circle cx="76" cy="104" r="7"/><circle cx="100" cy="102" r="7"/></g></svg>`,
+ statue:`<svg viewBox="0 0 150 200"><ellipse cx="75" cy="196" rx="60" ry="5" fill="#000" opacity=".15"/><rect x="30" y="140" width="90" height="56" fill="#b7aec4"/><rect x="22" y="132" width="106" height="12" fill="#cfc6dc"/>
+  <path d="M42 132 Q20 76 50 46 H100 Q130 76 108 132Z" fill="#cfc6dc"/><rect x="44" y="34" width="62" height="14" rx="4" fill="#b7aec4"/><path d="M58 100 Q75 86 92 100" stroke="#a89dbc" stroke-width="4" fill="none"/>
+  <g fill="#3f8f4a"><circle cx="58" cy="28" r="14"/><circle cx="92" cy="28" r="14"/><circle cx="75" cy="16" r="15"/></g><g fill="#ff6b8a"><circle cx="62" cy="18" r="5"/><circle cx="88" cy="22" r="5"/><circle cx="76" cy="8" r="5"/></g></svg>`,
+ lockbox:`<svg viewBox="0 0 170 130"><ellipse cx="85" cy="124" rx="74" ry="6" fill="#000" opacity=".18"/><rect x="20" y="56" width="130" height="64" rx="8" fill="#8a4fc9"/>
+  <g class="lid2"><path d="M20 60 V40 Q20 14 85 14 Q150 14 150 40 V60Z" fill="#a066e0"/><path d="M50 18 V60 M120 18 V60" stroke="#ffc93c" stroke-width="7"/></g>
+  <path d="M50 56 V120 M120 56 V120" stroke="#ffc93c" stroke-width="7"/><rect x="20" y="56" width="130" height="64" rx="8" fill="none" stroke="#ffc93c" stroke-width="5"/>
+  <g class="padlock"><rect x="71" y="48" width="28" height="30" rx="5" fill="#ffc93c"/><path d="M76 50 V40 Q85 28 94 40 V50" stroke="#ffc93c" stroke-width="5" fill="none"/><circle cx="85" cy="60" r="4" fill="#5a3016"/></g></svg>`,
+ cellar:`<svg viewBox="0 0 240 130"><path d="M10 122 L30 40 H210 L230 122Z" fill="#a49ab4"/><path d="M40 114 L54 52 H186 L200 114Z" fill="#1d1626"/><path d="M60 110 L66 80 H174 L180 110" stroke="#3a3048" stroke-width="5" fill="none"/>
+  <g class="blocker door"><path d="M40 114 L54 52 H186 L200 114Z" fill="#9a5a2a"/><path d="M47 84 H193 M120 52 V114" stroke="#6b3e1f" stroke-width="5"/><circle cx="150" cy="98" r="8" fill="none" stroke="#5c5c66" stroke-width="4"/></g></svg>`
 };
 
 /* ---------- characters on stage ---------- */
@@ -1016,9 +1254,15 @@ function buildLevel(i){
   }
   // hide treasures: make sure each helper gets at least one job
   const mixed=shuffle(state.spots),chosen=[];
+  const lb=mixed.find(s=>s.t==='lockbox');if(lb)chosen.push(lb);           // the locked box always holds a treasure
+  const tm=mixed.find(s=>ROLE[s.t]==='team');if(tm&&chosen.length<L.items.length)chosen.push(tm); // so does the teamwork place
   for(const r of shuffle(['dad','mum','amelia'])){const c=mixed.find(s=>ROLE[s.t]===r&&!chosen.includes(s));if(c&&chosen.length<L.items.length)chosen.push(c);}
   for(const s of mixed){if(chosen.length>=L.items.length)break;if(!chosen.includes(s))chosen.push(s);}
   shuffle(chosen).forEach((s,k)=>{s.treasure=L.items[k];s.ti=k;});
+  state.hasKey=false;
+  if(lb){const free=shuffle(state.spots.filter(s=>!s.treasure&&s!==lb&&ROLE[s.t]!=='team'));if(free[0])free[0].hasKey=true;}
+  if(L.prints){const t=shuffle(state.spots.filter(s=>s.treasure&&s!==lb&&ROLE[s.t]!=='team'&&KIND[s.t]!=='high'))[0];if(t)drawPrints(t);}
+  if(L.snow){const sn=document.createElement('div');sn.className='snowfall';world.appendChild(sn);}
   for(const w in PEOPLE){world.appendChild(PEOPLE[w].el);PEOPLE[w].el.className='char pp';setPos(w,PEOPLE[w].home[0],PEOPLE[w].home[1],0);}
   select('amelia');
   if(L.rain){const r=document.createElement('div');r.className='rain';world.appendChild(r);}
@@ -1026,7 +1270,8 @@ function buildLevel(i){
     f.style.left=(3+Math.random()*94)+'%';f.style.top=(50+Math.random()*45)+'%';
     f.style.setProperty('--dx',(Math.random()*12-6)+'vw');f.style.setProperty('--dy',(Math.random()*8-4)+'vw');
     f.style.animationDelay=(-Math.random()*7)+'s,'+(-Math.random()*2)+'s';world.appendChild(f);}}
-  tray.innerHTML=L.items.map((it,k)=>`<div class="slot" data-i="${k}" aria-label="${it[1]}"><span>${it[0]}</span></div>`).join('');
+  tray.innerHTML=L.items.map((it,k)=>`<div class="slot" data-i="${k}" aria-label="${it[1]}"><span>${it[0]}</span></div>`).join('')
+    +(lb?`<div class="slot keyslot" id="keyslot" aria-label="golden key"><span>🗝️</span></div>`:'');
   const inW=levelsOf(L.world);
   lvlEl.innerHTML=`<b>${L.name}</b><span>${WORLDS[L.world].name} · ${inW.indexOf(i)+1} of ${inW.length}</span>`;
   chest.hidden=true;chest.className='';dim.hidden=true;
@@ -1040,17 +1285,35 @@ function runIntro(lines){cancelIntro();let t=500;
   for(const [who,text] of lines){state.introT.push(setTimeout(()=>{say(who,text,1000+text.length*70);flash(who,'hop',800);},t));t+=1300+text.length*70;}}
 function cancelIntro(){state.introT.forEach(clearTimeout);state.introT=[];}
 
+/* footprints in the snow leading to one treasure */
+function drawPrints(s){
+  const left=Math.random()<.5,x0=left?40:1560,y0=990,x1=s.sx,y1=s.sy+15,n=16,ang=Math.atan2(y1-y0,x1-x0),px=-Math.sin(ang),py=Math.cos(ang);
+  let g='';
+  for(let k=1;k<n;k++){const t=k/n,bend=Math.sin(t*Math.PI)*110*(left?-1:1),x=x0+(x1-x0)*t+bend*px,y=y0+(y1-y0)*t+bend*py,side=k%2?11:-11;
+    g+=`<g transform="translate(${(x+side*px).toFixed(1)} ${(y+side*py).toFixed(1)}) rotate(${(ang*180/Math.PI+90).toFixed(1)})"><ellipse rx="6" ry="9" fill="#8fa9c8" opacity=".75"/><circle cx="-4" cy="-11" r="2.4" fill="#8fa9c8" opacity=".75"/><circle cx="0" cy="-13" r="2.4" fill="#8fa9c8" opacity=".75"/><circle cx="4" cy="-11" r="2.4" fill="#8fa9c8" opacity=".75"/></g>`;}
+  world.insertAdjacentHTML('beforeend',`<svg class="prints" viewBox="0 0 1600 1000" preserveAspectRatio="none" aria-hidden="true">${g}</svg>`);
+}
+
 /* ---------- playing ---------- */
-const canDo=(who,s)=>ROLE[s.t]==='any'||ROLE[s.t]===who;
-function actionFor(who,s){const k=KIND[s.t];if(who==='dad'&&k==='high')return'reach';if(who==='mum'&&k==='water')return'net';return'dig';}
+const isTeam=s=>ROLE[s.t]==='team';
+const canDo=(who,s)=>isTeam(s)?who===(s.stage?'amelia':'dad'):(ROLE[s.t]==='any'||ROLE[s.t]===who);
+const needFor=s=>isTeam(s)?(s.stage?'amelia':'dad'):ROLE[s.t];
+function cantSay(who,s){
+  if(!isTeam(s))return CANT[who][KIND[s.t]];
+  if(!s.stage)return "It's much too heavy! Dad, can you open it?";
+  return who==='dad'?"I'm too big to go in there! Amelia, your turn!":"It's too small for me! Amelia can go in!";
+}
+function actionFor(who,s){const k=KIND[s.t];if(who==='dad'&&(k==='high'||isTeam(s)))return'reach';if(who==='mum'&&k==='water')return'net';return'dig';}
 function tapSpot(s){
   if(state.locked)return;ac();cancelIntro();resetIdle();
   if(state.busy)return;
   clearCall();const who=state.sel;
   if(s.searched){sfx.tap();say(who,"We already looked there!");return;}
+  if(s.t==='lockbox'&&!state.hasKey){sfx.nope();flash(who,'no',500);s.el.classList.remove('shake');void s.el.offsetWidth;s.el.classList.add('shake');
+    say(who,"It's locked! We need to find the golden key.");return;}
   if(!canDo(who,s)){
-    sfx.nope();flash(who,'no',500);say(who,CANT[who][KIND[s.t]]);state.pending=s;
-    const need=ROLE[s.t];
+    sfx.nope();flash(who,'no',500);say(who,cantSay(who,s));state.pending=s;
+    const need=needFor(s);
     setTimeout(()=>{if(state.pending===s&&!state.busy){PEOPLE[need].el.classList.add('callme');say(need,ME[need]);}},2300);
     return;
   }
@@ -1066,13 +1329,19 @@ function tapChar(who){
 }
 async function search(who,s){
   state.busy=true;state.pending=null;clearCall();clearBubbles();
-  await walkTo(who,s.sx,s.sy);
-  const el=PEOPLE[who].el,act=actionFor(who,s);
-  el.classList.add(act);s.el.classList.add(s.t==='rock'||s.t==='barrel'?'lift':'shake');rustle();
+  await walkTo(who,s.sx+(isTeam(s)&&s.stage?90:0),s.sy);
+  const el=PEOPLE[who].el,act=actionFor(who,s),heavy=['rock','barrel','sledge','statue'].includes(s.t);
+  el.classList.add(act);if(!isTeam(s))s.el.classList.add(heavy?'lift':'shake');rustle();
+  if(isTeam(s)&&!s.stage){ // step 1: Dad opens it, then it is Amelia's turn
+    s.el.classList.add('opened');await wait(1000);el.classList.remove(act);s.stage=1;
+    say('dad',"I opened it! Amelia, you can go in now!");sfx.ding();
+    state.pending=s;state.busy=false;setTimeout(()=>{if(state.pending===s)PEOPLE.amelia.el.classList.add('callme');},1200);resetIdle();return;
+  }
+  if(s.t==='lockbox')s.el.classList.add('opened');
   await wait(900);
   el.classList.remove(act);s.el.classList.remove('shake','lift');
   s.searched=true;s.el.classList.add('done');s.el.querySelectorAll('.spk').forEach(e=>e.remove());
-  if(s.treasure)await foundTreasure(who,s);else critter(who,s);
+  if(s.treasure)await foundTreasure(who,s);else if(s.hasKey)await foundKey(who,s);else critter(who,s);
   state.busy=false;
   if(state.found>=LEVELS[state.lvl].items.length)levelDone();else resetIdle();
 }
@@ -1088,6 +1357,19 @@ async function foundTreasure(who,s){
   pop.style.left=((r.left+r.width/2-sr.left)/sr.width*100)+'%';pop.style.top=((r.top+r.height/2-sr.top)/sr.height*100)+'%';
   pop.style.fontSize='calc(var(--u)*3.5)';
   await wait(720);pop.remove();slot.classList.add('full');sfx.ding();state.found++;
+}
+async function foundKey(who,s){
+  sfx.found();state.hasKey=true;
+  const pop=document.createElement('div');pop.className='pop';pop.textContent='🗝️';
+  pop.style.left=s.x/W*100+'%';pop.style.top=(s.y-s.h*.3)/H*100+'%';stage.appendChild(pop);
+  say(who,"A golden key! Now we can open the locked box!");
+  await wait(1200);
+  const slot=$('#keyslot');if(!slot){pop.remove();return;}
+  const sr=stage.getBoundingClientRect(),r=slot.getBoundingClientRect();
+  pop.style.animation='none';pop.style.translate='0 0';pop.classList.add('fly');
+  pop.style.left=((r.left+r.width/2-sr.left)/sr.width*100)+'%';pop.style.top=((r.top+r.height/2-sr.top)/sr.height*100)+'%';pop.style.fontSize='calc(var(--u)*3.5)';
+  await wait(720);pop.remove();slot.classList.add('full');sfx.ding();
+  const lb=state.spots.find(x=>x.t==='lockbox');if(lb)lb.el.classList.add('unlockable');
 }
 function critter(who,s){
   const [e,line]=rnd(CRITTERS[s.t]);sfx.critter();
@@ -1105,7 +1387,9 @@ world.addEventListener('click',e=>{ // tap the ground to walk there
 /* ---------- hints ---------- */
 function resetIdle(){clearTimeout(state.idle);state.idle=setTimeout(()=>{if(!state.busy&&!state.locked)hint();},25000);}
 function hint(){
-  const c=state.spots.filter(s=>s.treasure&&!s.searched);if(!c.length)return;
+  let c=state.spots.filter(s=>s.treasure&&!s.searched&&!(s.t==='lockbox'&&!state.hasKey));
+  if(!c.length&&!state.hasKey)c=state.spots.filter(s=>s.hasKey&&!s.searched);
+  if(!c.length)return;
   state.hints=(state.hints||0)+1;
   const s=rnd(c);s.el.querySelectorAll('.spk').forEach(e=>e.remove());
   [[18,15],[78,5],[50,48],[88,62],[14,70]].forEach(([l,t],k)=>{const e=document.createElement('span');e.className='spk';e.textContent='✦';
@@ -1122,14 +1406,19 @@ const AMB_SET={
   rain:{walk:[['🐸',12,'hop'],['🐌',30,'walk'],['🦆',15,'walk'],['🦔',18,'walk']],fly:['🦆'],bfly:0},
   forestDusk:{walk:[['🦔',18,'walk'],['🐇',9,'hop'],['🦊',11,'walk'],['🐸',12,'hop'],['🐌',30,'walk']],fly:['🦉','🦇'],bfly:2},
   sea:{walk:[['🦀',16,'walk'],['🐢',30,'walk'],['🦀',13,'walk'],['🐕',9,'hop']],fly:['🐦','🕊️','🐬','🐬'],bfly:0},
-  seaDusk:{walk:[['🦀',16,'walk'],['🐢',30,'walk']],fly:['🐬','🐬','🦇'],bfly:0}
+  seaDusk:{walk:[['🦀',16,'walk'],['🐢',30,'walk']],fly:['🐬','🐬','🦇'],bfly:0},
+  snow:{walk:[['🐧',14,'walk'],['🦊',11,'walk'],['🦌',12,'walk'],['🐇',9,'hop'],['🐧',12,'walk']],fly:['🐦','🦉'],bfly:0},
+  snowNight:{walk:[['🦊',11,'walk'],['🐧',14,'walk'],['🦌',12,'walk']],fly:['🦉'],bfly:0},
+  castle:{walk:[['🦄',12,'hop'],['🐇',9,'hop'],['🦢',16,'walk'],['🐈',10,'walk']],fly:['🐉','🐦','🐉'],bfly:4},
+  castleNight:{walk:[['🦄',12,'hop'],['🐈',10,'walk']],fly:['🐉','🦉'],bfly:1}
 };
 const ambOf=()=>AMB_SET[LEVELS[state.lvl].amb]||AMB_SET.forest;
 const ANIMAL_SAYS={'🐇':['A bunny! Hop hop!','Hello, little bunny!'],'🦔':['A little hedgehog! So cute!','Hello, prickly friend!'],'🐿️':['A squirrel! Where are you going?','Look, a busy squirrel!'],
   '🦆':['Quack quack, Mrs Duck!'],'🐞':['A tiny ladybird!'],'🦊':['A friendly fox! Hello!'],'🐢':['A slow tortoise. Take your time!'],'🦌':['A baby deer! So pretty!'],
   '🐸':['Ribbit! A jumpy frog!'],'🐌':['A little snail. Slowly, slowly!'],'🦋':['A pretty butterfly!','Look at the butterfly!'],'🐦':['Tweet tweet! A bird!'],'🦜':['A colourful parrot!'],
   '🦉':['Hoo hoo! Hello, Mr Owl!'],'🦇':['A little bat! Goodnight, bat!'],'🦀':['A crab! Snap snap!','Hello, Mr Crab!'],'🐕':['A happy dog! Woof woof!'],
-  '🐬':['A dolphin! Splash!','Look, a jumping dolphin!'],'🕊️':['A white bird! Hello!']};
+  '🐬':['A dolphin! Splash!','Look, a jumping dolphin!'],'🕊️':['A white bird! Hello!'],'🐧':['A penguin! Waddle waddle!','Hello, little penguin!'],
+  '🦄':['A unicorn! So magical!'],'🦢':['A beautiful swan!'],'🐈':['A castle cat! Meow!'],'🐉':['A friendly dragon! Hello, dragon!','Look, a little dragon!']};
 function critterEl(e,cls,move){const el=document.createElement('button');el.className='critr '+cls;el.setAttribute('aria-label','Say hello to the animal');
   el.innerHTML=`<span class="cf"><span class="cb ${move}">${e}</span></span>`;
   el.addEventListener('click',ev=>{ev.stopPropagation();tapAnimal(el,e);});return el;}
@@ -1225,7 +1514,7 @@ function showDone(){
   chest.hidden=true;dim.hidden=true;
   const next=LEVELS[i+1],Wd=WORLDS[L.world],worldEnd=!next||next.world!==L.world;
   let h1,p;
-  if(!next){h1='<em>Hooray!</em>Super Treasure Hunters';p='You finished every level! More worlds are coming soon.';}
+  if(!next){h1='<em>Hooray!</em>Super Treasure Hunters';p='You finished all 20 levels in every world! Visit the Treasure Room to see everything you found.';}
   else if(worldEnd){h1=`<em>Hooray!</em>${Wd.name} finished!`;p=`Next world: ${WORLDS[next.world].icon} ${WORLDS[next.world].name}`;}
   else{h1='Chest opened!';p=`Next: ${next.name}`;}
   card.innerHTML=`<div class="stars">${[1,2,3].map(k=>`<span class="${k<=stars?'':'off'}">⭐</span>`).join('')}</div><h1>${h1}</h1>
@@ -1258,12 +1547,21 @@ function renderMap(){
     <div class="mtitle"><i>${Wd.icon}</i><b>${Wd.name}</b><span>${Wd.soon?'Coming soon':done+' of '+idx.length+' done'}</span></div>
     <button class="marrow" data-mw="1"${mapWorld<WORLDS.length-1?'':' disabled'} aria-label="Next world">▶</button></div>
     <div class="mpath" style="background:${Wd.map}">${deco}<svg class="route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M10 68 C20 68 20 32 29 32 S40 66 50 66 S62 30 71 30 S82 64 90 64" stroke="#fff" stroke-width="7" stroke-dasharray="3 14" stroke-linecap="round" fill="none" vector-effect="non-scaling-stroke"/></svg>${nodes}</div>
-    <div class="mdots">${WORLDS.map((w,k)=>`<button class="${k===mapWorld?'on':''}" data-mwgo="${k}" aria-label="${w.name}">${w.icon}</button>`).join('')}</div>`;
+    <div class="mdots">${WORLDS.map((w,k)=>`<button class="${k===mapWorld?'on':''}" data-mwgo="${k}" aria-label="${w.name}">${w.icon}</button>`).join('')}<button class="roomb" data-room>🏆 Treasure Room</button></div>`;
+}
+function renderRoom(){
+  let total=0,got=0;
+  const rows=WORLDS.map((w,wi)=>`<div class="rrow"><b>${w.icon} ${w.name}</b><div class="ritems">${levelsOf(wi).map(i=>{const L=LEVELS[i],d=!!PROG.done[L.id];
+    total+=L.items.length;if(d)got+=L.items.length;return L.items.map(it=>`<span class="${d?'':'nope'}" title="${esc(it[1])}">${it[0]}</span>`).join('');}).join('')}</div></div>`).join('');
+  $('#mapcard').innerHTML=`<div class="mhead"><button class="marrow" data-back aria-label="Back to the map">◀</button>
+    <div class="mtitle"><i>🏆</i><b>Treasure Room</b><span>${got} of ${total} treasures found</span></div><span class="mspacer"></span></div><div class="room">${rows}</div>`;
 }
 $('#mapcard').addEventListener('click',e=>{
   const n=e.target.closest('[data-lvl]');if(n){if(n.disabled)return;ac();sfx.found();startLevel(+n.dataset.lvl);return;}
   const a=e.target.closest('[data-mw]');if(a){if(a.disabled)return;sfx.tap();mapWorld=Math.max(0,Math.min(WORLDS.length-1,mapWorld+(+a.dataset.mw)));renderMap();return;}
-  const g=e.target.closest('[data-mwgo]');if(g){sfx.tap();mapWorld=+g.dataset.mwgo;renderMap();}
+  const g=e.target.closest('[data-mwgo]');if(g){sfx.tap();mapWorld=+g.dataset.mwgo;renderMap();return;}
+  if(e.target.closest('[data-room]')){sfx.found();renderRoom();return;}
+  if(e.target.closest('[data-back]')){sfx.tap();renderMap();}
 });
 $('#mapb').onclick=e=>{e.stopPropagation();if(!state.started)return;ac();sfx.tap();showMap(LEVELS[state.lvl].world);};
 
