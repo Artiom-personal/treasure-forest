@@ -340,6 +340,22 @@ button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
 .sbdone{position:absolute;left:50%;bottom:calc(var(--u)*-.2);transform:translateX(-50%) rotate(-2deg);background:#e6a817;color:#fff;font:700 calc(var(--u)*1.7)/1 var(--display);padding:.45em 1.2em;border-radius:999px;white-space:nowrap;box-shadow:0 .15em 0 #b07f0c}
 .sbopen{font:700 calc(var(--u)*1.5)/1 var(--display);background:#fff6d6;color:var(--ink);border:calc(var(--u)*.25) solid #e6a817;border-radius:999px;padding:.4em .9em;cursor:pointer;letter-spacing:0;text-transform:none}
 .msticker .sbopen{margin-top:.2em}
+/* sticker card on win screens */
+.swin{display:flex;align-items:center;gap:calc(var(--u)*1.2);background:var(--pg);border-radius:calc(var(--u)*1.4);padding:calc(var(--u)*.7) calc(var(--u)*1.2);margin:calc(var(--u)*.6) auto;
+  cursor:pointer;text-align:left;width:max-content;max-width:100%;box-sizing:border-box;box-shadow:inset 0 0 0 calc(var(--u)*.3) rgba(255,255,255,.8)}
+.swst{font-family:var(--emoji);font-size:calc(var(--u)*6.4);line-height:1;background:#fff;border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*.5);box-shadow:0 calc(var(--u)*.3) calc(var(--u)*.6) rgba(0,0,0,.15);
+  transform:rotate(-5deg);animation:slotIn .7s cubic-bezier(.3,1.8,.5,1)}
+.swtxt{display:flex;flex-direction:column;gap:.25em;min-width:calc(var(--u)*17)}
+.swtxt b{font:700 calc(var(--u)*2.2)/1.1 var(--display);color:var(--ink)}
+.swtxt small{font:700 calc(var(--u)*1.35)/1.1 var(--body);color:#6a5a4c}
+.swbar{display:block;height:calc(var(--u)*1);background:rgba(255,255,255,.85);border-radius:999px;overflow:hidden}
+.swbar i{display:block;height:100%;background:linear-gradient(90deg,#ffb52e,#e6a817);border-radius:999px}
+.swin .sbopen{white-space:nowrap}
+.swhat{font:700 calc(var(--u)*1.5)/1.2 var(--body);color:var(--berry);margin:0}
+.sblog{display:flex;align-items:center;gap:calc(var(--u)*.6);margin-top:calc(var(--u)*.8);flex:none;overflow:hidden;white-space:nowrap}
+.sblog>b{font:700 calc(var(--u)*1.4)/1 var(--display);color:#7a6a5c}
+.sblog span{display:inline-flex;align-items:center;gap:.3em;background:#fff;border:calc(var(--u)*.2) solid #e8dcc6;border-radius:999px;padding:.2em .7em .2em .3em;font:700 calc(var(--u)*1.15)/1 var(--body);color:#6a5a4c}
+.sblog span i{font-style:normal;font-family:var(--emoji);font-size:calc(var(--u)*2.2)}
 .mathcard{width:92%;max-width:none;box-sizing:border-box;padding:calc(var(--u)*1.8) calc(var(--u)*2.4) calc(var(--u)*2);max-height:94%;overflow-y:auto}
 .mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*1.2);margin-top:calc(var(--u)*1.4)}
 .mtile{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto auto;column-gap:calc(var(--u)*1.2);align-items:center;text-align:left;
@@ -2021,12 +2037,13 @@ function showDone(){
   if(!next){h1='<em>Hooray!</em>Super Treasure Hunters';p='You finished all 20 levels in every world! Visit the Treasure Room to see everything you found.';}
   else if(worldEnd){h1=`<em>Hooray!</em>${Wd.name} finished!`;p=`Next world: ${WORLDS[next.world].icon} ${WORLDS[next.world].name}`;}
   else{h1='Chest opened!';p=`Next: ${next.name}`;}
+  const st=giveSticker(Wd.icon+' '+L.name);
   card.innerHTML=`<div class="stars">${[1,2,3].map(k=>`<span class="${k<=stars?'':'off'}">⭐</span>`).join('')}</div><h1>${h1}</h1>
     <div class="haul">${L.items.map(x=>x[0]).join(' ')}</div><p>${p}</p>
-    ${worldEnd?`<div class="family">${mini('dad','cheer')}${mini('mum','cheer')}${mini('amelia','cheer')}</div>`:''}
+    ${stickerWinHTML(st)}
     <div class="btnrow"><button class="big alt" id="tomap">🗺️ Map</button>${next?`<button class="big" id="go">${worldEnd?'Next world':'Next level'}</button>`:''}</div>`;
   panel.hidden=false;
-  if(worldEnd)speak(next?`Hooray! You finished the ${Wd.name}!`:'Hooray! You are super treasure hunters!',1.55);
+  lspeak((worldEnd?(next?`Hooray! You finished the ${Wd.name}! `:'Hooray! You are super treasure hunters! '):'')+stickerWinSay(st),'amelia');
   $('#tomap').onclick=()=>{sfx.tap();showMap(next?next.world:L.world);};
   if(next)$('#go').onclick=()=>{sfx.tap();startLevel(i+1);};
 }
@@ -2550,12 +2567,31 @@ const SBOOK=[
   ['🦕','Dinos and Birds','#fff3c4',['🦕','🦖','🦜','🐧','🦉','🦅','🦩','🦚','🐥','🦢','🐓','🥚']],
   ['🏆','Fun and Games','#ffe6d6',['🏆','🎨','⚽','🎠','🎡','🎪','🎸','🥁','🧸','🪁','🎲','🎯']]];
 const STICKERS=SBOOK.flatMap(p=>p[3]);
+const SNAMES=['Lion','Panda','Fox','Tiger','Koala','Bunny','Bear','Monkey','Giraffe','Elephant','Zebra','Hedgehog',
+  'Dolphin','Octopus','Turtle','Tropical fish','Whale','Crab','Shark','Puffer fish','Seashell','Squid','Seal','Lobster',
+  'Unicorn','Rainbow','Shining star','Fairy','Mermaid','Crown','Crystal ball','Dragon','Castle','Sparkles','Diamond','Ribbon',
+  'Ice cream','Cupcake','Strawberry','Watermelon','Doughnut','Cookie','Lollipop','Chocolate','Birthday cake','Cake slice','Cherries','Sweetie',
+  'Sunflower','Bee','Ladybird','Butterfly','Tulip','Blossom','Mushroom','Caterpillar','Snail','Tree','Daisy','Four-leaf clover',
+  'Rocket','Moon','Planet','Comet','Flying saucer','Alien','Earth','Star','Train','Helicopter','Sailing boat','Balloon',
+  'Diplodocus','T. rex','Parrot','Penguin','Owl','Eagle','Flamingo','Peacock','Chick','Swan','Rooster','Egg',
+  'Trophy','Paint palette','Football','Carousel','Big wheel','Circus tent','Guitar','Drum','Teddy bear','Kite','Dice','Target'];
+const sName=s=>SNAMES[STICKERS.indexOf(s)]||'Sticker';
 const stickerPage=s=>SBOOK.findIndex(p=>p[3].includes(s));
-/* a new sticker: usually one from the page she is closest to finishing, so pages fill up */
-function giveSticker(){const owned=MPROG._stickers,missing=p=>p[3].filter(s=>!owned.includes(s));
+/* a new sticker: usually one from the page she is closest to finishing, so pages fill up.
+   `from` is the game she won it in, kept in a short history for the sticker book. */
+function giveSticker(from){const owned=MPROG._stickers,missing=p=>p[3].filter(s=>!owned.includes(s));
   const open=SBOOK.filter(p=>missing(p).length).sort((a,b)=>missing(a).length-missing(b).length);
   let st;if(!open.length)st=rnd(STICKERS);else if(Math.random()<.6)st=rnd(missing(open[0]));else st=rnd(missing(rnd(open)));
-  owned.push(st);saveM();return st;}
+  owned.push(st);if(!MPROG._log)MPROG._log=[];MPROG._log.push({s:st,g:from||'',t:Date.now()});if(MPROG._log.length>40)MPROG._log.shift();
+  saveM();return st;}
+/* the sticker card on every win screen: the sticker, its name, which page it belongs to and how full that page is */
+function stickerWinHTML(st){const pi=stickerPage(st),P=SBOOK[pi],owned=MPROG._stickers,c=owned.filter(x=>x===st).length,n=P[3].filter(s=>owned.includes(s)).length;
+  return `<div class="swin" data-sbook="${pi}" style="--pg:${P[2]}"><span class="swst">${st}</span><div class="swtxt">
+    <b>${c===1?'NEW!':'Another one! ×'+c} ${sName(st)}</b><small>${P[0]} ${P[1]} sticker</small>
+    <span class="swbar"><i style="width:${n/12*100}%"></i></span><small>${n===12?'🎉 Page complete!':n+' of 12 on this page'}</small></div>
+    <button class="sbopen">📒 Open my Sticker Book</button></div>`;}
+function stickerWinSay(st){const P=SBOOK[stickerPage(st)],c=MPROG._stickers.filter(x=>x===st).length,nm=sName(st).toLowerCase();
+  return c===1?`You won a ${nm} sticker for your ${P[1]} page!`:`You won another ${nm} sticker!`;}
 function stickerNote(st){const pi=stickerPage(st);if(pi<0)return '';const p=SBOOK[pi],n=p[3].filter(s=>MPROG._stickers.includes(s)).length;
   return n===12?`🎉 ${p[1]} page complete!`:`${p[0]} ${p[1]}: ${n} of 12`;}
 const PRAISE={amelia:['Yes! Well done!','Brilliant!','You got it!','Super!'],mum:['Excellent!','Clever girl!','That\'s right!','Wonderful!'],dad:['Spot on!','Great work!','Fantastic!','Correct!']};
@@ -2635,16 +2671,17 @@ function endMaths(){
   const p=mp(MS.id),first=MS.first,stars=first>=7?3:first>=5?2:1;
   p.rounds++;p.right+=first;p.asked+=8;p.best=Math.max(p.best,stars);
   let lvl='';if(first>=7&&p.level<5){p.level++;lvl=`Level up! Next time: level ${p.level}.`;}else if(first<=3&&p.level>1){p.level--;lvl=`Next time will be a bit easier.`;}
-  const owned=MPROG._stickers,st=giveSticker();
+  const owned=MPROG._stickers,st=giveSticker(MS.g.icon+' '+MS.g.name);
   const unlocked=HATS.find(x=>x[3]===owned.length);if(unlocked)lvl+=` 🎁 You unlocked the ${unlocked[2]} in Dress Up!`;
   sfx.fanfare();confetti();
   $('#mathcard').innerHTML=`<div class="mend"><div class="mendtop">
     <div class="mendfam">${mini(MS.g.who,'cheer')}</div>
     <div class="mendtxt"><div class="stars">${[1,2,3].map(k=>`<span class="${k<=stars?'':'off'}">⭐</span>`).join('')}</div>
       <h1>${stars===3?'Amazing!':stars===2?'Great job!':'Well done!'}</h1><p>${first} of 8 right first time. ${lvl}</p></div>
-    <div class="msticker" data-sbook="${stickerPage(st)}"><span>${st}</span><small>New sticker! ${stickerNote(st)}</small><button class="sbopen">📒 Open my Sticker Book</button></div></div>
+    ${stickerWinHTML(st)}</div>
     <div class="btnrow"><button class="big alt" data-mhub>${SUBJECTS[MS.subject||'maths'][0]} ${SUBJECTS[MS.subject||'maths'][1]} games</button><button class="big" data-mg="${MS.id}">Play again</button></div></div>`;
-  if(!playClip('amelia.amazing'))lspeak(stars===3?'Amazing! You got a new sticker!':'Well done! You got a new sticker!',MS.g.who);
+  const line=(stars===3?'Amazing! ':'Well done! ')+stickerWinSay(st);
+  if(playClip('amelia.amazing'))setTimeout(()=>{if(!$('#mathPanel').hidden)lspeak(stickerWinSay(st),MS.g.who);},1800);else lspeak(line,MS.g.who);
 }
 $('#mathcard').addEventListener('click',e=>{
   const b=e.target.closest('.mbtn');if(b){mAnswer(b);return;}
@@ -2893,13 +2930,14 @@ function artSnapshot(){const o=document.createElement('canvas');o.width=ART.cv.w
   c.drawImage(ART.guide,0,0);c.drawImage(ART.cv,0,0);const t=document.createElement('canvas'),sc=Math.min(1,900/o.width);t.width=o.width*sc;t.height=o.height*sc;
   t.getContext('2d').drawImage(o,0,0,t.width,t.height);return t.toDataURL('image/jpeg',.85);}
 function artReward(stars,msg,again){
-  const owned=MPROG._stickers,st=giveSticker();
+  const owned=MPROG._stickers,st=giveSticker({cbn:'🔢 Colour by Number',trace:'✍️ Trace and Write',challenge:'💡 Draw Challenge'}[again]||'🎨 Art Studio');
   const unlocked=HATS.find(x=>x[3]===owned.length);sfx.fanfare();confetti();
   const box=document.createElement('div');box.className='areward';
   box.innerHTML=`<div class="stars">${[1,2,3].map(k=>`<span class="${k<=stars?'':'off'}">⭐</span>`).join('')}</div><h1>${msg}</h1>
-    <div class="msticker" data-sbook="${stickerPage(st)}"><span>${st}</span><small>New sticker! ${stickerNote(st)}${unlocked?` 🎁 ${unlocked[2]} unlocked!`:''}</small><button class="sbopen">📒 Open my Sticker Book</button></div>
+    ${stickerWinHTML(st)}${unlocked?`<p class="swhat">🎁 ${unlocked[2]} unlocked in Dress up!</p>`:''}
     <div class="btnrow"><button class="big alt" data-amenu>🎨 Art Studio</button><button class="big" data-aagain="${again}">Again!</button></div>`;
-  $('#artcard').appendChild(box);if(!playClip('amelia.amazing'))artSay(msg);}
+  $('#artcard').appendChild(box);
+  if(playClip('amelia.amazing'))setTimeout(()=>{if(!$('#artPanel').hidden)artSay(stickerWinSay(st));},1800);else artSay(msg+' '+stickerWinSay(st));}
 
 /* ---------- free draw ---------- */
 function artFree(){ART.view='free';ART.undo=[];ART.vtitle='🖌️ Free Draw';ART.vtop='';ART.vdone='💾 Save';ART.task={type:'free'};artCanvasView(ART.vtitle,'',ART.vdone);artSay("Let's draw! Pick a colour and a brush.");}
@@ -3056,14 +3094,15 @@ function renderStickers(pop){const owned=MPROG._stickers,cnt=s=>owned.filter(x=>
     <div class="sbtabs">${SBOOK.map((p,k)=>{const h=p[3].filter(s=>owned.includes(s)).length;return `<button class="${k===SBK.page?'on':''}${h===12?' full':''}" data-sbpage="${k}" aria-label="${p[1]}"><i>${p[0]}</i><small>${h===12?'⭐':h+'/12'}</small></button>`;}).join('')}</div>
     <div class="sbpage" style="background:${bg}"><h2>${icon} ${name} <small>${have} of 12</small></h2>
       <div class="sbgrid">${list.map((s,k)=>{const c=cnt(s);return `<button class="sbslot ${c?'got':'no'}${pop===k?' pop':''}" data-sbst="${k}" style="--r:${((k*37)%7)-3}deg"><span>${s}</span>${c>1?`<b>×${c}</b>`:''}</button>`;}).join('')}</div>
-      ${have===12?'<div class="sbdone">🎉 Page complete!</div>':''}</div>`;}
+      ${have===12?'<div class="sbdone">🎉 Page complete!</div>':''}</div>
+    ${(MPROG._log||[]).length?`<div class="sblog"><b>Latest:</b>${MPROG._log.slice(-5).reverse().map(x=>`<span><i>${x.s}</i>${esc(sName(x.s))} · ${esc(x.g)}</span>`).join('')}</div>`:''}`;}
 document.addEventListener('click',e=>{
   const o=e.target.closest('[data-sbook]');if(o){ac();sfx.found();openStickers(o.dataset.sbook===''?null:+o.dataset.sbook);return;}
   if(!e.target.closest('#sbcard'))return;
   if(e.target.closest('[data-sbclose]')){sfx.tap();$('#sbPanel').hidden=true;try{speechSynthesis.cancel();}catch(err){}return;}
   const p=e.target.closest('[data-sbpage]');if(p){sfx.tap();SBK.page=+p.dataset.sbpage;renderStickers();const P=SBOOK[SBK.page],h=P[3].filter(s=>MPROG._stickers.includes(s)).length;
     lspeak(h===12?`${P[1]}. You finished this page!`:`${P[1]}. You have ${h} of 12.`,'amelia');return;}
-  const s=e.target.closest('[data-sbst]');if(s){const k=+s.dataset.sbst;if(s.classList.contains('got')){sfx.ding();renderStickers(k);}else{sfx.tap();lspeak('A mystery sticker! Play a game to win it.','amelia');}}
+  const s=e.target.closest('[data-sbst]');if(s){const k=+s.dataset.sbst;if(s.classList.contains('got')){sfx.ding();renderStickers(k);const st=SBOOK[SBK.page][3][k],c=MPROG._stickers.filter(x=>x===st).length;lspeak(sName(st)+(c>1?`. You have ${c} of these!`:''),'amelia');}else{sfx.tap();lspeak('A mystery sticker! Play a game to win it.','amelia');}}
 });
 
 makeChars();applyLooks();buildLevel(0);showStart();
