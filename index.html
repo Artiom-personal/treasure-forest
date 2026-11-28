@@ -791,9 +791,11 @@ async function recLoad(){await recOpen();if(!REC.db)return;try{const rq=REC.db.t
   rq.onsuccess=()=>{const c=rq.result;if(c){REC.urls[c.key]=URL.createObjectURL(c.value);c.continue();}};}catch(e){}}
 function recSave(key,blob){if(REC.urls[key])URL.revokeObjectURL(REC.urls[key]);REC.urls[key]=URL.createObjectURL(blob);try{REC.db.transaction('clips','readwrite').objectStore('clips').put(blob,key);}catch(e){}}
 function recDel(key){if(REC.urls[key])URL.revokeObjectURL(REC.urls[key]);delete REC.urls[key];try{REC.db.transaction('clips','readwrite').objectStore('clips').delete(key);}catch(e){}}
+/* recordings follow the Voices slider the same way the computer voice does (100% = full, low end very quiet) */
+const clipVolume=()=>Math.max(0,Math.min(1,state.vol.voice*state.vol.voice));
 /* play a recorded phrase if there is one; returns true when it played */
 function playClip(key){const u=REC.urls[key];if(!u||!state.vol.voice)return false;try{speechSynthesis.cancel();}catch(e){}
-  if(!clipAudio)clipAudio=new Audio();clipAudio.src=u;clipAudio.volume=Math.min(1,.4+.6*state.vol.voice);const p=clipAudio.play();if(p&&p.catch)p.catch(()=>{});return true;}
+  if(!clipAudio)clipAudio=new Audio();clipAudio.src=u;clipAudio.volume=clipVolume();const p=clipAudio.play();if(p&&p.catch)p.catch(()=>{});return true;}
 async function startRec(key){
   if(RECORDER)return;REC.err='';
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){REC.err='This device cannot record here. Recording works in the tablet app.';renderRec();return;}
@@ -888,7 +890,10 @@ function applyVol(k,final){const v=state.vol[k];
     if(MUS.audio)MUS.audio.volume=Math.min(1,musicLevel());
     if(!v)musicStop();else if(final&&state.started&&!MUS.g&&!(MUS.audio&&!MUS.audio.paused))musicPlay();
   }
-  if(k==='voice'){if(!v){try{speechSynthesis.cancel();}catch(e){}}else if(final)speak('Hello! This is my voice.',1.4);}
+  if(k==='voice'){
+    if(clipAudio){clipAudio.volume=clipVolume();if(!v)clipAudio.pause();}
+    if(!v){try{speechSynthesis.cancel();}catch(e){}}
+    else if(final){const rec=REC_LINES.map(r=>r[0]+'.'+r[1]).find(key=>REC.urls[key]);if(!(rec&&playClip(rec)))speak('Hello! This is my voice.',1.4,'amelia');}}
   if(k==='fx'&&final&&v)sfx.found();
 }
 
