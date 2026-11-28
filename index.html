@@ -302,6 +302,17 @@ button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
 .aview{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;margin-top:calc(var(--u)*1)}
 .aview img{max-width:100%;max-height:100%;background:#fff;border:calc(var(--u)*.35) solid #e8dcc6;border-radius:calc(var(--u)*1)}
 .big.art{background:#c2459a;box-shadow:0 .18em 0 #8f2f71}
+/* home menu: jump anywhere in one tap */
+#homeb{background:var(--sun)}
+#homePanel{z-index:3300}
+.homecard{width:86%;max-width:none;box-sizing:border-box;padding:calc(var(--u)*1.8) calc(var(--u)*2.4) calc(var(--u)*2.4)}
+.homegrid{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*1.4);margin-top:calc(var(--u)*1.6)}
+.homegrid button{display:flex;flex-direction:column;align-items:center;gap:.25em;border:0;border-radius:calc(var(--u)*1.6);padding:calc(var(--u)*1.4) calc(var(--u)*.6);cursor:pointer;color:#fff;
+  font:700 calc(var(--u)*2)/1.1 var(--display);box-shadow:0 calc(var(--u)*.45) 0 rgba(0,0,0,.22)}
+.homegrid button i{font-style:normal;font-family:var(--emoji);font-size:calc(var(--u)*5.4);line-height:1}
+.homegrid button:active{translate:0 calc(var(--u)*.3);box-shadow:0 calc(var(--u)*.15) 0 rgba(0,0,0,.22)}
+.homegrid button.here{outline:calc(var(--u)*.45) solid var(--berry);outline-offset:calc(var(--u)*.3)}
+.subtabs .homejump{background:#fff6d6}
 /* sticker book */
 .big.stick{background:#e6a817;box-shadow:0 .18em 0 #b07f0c}
 #sbPanel{z-index:3200}
@@ -680,6 +691,7 @@ button.mlink{background:none;border:0;padding:0;font:inherit;color:var(--berry);
   <div id="lvl" class="hud"></div>
   <div id="tray" class="hud" aria-label="Treasures to find"></div>
   <div class="hud btns">
+    <button id="homeb" class="round" aria-label="Go somewhere else" data-homemenu>🏠</button>
     <button id="mapb" class="round" aria-label="World map">🗺️</button>
     <button id="mus" class="round" aria-label="Choose music">🎵</button>
     <button id="snd" class="round" aria-label="Settings">⚙️</button>
@@ -712,6 +724,7 @@ button.mlink{background:none;border:0;padding:0;font:inherit;color:var(--berry);
   <div id="dressPanel" class="overlay" hidden><div class="card mathcard" id="dresscard"></div></div>
   <div id="artPanel" class="overlay" hidden><div class="card artcard" id="artcard"></div></div>
   <div id="sbPanel" class="overlay" hidden><div class="card sbcard" id="sbcard"></div></div>
+  <div id="homePanel" class="overlay" hidden><div class="card homecard" id="homecard"></div></div>
   <div id="mpanel" class="overlay" hidden><div class="card" id="mcard"></div></div>
   <input type="file" id="mfile" accept="audio/*" multiple>
 </div>
@@ -2564,7 +2577,7 @@ function renderHub(subject){
    +MSOON.map(([i,n,t])=>`<div class="mtile soon"><i>${i}</i><b>${n}</b><small>${t}</small><span class="mlv">Coming soon</span></div>`).join('');
   $('#mathcard').innerHTML=`<div class="mhead"><button class="marrow" data-mback aria-label="Back to the map">◀</button>
     <div class="mtitle"><i>${sIcon}</i><b>${sName} Adventures</b><span>Year 2 practice · <button class="sbopen" data-sbook>📒 ${MPROG._stickers.length} stickers</button></span></div><span class="mspacer"></span></div>
-    <div class="subtabs">${Object.entries(SUBJECTS).map(([k,[i,n]])=>`<button class="${k===subject?'on':''}" data-subject="${k}">${i} ${n}</button>`).join('')}</div>
+    <div class="subtabs">${Object.entries(SUBJECTS).map(([k,[i,n]])=>`<button class="${k===subject?'on':''}" data-subject="${k}">${i} ${n}</button>`).join('')}<button class="homejump" data-home="art">🎨 Art</button><button class="homejump" data-sbook>📒 Stickers</button></div>
     <div class="mgrid">${tiles}</div>`;
 }
 function startMaths(id){
@@ -2594,6 +2607,7 @@ function renderGame(){
       <div class="mmain"><div class="mq" id="mq"></div><div class="mans" id="mans"></div><div class="mhint" id="mhint" hidden></div></div></div>`;
 }
 function nextQ(){
+  if(!$('#mq')||$('#mathPanel').hidden)return; // she left the game before the next question
   if(MS.n>=8)return endMaths();
   const q=MS.q=MS.g.make(MS.level);MS.tries=0;MS.lock=false;
   $('#mq').className='mq '+(q.cls||'');$('#mq').innerHTML=q.show;$('#mqn').textContent=MS.n+1;$('#mhint').hidden=true;
@@ -2999,6 +3013,35 @@ $('#artcard').addEventListener('input',e=>{if(e.target.id!=='artrb')return;const
   $('#artcard').querySelectorAll('[data-acol]').forEach(b=>b.classList.remove('on'));});
 $('#artcard').addEventListener('change',e=>{if(e.target.id==='artrb')artRefresh();});
 Object.assign(START_LEVEL,{cbn:1,trace:1,challenge:1});
+
+/* ---------- home menu: every part of the game, one tap away ---------- */
+function whereNow(){if(!$('#artPanel').hidden)return 'art';if(!$('#dressPanel').hidden)return 'dress';
+  if(!$('#mathPanel').hidden)return MS.subject||'maths';if(!$('#mapPanel').hidden||state.started&&panel.hidden)return 'hunt';return 'start';}
+function openHome(){const here=whereNow(),T=[['start','🏠','Start','#6b8f3a']];
+  if(PARENT.hunt)T.push(['hunt','🗺️','Treasure hunt','#3f8a4a']);
+  T.push(['maths','🧮','Maths','#2f8fcf'],['english','📚','English','#8e5bd6'],['science','🔬','Science','#e07a2e'],['art','🎨','Art Studio','#c2459a'],['stickers','📒','Stickers','#e6a817']);
+  if(PARENT.dress)T.push(['dress','👗','Dress up','#e2456b']);
+  $('#homecard').innerHTML=`<div class="mhead"><button class="marrow" data-homeclose aria-label="Close">✖</button><div class="mtitle"><i>🧭</i><b>Where shall we go?</b></div><span class="mspacer"></span></div>
+    <div class="homegrid">${T.map(([k,i,n,c])=>`<button data-home="${k}" class="${k===here?'here':''}" style="background:${c}"><i>${i}</i>${n}</button>`).join('')}</div>`;
+  $('#homePanel').hidden=false;lspeak('Where shall we go?','amelia');}
+function goHome(k){
+  if(window.__applyPendingUpdate&&window.__applyPendingUpdate())return;
+  ac();if(!state.started){state.started=true;musicPlay();mapWorld=firstOpenWorld();}
+  try{speechSynthesis.cancel();}catch(e){}
+  for(const id of ['#homePanel','#sbPanel','#artPanel','#mathPanel','#dressPanel'])$(id).hidden=true;
+  if(k==='stickers'){openStickers();return;}
+  lensClose();cancelIntro();clearTimeout(state.idle);clearBubbles();clearCall();state.locked=true;state.busy=false;
+  chest.hidden=true;dim.hidden=true;$('#mapPanel').hidden=true;
+  if(k==='start'){stage.classList.remove('onmap');showStart();return;}
+  if(k==='hunt'){showMap(mapWorld);return;}
+  if(k==='art'){openArt(PARENT.hunt?'map':'start');return;}
+  if(k==='dress'){openDress(PARENT.hunt?'map':'start');return;}
+  openMaths(k);}
+$('#homeb').onclick=e=>{e.stopPropagation();ac();sfx.tap();openHome();};
+document.addEventListener('click',e=>{
+  if(e.target.closest('[data-homeclose]')){sfx.tap();$('#homePanel').hidden=true;try{speechSynthesis.cancel();}catch(err){}return;}
+  const h=e.target.closest('[data-home]');if(h){sfx.found();goHome(h.dataset.home);}
+});
 
 /* ---------- sticker book ---------- */
 const SBK={page:0};
