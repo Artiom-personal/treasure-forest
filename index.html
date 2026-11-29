@@ -308,8 +308,9 @@ button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
 .aswatch .anote{font-size:calc(var(--u)*1)}
 .aswatch button{aspect-ratio:1;border-radius:50%;border:calc(var(--u)*.3) solid #d8ccb6;cursor:pointer}
 /* full-screen free draw */
-#artPanel.full{padding:0}
-#artPanel.full .artcard{width:100%;height:100%;border-radius:0;border:0;padding:calc(var(--u)*.8) calc(var(--u)*1)}
+#artPanel.full{position:fixed;inset:0;padding:0;background:var(--paper)}
+#artPanel.full .artcard{width:100%;height:100%;border-radius:0;border:0;box-shadow:none;padding:calc(var(--u)*.8) calc(var(--u)*1.2)}
+.atop .afull{font:700 calc(var(--u)*1.5)/1 var(--display);padding:.5em .9em;white-space:nowrap}
 #stage.artfull .hud.btns{display:none}
 .aswatch button.on{outline:calc(var(--u)*.35) solid var(--berry);outline-offset:2px}
 .astamps{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*.4);margin-top:calc(var(--u)*.8)}
@@ -3306,7 +3307,7 @@ function artMenu(){ART.view='menu';artFull(false);
 function artCanvasView(title,top,doneLabel){
   const tools=ART_TOOLS.map(([k,i,n])=>`<button class="atool${ART.tool===k?' on':''}" data-atool="${k}" aria-label="${n}"><i>${k==='stamp'?ART.stamp:i}</i><small>${n}</small></button>`).join('');
   $('#artcard').innerHTML=`<div class="ahead"><button class="marrow" data-amenu aria-label="Back to Art Studio">◀</button><b class="atitle">${title}</b>
-      <div class="atop">${ART.task&&ART.task.type==='free'?`<button data-afull aria-label="${ART.full?'Smaller window':'Full screen'}">${ART.full?'🗗':'⛶'}</button>`:''}<button data-aundo aria-label="Undo">↩️</button><button data-aclear aria-label="Clear">🗑️</button>${doneLabel?`<button class="adone" data-adone>${doneLabel}</button>`:''}</div></div>
+      <div class="atop">${ART.task&&ART.task.type==='free'?`<button class="afull" data-afull aria-label="${ART.full?'Smaller window':'Full screen'}">${ART.full?'🗗 Smaller':'⛶ Big screen'}</button>`:''}<button data-aundo aria-label="Undo">↩️</button><button data-aclear aria-label="Clear">🗑️</button>${doneLabel?`<button class="adone" data-adone>${doneLabel}</button>`:''}</div></div>
     ${top||''}
     <div class="awrap"><div class="atools">${tools}<div class="asizes">${ART_SIZES.map((s,k)=>`<button class="${ART.size===k?'on':''}" data-asize="${k}" aria-label="Size ${k+1}"><span style="width:${6+k*7}px;height:${6+k*7}px"></span></button>`).join('')}</div>
       <button class="atool${ART.mirror?' on':''}" data-amirror aria-label="Mirror"><i>🪞</i><small>Mirror</small></button></div>
@@ -3379,7 +3380,7 @@ function artReward(stars,msg,again){
   if(playClip('amelia.amazing'))setTimeout(()=>{if(!$('#artPanel').hidden)artSay(stickerWinSay(st));},1800);else artSay(msg+' '+stickerWinSay(st));}
 
 /* ---------- free draw ---------- */
-function artFree(){ART.view='free';ART.undo=[];ART.vtitle='🖌️ Free Draw';ART.vtop='';ART.vdone='💾 Save';ART.task={type:'free'};artCanvasView(ART.vtitle,'',ART.vdone);artSay("Let's draw! Pick a colour and a brush.");}
+function artFree(){ART.view='free';ART.undo=[];let big=true;try{big=localStorage.getItem('atf-artfull')!=='0';}catch(e){}artFull(big);/* Free Draw opens full screen unless she chose the smaller window */ART.vtitle='🖌️ Free Draw';ART.vtop='';ART.vdone='💾 Save';ART.task={type:'free'};artCanvasView(ART.vtitle,'',ART.vdone);artSay("Let's draw! Pick a colour and a brush.");}
 
 /* ---------- draw challenge ---------- */
 const CHALLENGES=[['🔬','Draw an animal that lives in the icy Arctic.'],['🔬','Draw a plant and its roots, stem, leaves and flower.'],['🔬','Draw a minibeast in its home.'],['🔬','Draw a healthy lunch.'],
@@ -3541,7 +3542,7 @@ $('#artcard').addEventListener('click',async e=>{
     if(ART.stampSet==='mine'){const a=$('#artcard .asets');if(a)a.scrollIntoView({block:'start'});artSay(MPROG._stickers.length?'Your stickers! Tap one, then tap the picture to stamp it.':'Win stickers in the games to stamp them here!');}return;}
   const gc=t.closest('[data-agcols]');if(gc){sfx.tap();try{localStorage.setItem('atf-galcols',gc.dataset.agcols);}catch(err){}
     const g=$('#artcard .agal');if(g)g.style.setProperty('--cols',gc.dataset.agcols);$('#artcard').querySelectorAll('[data-agcols]').forEach(b=>b.classList.toggle('on',b===gc));return;}
-  if(t.closest('[data-afull]')){sfx.tap();artFull(!ART.full);artRefresh();artSay(ART.full?'Big drawing space!':'Back to the normal window.');return;}
+  if(t.closest('[data-afull]')){sfx.tap();artFull(!ART.full);try{localStorage.setItem('atf-artfull',ART.full?'1':'0');}catch(err){}artRefresh();artSay(ART.full?'Big drawing space!':'Back to the normal window.');return;}
   if(t.closest('[data-aundo]')){const u=ART.undo.pop();if(u){ART.ctx.putImageData(u,0,0);sfx.tap();}return;}
   if(t.closest('[data-aclear]')){artPush();ART.ctx.clearRect(0,0,ART.w,ART.h);sfx.tap();return;}
   if(t.closest('[data-asay]')){if(ART.task)artSay(ART.task.text||'');return;}
