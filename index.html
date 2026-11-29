@@ -180,6 +180,8 @@ button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
 .slot.full span{filter:none;animation:slotIn .5s cubic-bezier(.3,1.8,.5,1)}
 @keyframes slotIn{from{scale:1.8}}
 .btns{top:2.6%;right:1.6%;display:flex;gap:calc(var(--u)*1)}
+/* keep the top buttons tappable over the start and "well done" windows (z 3000), under the sticker book, home menu and settings */
+.hud.btns{z-index:3100}
 .round{width:calc(var(--u)*6);height:calc(var(--u)*6);border-radius:50%;border:0;background:rgba(255,250,240,.92);display:grid;place-items:center;
   font-size:calc(var(--u)*2.8);line-height:1;font-family:var(--emoji);box-shadow:0 calc(var(--u)*.3) 0 rgba(0,0,0,.25);cursor:pointer;padding:0}
 .round:active{translate:0 calc(var(--u)*.25);box-shadow:0 calc(var(--u)*.05) 0 rgba(0,0,0,.25)}
@@ -2098,7 +2100,9 @@ $('#mapcard').addEventListener('click',e=>{
   if(e.target.closest('[data-art]')){sfx.found();openArt('map');return;}
   if(e.target.closest('[data-back]')){sfx.tap();renderMap();}
 });
-$('#mapb').onclick=e=>{e.stopPropagation();if(!state.started)return;ac();sfx.tap();showMap(LEVELS[state.lvl].world);};
+$('#mapb').onclick=e=>{e.stopPropagation();
+  if(!state.started){if(!PARENT.hunt)return;ac();sfx.tap();state.started=true;musicPlay();showMap(firstOpenWorld());return;} // from the start screen: same as Play
+  ac();sfx.tap();showMap(LEVELS[state.lvl].world);};
 
 /* =====================================================================
    MATHS ADVENTURES: Year 2 (UK National Curriculum) practice games
