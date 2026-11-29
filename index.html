@@ -246,6 +246,14 @@ button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
 @keyframes starIn{from{scale:0;rotate:-90deg}}
 .haul{font-size:calc(var(--u)*4.2);line-height:1.2;font-family:var(--emoji);margin:0 0 .5em;letter-spacing:.1em}
 #mpanel{z-index:3500}
+/* a Done button that stays at the top right while the long Settings page scrolls */
+.mtopbar{position:sticky;top:calc(var(--u)*-3);z-index:3;display:flex;align-items:center;justify-content:center;background:var(--paper);
+  margin:calc(var(--u)*-3) calc(var(--u)*-1) calc(var(--u)*.6);padding:calc(var(--u)*2.4) calc(var(--u)*1) calc(var(--u)*.6);border-bottom:calc(var(--u)*.2) solid #efe3cc}
+.mtopbar h1{margin:0}.mtopbar.two h1{font-size:calc(var(--u)*3.4)}
+.mtopbar .mdtop{position:absolute;right:calc(var(--u)*1);top:50%;translate:0 -30%}
+.mtopbar .mdtop.left{right:auto;left:calc(var(--u)*1);background:#fff;color:var(--ink);box-shadow:0 0 0 calc(var(--u)*.25) #e8dcc6;font-size:calc(var(--u)*1.6)}
+.mdtop{font:700 calc(var(--u)*2)/1 var(--display);color:#fff;background:var(--berry);
+  border:0;border-radius:999px;padding:.55em 1.1em;cursor:pointer;box-shadow:0 .18em 0 #a8264a,0 calc(var(--u)*.4) calc(var(--u)*1) rgba(0,0,0,.18)}
 /* maths adventures */
 #mathPanel{z-index:1955;padding-top:calc(var(--u)*4)}
 /* art studio */
@@ -1046,7 +1054,7 @@ function renderRec(){
       <button class="splay" data-recplay="${key}" ${has?'':'disabled'} aria-label="Play recording">▶</button>
       <button class="recdel" data-recdel="${key}" ${has?'':'disabled'} aria-label="Delete recording">🗑</button></div>`;}
   const card=$('#mcard'),keep=card.scrollTop;
-  card.innerHTML=`<h1>🎙️ Record our voices</h1>
+  card.innerHTML=`<div class="mtopbar two"><button class="mdtop left" data-recback>◀ Settings</button><h1>🎙️ Record our voices</h1><button class="mdtop" data-mdone data-recstop>✓ Done</button></div>
     <p class="recnote">Tap <b>● Record</b>, say the words, then tap <b>■ Stop</b> (it stops by itself after 6 seconds). The game will use your real voice at these moments. Recordings stay on this tablet only.</p>
     ${REC.err?`<p class="recerr">${esc(REC.err)}</p>`:''}${rows}
     <div class="btnrow"><button class="big alt" data-recback>◀ Settings</button><button class="big" id="mdone">Done</button></div>`;
@@ -1057,7 +1065,7 @@ $('#mcard').addEventListener('click',e=>{
   const r=e.target.closest('[data-rec]');if(r){ac();if(RECORDER&&RECORDER.key===r.dataset.rec)stopRec();else if(!RECORDER)startRec(r.dataset.rec);return;}
   const p=e.target.closest('[data-recplay]');if(p){playClip(p.dataset.recplay);return;}
   const d=e.target.closest('[data-recdel]');if(d){sfx.tap();recDel(d.dataset.recdel);renderRec();return;}
-  if(e.target.closest('#mdone'))stopRec();
+  if(e.target.closest('#mdone,[data-recstop]'))stopRec();
 });
 recLoad();
 function speakVoice(name,text,who){if(!state.vol.voice)return;try{const s=window.speechSynthesis;s.cancel();const u=new SpeechSynthesisUtterance(text),v=allVoices().find(x=>x.name===name);
@@ -1093,7 +1101,7 @@ $('#mcard').addEventListener('click',e=>{const b=e.target.closest('[data-prog]')
 function renderSound(){
   const card=$('#mcard'),keep=card.scrollTop,vl=card.querySelector('.vlist'),vkeep=vl?vl.scrollTop:0;
   setTimeout(()=>{card.scrollTop=keep;const nl=card.querySelector('.vlist');if(nl)nl.scrollTop=vkeep;},0);
-  card.innerHTML=`<h1>Settings</h1>
+  card.innerHTML=`<div class="mtopbar"><h1>Settings</h1><button class="mdtop" data-mdone>✓ Done</button></div>
   <h2 class="sech">Sound</h2><div class="vols set">${slider('music','🎵','Music')}${slider('voice','🗣️','Voices')}${slider('fx','✨','Sound effects')}</div>
   <h2 class="sech">Voices</h2>${voicePicker()}
   <button class="mopt recopen" data-recopen><i>🎙️</i><span>Record our voices<small>${Object.keys(REC.urls).length} of ${REC_LINES.length} phrases recorded: Amelia, Mum and Dad say their own lines</small></span></button>
@@ -1222,7 +1230,7 @@ function renderMusic(){
       <label><input type="checkbox" id="tick${s.id}" data-tick="${i}"${s.on?' checked':''}><span>${esc(s.name)}</span></label>
       <button class="splay" data-play="${i}" aria-label="Play ${esc(s.name)}">▶</button></div>`).join('')}</div>
     <div class="mtools"><button class="mlink" data-act="shuffle">🔀 Shuffle: ${MUS.shuffle?'On':'Off'}</button> · <label class="mlink" for="mfile">Add songs</label> ·<button class="mlink" data-act="all">Tick all</button> · <button class="mlink" data-act="none">Untick all</button> · <button class="mlink" data-act="clear">${MUS.confirmClear?'Tap again to remove':'Remove all'}</button></div>`:'';
-  $('#mcard').innerHTML=`<h1>Music</h1><div class="vols one">${slider('music','🔉','Volume')}</div><div class="mopts">${opts.map(([id,i,nm,d])=>`<button class="mopt${MUS.id===id?' on':''}" data-m="${id}"><i>${i}</i><span>${nm}<small>${d}</small></span></button>`).join('')}${mine}</div>
+  $('#mcard').innerHTML=`<div class="mtopbar"><h1>Music</h1><button class="mdtop" data-mdone>✓ Done</button></div><div class="vols one">${slider('music','🔉','Volume')}</div><div class="mopts">${opts.map(([id,i,nm,d])=>`<button class="mopt${MUS.id===id?' on':''}" data-m="${id}"><i>${i}</i><span>${nm}<small>${d}</small></span></button>`).join('')}${mine}</div>
   ${list}<button class="big" id="mdone" style="margin-top:calc(var(--u)*1.8)">Done</button>`;
 }
 $('#mus').onclick=e=>{e.stopPropagation();ac();sfx.tap();MUS.view='music';renderMusic();$('#mpanel').hidden=false;};
@@ -1241,7 +1249,7 @@ $('#mcard').addEventListener('click',e=>{
       else{MUS.confirmClear=false;musicStop();MUS.list.forEach(s=>URL.revokeObjectURL(s.url));MUS.list=[];MUS.idx=0;
         if(MUS.audio)MUS.audio.removeAttribute('src');sdbReq('readwrite',st=>st.clear());if(MUS.id==='mine'){MUS.id='forest';try{localStorage.setItem('atf-music','forest');}catch(err){}musicPlay();}}}
     renderMusic();return;}
-  if(e.target.closest('#mdone')){sfx.tap();$('#mpanel').hidden=true;}
+  if(e.target.closest('#mdone,[data-mdone]')){sfx.tap();$('#mpanel').hidden=true;}
 });
 $('#mcard').addEventListener('change',e=>{
   const t=e.target.closest('[data-tick]');if(!t)return;const i=+t.dataset.tick,s=MUS.list[i];s.on=t.checked;saveTick(s);
