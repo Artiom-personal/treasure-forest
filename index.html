@@ -303,8 +303,16 @@ button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
 .atool i{font-style:normal;font-family:var(--emoji);font-size:calc(var(--u)*2.4);line-height:1.1}
 .atool small{font:700 calc(var(--u)*1)/1.1 var(--body);color:#7a6a5c}
 .atool.on{border-color:var(--berry);background:#fff0f4}
-.asizes{display:flex;justify-content:space-between;gap:2px}
-.asizes button{flex:1;height:calc(var(--u)*3.4);display:flex;align-items:center;justify-content:center;background:#fff;border:calc(var(--u)*.25) solid #e8dcc6;border-radius:calc(var(--u)*.8);cursor:pointer;padding:0}
+/* brush size slider: a wedge from thin (top) to thick (bottom); the handle is a dot the size of the brush */
+.bswrap{flex:1;min-height:calc(var(--u)*15);display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.3)}
+.bswrap small{font:700 calc(var(--u)*1)/1 var(--body);color:#7a6a5c}
+.bsz{position:relative;flex:1;width:calc(var(--u)*5.4);touch-action:none;cursor:pointer}
+.bsz::before{content:'';position:absolute;inset:0;background:#e8dcc6;clip-path:polygon(44% 0,56% 0,100% 100%,0 100%)}
+.bsthumb{position:absolute;left:50%;top:calc(var(--u)*2.7 + var(--t,0) * (100% - var(--u)*5.4));width:max(var(--d,10px),calc(var(--u)*1.2));height:max(var(--d,10px),calc(var(--u)*1.2));
+  border-radius:50%;background:var(--c);box-shadow:0 0 0 3px #fff,0 0 0 4.5px var(--ink);transform:translate(-50%,-50%);pointer-events:none}
+.bsval{font:700 calc(var(--u)*1.6)/1 var(--display);color:var(--berry)}
+.asizes{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.asizes button{height:calc(var(--u)*3.4);display:flex;align-items:center;justify-content:center;background:#fff;border:calc(var(--u)*.25) solid #e8dcc6;border-radius:calc(var(--u)*.8);cursor:pointer;padding:0}
 .asizes button span{display:block;border-radius:50%;background:var(--ink)}
 .asizes button.on{border-color:var(--berry);background:#fff0f4}
 .acanvas{position:relative;flex:1;min-width:0;background:#fff;border:calc(var(--u)*.35) solid #e8dcc6;border-radius:calc(var(--u)*1.2);overflow:hidden;touch-action:none}
@@ -3369,14 +3377,25 @@ function artColoursRefresh(){const el=$('#artcard .acolors');if(!el)return;const
 /* vertical rainbow slider: the thumb stays where she leaves it */
 function artBindSlider(){const vs=$('#artvs');if(!vs)return;
   const set=e=>{const r=vs.getBoundingClientRect(),pad=r.width*.5,t=Math.max(0,Math.min(1,(e.clientY-r.top-pad)/Math.max(1,r.height-2*pad))),c=colourAt(RAINBOW.clothes,t);
-    ART.vt=t;ART.color=c;vs.style.setProperty('--t',t);vs.style.setProperty('--c',c);$('#artcard').querySelectorAll('[data-acol].on').forEach(b=>b.classList.remove('on'));};
+    ART.vt=t;ART.color=c;vs.style.setProperty('--t',t);vs.style.setProperty('--c',c);const bz=$('#artbs');if(bz)bz.style.setProperty('--c',c);$('#artcard').querySelectorAll('[data-acol].on').forEach(b=>b.classList.remove('on'));};
   vs.addEventListener('pointerdown',e=>{e.preventDefault();ac();try{vs.setPointerCapture(e.pointerId);}catch(err){}vs.dragging=true;set(e);});
   vs.addEventListener('pointermove',e=>{if(vs.dragging){e.preventDefault();set(e);}});
   const up=()=>{if(!vs.dragging)return;vs.dragging=false;try{localStorage.setItem('atf-vt',String(ART.vt));}catch(e){}sfx.tap();
     if(ART.tool==='eraser'||ART.tool==='stamp'){ART.tool='brush';artRefresh();}};
   vs.addEventListener('pointerup',up);vs.addEventListener('pointercancel',up);}
 const ART_STAMPS=['⭐','❤️','🌸','🦋','🐞','🌈','☀️','🌙','🐱','🐶','🦄','🍎','🌳','🏠','👑','💎','🐟','🚀'];
-const ART_SIZES=[4,11,24];
+/* brush size: a tall slider from a fine line (×1 = 4px) to a giant stroke (×25 = 100px) for grass and sky.
+   More of the slider is given to the small sizes so fine lines are easy to pick. */
+const BS_MIN=4,BS_MAX=100,bsFromT=t=>Math.round(BS_MIN+Math.pow(Math.max(0,Math.min(1,t)),1.6)*(BS_MAX-BS_MIN)),tFromBs=b=>Math.pow((b-BS_MIN)/(BS_MAX-BS_MIN),1/1.6);
+try{ART.bs=Math.max(BS_MIN,Math.min(BS_MAX,+(localStorage.getItem('atf-bs')||11)||11));}catch(e){ART.bs=11;}
+const bsTimes=b=>'×'+Math.max(1,Math.round(b/BS_MIN));
+function artBindSize(){const el=$('#artbs');if(!el)return;
+  const show=()=>{el.style.setProperty('--t',tFromBs(ART.bs));el.style.setProperty('--d',Math.min(ART.bs,46)+'px');const v=$('#artcard .bsval');if(v)v.textContent=bsTimes(ART.bs);};
+  const set=e=>{const r=el.getBoundingClientRect(),pad=r.width*.5;ART.bs=bsFromT((e.clientY-r.top-pad)/Math.max(1,r.height-2*pad));show();};
+  el.addEventListener('pointerdown',e=>{e.preventDefault();ac();try{el.setPointerCapture(e.pointerId);}catch(err){}el.dragging=true;set(e);});
+  el.addEventListener('pointermove',e=>{if(el.dragging){e.preventDefault();set(e);}});
+  const up=()=>{if(!el.dragging)return;el.dragging=false;sfx.tap();try{localStorage.setItem('atf-bs',String(ART.bs));}catch(e){}};
+  el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);show();}
 const ART_TOOLS=[['pencil','✏️','Pencil'],['brush','🖌️','Brush'],['crayon','🖍️','Crayon'],['fill','🪣','Fill'],['stamp','⭐','Stickers'],['eraser','🧽','Rubber']];
 const AID={db:null};
 function artDB(){return new Promise(res=>{if(AID.db)return res(AID.db);try{const r=indexedDB.open('atf-art',1);r.onupgradeneeded=()=>r.result.createObjectStore('pics',{keyPath:'id',autoIncrement:true});
@@ -3404,11 +3423,11 @@ function artCanvasView(title,top,doneLabel){
   $('#artcard').innerHTML=`<div class="ahead"><button class="marrow" data-amenu aria-label="Back to Art Studio">◀</button><b class="atitle">${title}</b>
       <div class="atop">${ART.task&&ART.task.type==='free'?`<button class="afull" data-aopen aria-label="Open a saved picture">📂 My pictures</button>${ART.full?'<button data-aset aria-label="Settings">⚙️</button>':''}<button class="afull" data-afull aria-label="${ART.full?'Smaller page':'Bigger page'}">${ART.full?'➖ Smaller page':'➕ Bigger page'}</button>`:''}<button data-aundo aria-label="Undo">↩️</button><button class="afull" data-aclear>${ART.task&&ART.task.type==='free'?'📄 New page':'🔄 Start again'}</button>${doneLabel?`<button class="adone" data-adone>${doneLabel}</button>`:''}</div></div>
     ${top||''}
-    <div class="awrap"><div class="atools">${tools}<div class="asizes">${ART_SIZES.map((s,k)=>`<button class="${ART.size===k?'on':''}" data-asize="${k}" aria-label="Size ${k+1}"><span style="width:${6+k*7}px;height:${6+k*7}px"></span></button>`).join('')}</div>
+    <div class="awrap"><div class="atools">${tools}<div class="bswrap"><small>Size</small><div class="bsz" id="artbs" style="--c:${ART.color==='rainbow'?'#e53935':ART.color}" aria-label="Brush size"><span class="bsthumb"></span></div><b class="bsval">${bsTimes(ART.bs)}</b></div>
       <button class="atool${ART.mirror?' on':''}" data-amirror aria-label="Mirror"><i>🪞</i><small>Mirror</small></button></div>
       <div class="acanvas"><canvas id="artguide"></canvas><canvas id="artc"></canvas>${ART.mirror?'<span class="amline"></span>':''}</div>
       <div class="acolors${ART.tool==='stamp'?' stampcol':''}">${artColoursInner()}</div></div>`;
-  artBindSlider();
+  artBindSlider();artBindSize();
   const box=$('#artcard .acanvas'),w=box.clientWidth,h=box.clientHeight,dpr=Math.min(2,window.devicePixelRatio||1);
   const keep=ART.cv&&ART.keep?ART.cv:null;
   for(const id of ['artguide','artc']){const c=$('#'+id);c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);c.getContext('2d').setTransform(dpr,0,0,dpr,0,0);}
@@ -3428,13 +3447,13 @@ function artRefresh(){ /* re-render the toolbars but keep the drawing and the gu
   ART.task=t;}
 function artPt(e){const r=ART.cv.getBoundingClientRect();return {x:(e.clientX-r.left)*ART.w/r.width,y:(e.clientY-r.top)*ART.h/r.height};}
 function artPush(){try{ART.undo.push(ART.ctx.getImageData(0,0,ART.cv.width,ART.cv.height));if(ART.undo.length>12)ART.undo.shift();}catch(e){}}
-function artSeg(a,b){const c=ART.ctx,s=ART_SIZES[ART.size]*(ART.tool==='pencil'?.45:ART.tool==='eraser'?1.6:1);
+function artSeg(a,b){const c=ART.ctx,s=ART.bs*(ART.tool==='pencil'?.45:ART.tool==='eraser'?1.6:1);
   const pts=ART.mirror?[[a,b],[{x:ART.w-a.x,y:a.y},{x:ART.w-b.x,y:b.y}]]:[[a,b]];
   /* rainbow colour: 7 bands side by side (red ... violet) that follow the finger, like a real rainbow */
   if(ART.color==='rainbow'&&ART.tool!=='eraser'){const L=Math.hypot(b.x-a.x,b.y-a.y);if(L<.5)return;
     let nx=-(b.y-a.y)/L,ny=(b.x-a.x)/L;const o=ART.rbN; // smooth the direction a little so the bands don't wobble
     if(o&&ART.down){nx=o[0]*.6+nx*.4;ny=o[1]*.6+ny*.4;const k=Math.hypot(nx,ny)||1;nx/=k;ny/=k;}ART.rbN=[nx,ny];
-    const band=Math.max(2,s*.55);c.globalCompositeOperation='source-over';c.lineCap='round';c.lineJoin='round';c.lineWidth=band*1.15;
+    const band=Math.max(2,s/7); /* the whole rainbow is as wide as the brush */c.globalCompositeOperation='source-over';c.lineCap='round';c.lineJoin='round';c.lineWidth=band*1.15;
     for(const [p,q] of pts){const mx=p===a?nx:-nx; // the mirror copy is flipped left-right
       RB7.forEach((colr,i)=>{const off=(i-3)*band;c.strokeStyle=colr;c.beginPath();c.moveTo(p.x+mx*off,p.y+ny*off);c.lineTo(q.x+mx*off,q.y+ny*off);c.stroke();});}
     return;}
@@ -3452,7 +3471,7 @@ function artDown(e){e.preventDefault();ac();try{ART.cv.setPointerCapture(e.point
   if(ART.tool==='stamp'){
     const box=$('#artcard .acanvas');if(box&&box._gp&&box._gp.size>0)return; // a second finger: that's a pinch, not a new sticker
     // the sticker floats on the page first: drag it, pinch it bigger or smaller, twist to turn; it sticks on the next tap or with ✓
-    artCommitFloat();const sz=[34,60,100][ART.size];
+    artCommitFloat();const sz=Math.max(34,ART.bs*2.4);
     ART.float={s:ART.stamp,x:p.x/ART.w*100,y:p.y/ART.h*100,z:sz/stageU(),r:0,f:0};artFloatShow();sfx.tap();return;}
   artPush();ART.rbN=null;ART.down=true;ART.last=p;artSeg(p,p);}
 /* the floating sticker in Free Draw (not on the drawing yet) */
@@ -3520,7 +3539,7 @@ function artChallenge(){const [i,t]=rnd(CHALLENGES);ART.view='challenge';ART.und
 /* ---------- trace and write ---------- */
 const TRACE=[[],['0','1','2','3','4','5','6','7','8','9'],'abcdefghijklmnopqrstuvwxyz'.split(''),'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''),
   ['cat','dog','sun','hat','pig','red','bed','fox'],['the','said','was','you','are','was','one','two','friend','school']];
-function artTrace(){const L=mp('trace').level,pool=TRACE[Math.min(5,L)],t=rnd(pool);ART.view='trace';ART.undo=[];ART.tool=ART.tool==='fill'||ART.tool==='stamp'?'brush':ART.tool;ART.size=1;ART.mirror=false;
+function artTrace(){const L=mp('trace').level,pool=TRACE[Math.min(5,L)],t=rnd(pool);ART.view='trace';ART.undo=[];ART.tool=ART.tool==='fill'||ART.tool==='stamp'?'brush':ART.tool;ART.bs=11;ART.mirror=false;
   ART.vtitle='✍️ Trace and Write';ART.vtop=`<div class="aprompt"><span>✍️</span><b>Trace: ${esc(t)}</b><button data-asay aria-label="Say it">🔊</button></div>`;ART.vdone='✅ Done';ART.task={type:'trace',text:t};
   artCanvasView(ART.vtitle,ART.vtop,ART.vdone);
   const g=ART.guide.getContext('2d'),fs=Math.min(ART.h*.78,ART.w*.9/Math.max(1,t.length*.62));
