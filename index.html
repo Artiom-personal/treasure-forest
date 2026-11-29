@@ -1057,7 +1057,7 @@ function renderRec(){
   card.innerHTML=`<div class="mtopbar two"><button class="mdtop left" data-recback>◀ Settings</button><h1>🎙️ Record our voices</h1><button class="mdtop" data-mdone data-recstop>✓ Done</button></div>
     <p class="recnote">Tap <b>● Record</b>, say the words, then tap <b>■ Stop</b> (it stops by itself after 6 seconds). The game will use your real voice at these moments. Recordings stay on this tablet only.</p>
     ${REC.err?`<p class="recerr">${esc(REC.err)}</p>`:''}${rows}
-    <div class="btnrow"><button class="big alt" data-recback>◀ Settings</button><button class="big" id="mdone">Done</button></div>`;
+`;
   card.scrollTop=keep;}
 $('#mcard').addEventListener('click',e=>{
   if(e.target.closest('[data-recopen]')){sfx.tap();MUS.view='rec';renderMusic();return;}
@@ -1118,7 +1118,7 @@ function renderSound(){
   ${PGATE.ask&&PGATE.key.startsWith('prog:')?pgateHTML():''}${PGATE.msg&&!PGATE.ask?`<p class="pgdone">${PGATE.msg}</p>`:''}
   <p class="vinfo">${(()=>{try{return window.AndroidTTS&&AndroidTTS.info?esc(String(AndroidTTS.info())):'Website version';}catch(e){return 'Website version';}})()}
     ${window.AndroidTTS&&AndroidTTS.checkNow?' · <button class="mlink" data-upd>Check for updates</button>':''}</p>
-  <button class="big" id="mdone">Done</button>`;
+`;
 }
 $('#mcard').addEventListener('input',e=>{const r=e.target.closest('[data-anim]');if(!r)return;const k=r.dataset.anim,v=+r.value;
   state.anim[k]=v;r.style.setProperty('--p',((v-r.min)/(r.max-r.min)*100)+'%');
@@ -1231,7 +1231,7 @@ function renderMusic(){
       <button class="splay" data-play="${i}" aria-label="Play ${esc(s.name)}">▶</button></div>`).join('')}</div>
     <div class="mtools"><button class="mlink" data-act="shuffle">🔀 Shuffle: ${MUS.shuffle?'On':'Off'}</button> · <label class="mlink" for="mfile">Add songs</label> ·<button class="mlink" data-act="all">Tick all</button> · <button class="mlink" data-act="none">Untick all</button> · <button class="mlink" data-act="clear">${MUS.confirmClear?'Tap again to remove':'Remove all'}</button></div>`:'';
   $('#mcard').innerHTML=`<div class="mtopbar"><h1>Music</h1><button class="mdtop" data-mdone>✓ Done</button></div><div class="vols one">${slider('music','🔉','Volume')}</div><div class="mopts">${opts.map(([id,i,nm,d])=>`<button class="mopt${MUS.id===id?' on':''}" data-m="${id}"><i>${i}</i><span>${nm}<small>${d}</small></span></button>`).join('')}${mine}</div>
-  ${list}<button class="big" id="mdone" style="margin-top:calc(var(--u)*1.8)">Done</button>`;
+  ${list}`;
 }
 $('#mus').onclick=e=>{e.stopPropagation();ac();sfx.tap();MUS.view='music';renderMusic();$('#mpanel').hidden=false;};
 $('#mcard').addEventListener('click',e=>{
