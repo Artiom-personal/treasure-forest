@@ -182,6 +182,8 @@ button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
 .btns{top:2.6%;right:1.6%;display:flex;gap:calc(var(--u)*1)}
 /* keep the top buttons tappable over the start and "well done" windows (z 3000), under the sticker book, home menu and settings */
 .hud.btns{z-index:3100}
+/* while the start / "well done" window is open, stand the buttons in a column at the right edge so they don't cover it */
+#stage.panelopen .hud.btns{flex-direction:column}
 .round{width:calc(var(--u)*6);height:calc(var(--u)*6);border-radius:50%;border:0;background:rgba(255,250,240,.92);display:grid;place-items:center;
   font-size:calc(var(--u)*2.8);line-height:1;font-family:var(--emoji);box-shadow:0 calc(var(--u)*.3) 0 rgba(0,0,0,.25);cursor:pointer;padding:0}
 .round:active{translate:0 calc(var(--u)*.25);box-shadow:0 calc(var(--u)*.05) 0 rgba(0,0,0,.25)}
@@ -804,6 +806,7 @@ button.mlink{background:none;border:0;padding:0;font:inherit;color:var(--berry);
 const W=1600,H=1000;
 const $=s=>document.querySelector(s);
 const stage=$('#stage'),world=$('#world'),tray=$('#tray'),lvlEl=$('#lvl'),chest=$('#chest'),dim=$('#dim'),panel=$('#panel'),card=$('#card'),fx=$('#fx');
+{const sync=()=>stage.classList.toggle('panelopen',!panel.hidden);new MutationObserver(sync).observe(panel,{attributes:true,attributeFilter:['hidden']});sync();}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
