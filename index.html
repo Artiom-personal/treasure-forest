@@ -647,6 +647,7 @@ button.mrep:active{background:#fff0f4}
 /* world map: sits under the top-right buttons so music and settings stay reachable */
 #mapPanel{z-index:1950;padding-top:calc(var(--u)*4)}
 #stage.onmap #tray,#stage.onmap #hint,#stage.onmap #lvl,#stage.onmap #mapb{visibility:hidden}
+#stage.onmap #mapb{display:none} /* take it out of the row too, so no gap is left between the top buttons */
 .mapcard{width:88%;max-width:none;box-sizing:border-box;padding:calc(var(--u)*2) calc(var(--u)*2.6) calc(var(--u)*2.2)}
 .mhead{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*2)}
 .marrow{width:calc(var(--u)*6);height:calc(var(--u)*6);border-radius:50%;border:0;background:var(--sun);color:var(--ink);font:700 calc(var(--u)*2.4)/1 var(--display);
@@ -3307,7 +3308,7 @@ function artMenu(){ART.view='menu';artFull(false);
 function artCanvasView(title,top,doneLabel){
   const tools=ART_TOOLS.map(([k,i,n])=>`<button class="atool${ART.tool===k?' on':''}" data-atool="${k}" aria-label="${n}"><i>${k==='stamp'?ART.stamp:i}</i><small>${n}</small></button>`).join('');
   $('#artcard').innerHTML=`<div class="ahead"><button class="marrow" data-amenu aria-label="Back to Art Studio">◀</button><b class="atitle">${title}</b>
-      <div class="atop">${ART.task&&ART.task.type==='free'?`<button class="afull" data-afull aria-label="${ART.full?'Smaller window':'Full screen'}">${ART.full?'🗗 Smaller':'⛶ Big screen'}</button>`:''}<button data-aundo aria-label="Undo">↩️</button><button data-aclear aria-label="Clear">🗑️</button>${doneLabel?`<button class="adone" data-adone>${doneLabel}</button>`:''}</div></div>
+      <div class="atop">${ART.task&&ART.task.type==='free'?`${ART.full?'<button data-aset aria-label="Settings">⚙️</button>':''}<button class="afull" data-afull aria-label="${ART.full?'Smaller page':'Bigger page'}">${ART.full?'➖ Smaller page':'➕ Bigger page'}</button>`:''}<button data-aundo aria-label="Undo">↩️</button><button data-aclear aria-label="Clear">🗑️</button>${doneLabel?`<button class="adone" data-adone>${doneLabel}</button>`:''}</div></div>
     ${top||''}
     <div class="awrap"><div class="atools">${tools}<div class="asizes">${ART_SIZES.map((s,k)=>`<button class="${ART.size===k?'on':''}" data-asize="${k}" aria-label="Size ${k+1}"><span style="width:${6+k*7}px;height:${6+k*7}px"></span></button>`).join('')}</div>
       <button class="atool${ART.mirror?' on':''}" data-amirror aria-label="Mirror"><i>🪞</i><small>Mirror</small></button></div>
@@ -3542,6 +3543,7 @@ $('#artcard').addEventListener('click',async e=>{
     if(ART.stampSet==='mine'){const a=$('#artcard .asets');if(a)a.scrollIntoView({block:'start'});artSay(MPROG._stickers.length?'Your stickers! Tap one, then tap the picture to stamp it.':'Win stickers in the games to stamp them here!');}return;}
   const gc=t.closest('[data-agcols]');if(gc){sfx.tap();try{localStorage.setItem('atf-galcols',gc.dataset.agcols);}catch(err){}
     const g=$('#artcard .agal');if(g)g.style.setProperty('--cols',gc.dataset.agcols);$('#artcard').querySelectorAll('[data-agcols]').forEach(b=>b.classList.toggle('on',b===gc));return;}
+  if(t.closest('[data-aset]')){$('#snd').click();return;}
   if(t.closest('[data-afull]')){sfx.tap();artFull(!ART.full);try{localStorage.setItem('atf-artfull',ART.full?'1':'0');}catch(err){}artRefresh();artSay(ART.full?'Big drawing space!':'Back to the normal window.');return;}
   if(t.closest('[data-aundo]')){const u=ART.undo.pop();if(u){ART.ctx.putImageData(u,0,0);sfx.tap();}return;}
   if(t.closest('[data-aclear]')){artPush();ART.ctx.clearRect(0,0,ART.w,ART.h);sfx.tap();return;}
