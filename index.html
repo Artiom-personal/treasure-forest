@@ -3052,10 +3052,11 @@ function gestures(box,o){const P=new Map();let drag=null,pinch=null;box._gp=P;
       for(const id of P.keys())try{box.setPointerCapture(id);}catch(err){}}}});
   box.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});
     if(pinch&&P.size>=2){e.preventDefault();const [a,b]=[...P.values()],d=Math.hypot(b.x-a.x,b.y-a.y),an=Math.atan2(b.y-a.y,b.x-a.x);
-      pinch.it.z=Math.max(2,Math.min(30,pinch.z0*d/pinch.d0));pinch.it.r=Math.round(pinch.r0+(an-pinch.a0)*180/Math.PI);pinch.moved=true;o.apply(pinch.it);}
+      pinch.it.z=Math.max(2,Math.min(STK_MAX,pinch.z0*d/pinch.d0));pinch.it.r=Math.round(pinch.r0+(an-pinch.a0)*180/Math.PI);pinch.moved=true;o.apply(pinch.it);}
     else if(drag){e.preventDefault();o.move(drag,e);drag.moved=true;o.apply(drag.it);}});
   const up=e=>{if(!P.has(e.pointerId))return;P.delete(e.pointerId);if(P.size<2)pinch=null;if(P.size===0){drag=null;if(o.end)o.end();}};
   box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);}
+const STK_MAX=150; /* biggest sticker size (in --u): bigger than the whole page, so she can zoom as much as she likes */
 const stageU=()=>parseFloat(getComputedStyle($('#stage')).getPropertyValue('--u'))||10;
 function drawRainbow(g,x,y,size){const u=size/100,bx=x-50*u,by=y-31*u;g.save();g.lineWidth=5.4*u;g.lineCap='butt';
   RB7.forEach((c,i)=>{const r=(44-i*5.2)*u;g.strokeStyle=c;g.beginPath();g.arc(bx+50*u,by+56*u,r,Math.PI,0);g.stroke();});
@@ -3650,7 +3651,7 @@ $('#artcard').addEventListener('click',async e=>{if(ART.view!=='scene')return;co
     if(SC.items.length>=60){sfx.nope();artSay('Your picture is full!');return;}
     sfx.ding();SC.items.push({s,x:35+Math.random()*30,y:35+Math.random()*30,z:7,f:0});SC.sel=SC.items.length-1;scSave();sceneRender();lspeak(sName(s),'amelia');return;}
   const tl=t.closest('[data-sct]');if(tl&&SC.sel>=0){const it=SC.items[SC.sel],k=tl.dataset.sct;sfx.tap();
-    if(k==='big')it.z=Math.min(30,it.z+1.5);else if(k==='small')it.z=Math.max(2,it.z-1.5);else if(k==='flip')it.f=it.f?0:1;
+    if(k==='big')it.z=Math.min(STK_MAX,it.z*1.25);else if(k==='small')it.z=Math.max(2,it.z/1.25);else if(k==='flip')it.f=it.f?0:1;
     else if(k==='rotl')it.r=(it.r||0)-15;else if(k==='rotr')it.r=(it.r||0)+15;
     else if(k==='front'){SC.items.splice(SC.sel,1);SC.items.push(it);SC.sel=SC.items.length-1;}
     else if(k==='del'){SC.items.splice(SC.sel,1);SC.sel=-1;}
@@ -3682,7 +3683,7 @@ $('#artcard').addEventListener('click',async e=>{
   if(t.closest('[data-aopen]')){sfx.tap();artCommitFloat();artOpenPicker();return;}
   const ft=t.closest('[data-aft]');if(ft&&ART.float){const F=ART.float,k=ft.dataset.aft;
     if(k==='ok'){artCommitFloat();return;}if(k==='no'){ART.float=null;artFloatShow();sfx.tap();return;}
-    sfx.tap();if(k==='big')F.z=Math.min(30,F.z*1.2);else if(k==='small')F.z=Math.max(2,F.z/1.2);else if(k==='rotl')F.r-=15;else if(k==='rotr')F.r+=15;else if(k==='flip')F.f=F.f?0:1;
+    sfx.tap();if(k==='big')F.z=Math.min(STK_MAX,F.z*1.25);else if(k==='small')F.z=Math.max(2,F.z/1.25);else if(k==='rotl')F.r-=15;else if(k==='rotr')F.r+=15;else if(k==='flip')F.f=F.f?0:1;
     artFloatShow();return;}
   if(t.closest('[data-apickclose]')){sfx.tap();const b=$('#artcard .apick');if(b)b.remove();return;}
   const ld=t.closest('[data-aload]');if(ld){const p=(ART.pickPics||[]).find(x=>x.id===+ld.dataset.aload);const b=$('#artcard .apick');if(b)b.remove();if(p)artLoadPic(p.img);return;}
