@@ -405,6 +405,14 @@ button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
 .sq{font:700 calc(var(--u)*3.2)/1.25 var(--display);max-width:calc(var(--u)*40);text-align:left;text-wrap:balance}
 .mbtn.t-sci{background:linear-gradient(#ff9f5a,#e07a2e);font-size:calc(var(--u)*2.5);min-width:calc(var(--u)*14);padding:0 .7em}
 .big.geo{background:#1f9fb0;box-shadow:0 .18em 0 #13707d}
+.big.his{background:#a0522d;box-shadow:0 .18em 0 #6f3518}
+.mbtn.t-his{background:linear-gradient(#d28a5e,#a0522d);font-size:calc(var(--u)*2.4);min-width:calc(var(--u)*13);padding:0 .7em}
+.mbtn.t-his small{display:block;font-size:calc(var(--u)*1.55);opacity:.95;line-height:1.15;margin-top:.15em}
+.mbtn .be{display:block;font-style:normal;font-family:var(--emoji);font-size:calc(var(--u)*3.6);line-height:1}
+/* five subjects: keep the start screen's Learn row and the hub tabs on one line */
+.startbtns.learn{gap:calc(var(--u)*.9)}
+.startbtns.learn .big{font-size:calc(var(--u)*1.9);padding:.45em .6em}
+.subtabs{flex-wrap:wrap}.subtabs button{font-size:calc(var(--u)*1.6);padding:.42em .8em}
 .mbtn.t-geo{background:linear-gradient(#5fd3e0,#1f9fb0);font-size:calc(var(--u)*2.5);min-width:calc(var(--u)*13);padding:0 .7em}
 .mbtn.t-geo small{display:block;font-size:.6em;opacity:.9}
 /* compass map: Amelia in the middle, four things around her, N/E/S/W round the edge */
@@ -2059,13 +2067,14 @@ function showStart(){
   <p>${PARENT.hunt?'Help Amelia, Mum and Dad find the hidden treasure in the Treasure Forest!':'Play, learn, draw and collect stickers with Amelia, Mum and Dad!'}</p>
   <div class="family">${mini('dad','wave','Reaches high and lifts rocks')}${mini('mum','','Checks the water with her net')}${mini('amelia','hop','Fits in tiny places')}</div>
   <div class="startbtns">${PARENT.hunt?'<button class="big" id="play">Play</button>':''}${PARENT.dress?'<button class="big dress" id="dressgo">👗 Dress up</button>':''}<button class="big stick" data-sbook>📒 Stickers</button><button class="big art" id="artgo">🎨 Art</button></div>
-  <div class="startbtns learn"><span>Learn:</span><button class="big math" id="mathgo">🧮 Maths</button><button class="big eng" id="enggo">📚 English</button><button class="big sci" id="scigo">🔬 Science</button><button class="big geo" id="geogo">🌍 Geography</button></div>`;
+  <div class="startbtns learn"><span>Learn:</span><button class="big math" id="mathgo">🧮 Maths</button><button class="big eng" id="enggo">📚 English</button><button class="big sci" id="scigo">🔬 Science</button><button class="big geo" id="geogo">🌍 Geography</button><button class="big his" id="hisgo">🏛️ History</button></div>`;
   panel.hidden=false;
   if($('#play'))$('#play').onclick=()=>{ac();sfx.found();state.started=true;musicPlay();showMap(firstOpenWorld());};
   $('#mathgo').onclick=()=>{ac();sfx.found();state.started=true;musicPlay();mapWorld=firstOpenWorld();openMaths('maths');};
   $('#enggo').onclick=()=>{ac();sfx.found();state.started=true;musicPlay();mapWorld=firstOpenWorld();openMaths('english');};
   $('#scigo').onclick=()=>{ac();sfx.found();state.started=true;musicPlay();mapWorld=firstOpenWorld();openMaths('science');};
   $('#geogo').onclick=()=>{ac();sfx.found();state.started=true;musicPlay();mapWorld=firstOpenWorld();openMaths('geography');};
+  $('#hisgo').onclick=()=>{ac();sfx.found();state.started=true;musicPlay();mapWorld=firstOpenWorld();openMaths('history');};
   $('#artgo').onclick=()=>{ac();sfx.found();state.started=true;musicPlay();mapWorld=firstOpenWorld();openArt('start');};
   if($('#dressgo'))$('#dressgo').onclick=()=>{ac();sfx.found();if(!state.started){state.started=true;musicPlay();}openDress('start');};
 }
@@ -2773,9 +2782,113 @@ Object.assign(START_LEVEL,{tapmap:1,uk:1,world:1,compass:1,land:1,hotcold:1,maps
 Object.assign(SSTRIPS,{tapmap:['linear-gradient(#e6f4ff,#c4e4ff)','📍🌍🏰🌊📍🌎🐉🌊'],ukmap:['linear-gradient(#e6f4ff,#c4e4ff)','🏰👑🐉🦁🌹🌊🚌💂'],globe:['linear-gradient(#e6f4ff,#c4e4ff)','🌍🌎🌏🌊🐧🦘🦁🐼'],
   compass:['linear-gradient(#e3f7d6,#bfe8a8)','🧭🏰🌳🏠🐄🏫🌊🧭'],land:['linear-gradient(#e3f7d6,#bfe8a8)','🌋🌳🏠🏫🌉🏭🌲🏡'],
   hotcold:['linear-gradient(#fff3d6,#cfe9ff)','🌞🌴🐫🌵🐧🧊⛄🧤'],maps:['linear-gradient(#fff6d6,#ffe9a8)','🧭🌐🔑🏫⛪🚂🦅🌍']});
-const SUBJECTS={maths:['🧮','Maths',()=>MGAMES],english:['📚','English',()=>EGAMES],science:['🔬','Science',()=>SGAMES],geography:['🌍','Geography',()=>GGAMES]};
-const GAME=id=>MGAMES[id]||EGAMES[id]||SGAMES[id]||GGAMES[id];
-const subjOf=id=>EGAMES[id]?'english':SGAMES[id]?'science':GGAMES[id]?'geography':'maths';
+/* =====================================================================
+   HISTORY ADVENTURES: Year 2 (UK National Curriculum, KS1 history)
+   Changes within living memory; events beyond living memory (Great Fire of London,
+   Gunpowder Plot, first flight, Moon landing); significant people; time words and order.
+   ===================================================================== */
+const HB={
+ fire:[['🔥','In which city was the Great Fire?','London',['Edinburgh','Cardiff'],1,'The Great Fire of London.'],
+  ['🍞','The fire started in a…','bakery',['school','castle'],1,'It started in Thomas Farriner\'s bakery, where bread was made for the King.'],
+  ['🛣️','The bakery was on a street called…','Pudding Lane',['Cake Street','Sweet Road'],1,'Pudding Lane in London.'],
+  ['🏠','The houses then were mostly made of…','wood',['brick','glass'],1,'Wooden houses burn easily, so the fire spread fast.'],
+  ['📅','In which year was the Great Fire of London?','1666',['1966','2016'],2,'It was in 1666, over 350 years ago.'],
+  ['🌬️','What helped the fire spread so fast?','a strong wind',['heavy rain','snow'],2,'A strong wind blew the flames from house to house.'],
+  ['🪣','How did people try to put the fire out?','leather buckets of water',['fire engines with hoses','aeroplanes'],2,'There were no fire engines like today, just buckets, squirts and hooks.'],
+  ['🏘️','Why did the fire jump easily between houses?','they were built very close together',['they were made of ice','they were far apart'],2,'The streets were narrow and the houses almost touched.'],
+  ['📖','Samuel Pepys wrote about the fire in his…','diary',['newspaper','text message'],3,'His diary tells us what happened. He even buried his cheese to keep it safe!'],
+  ['⏳','How long did the fire last?','about 4 days',['about 4 hours','about 4 years'],3,'It burned for about four days.'],
+  ['⛪','Which famous church was rebuilt after the fire?',"St Paul's Cathedral",['Big Ben','the Eiffel Tower'],3,"Christopher Wren designed the new St Paul's Cathedral."],
+  ['🧱','After the fire, new houses were built from…','brick and stone',['wood and straw','paper'],3,'Brick and stone do not burn as easily as wood.'],
+  ['👑','Who was the King at the time of the fire?','King Charles II',['King Henry VIII','Queen Victoria'],3,'King Charles the Second even helped to fight the fire.']],
+ people:[['🏮','Who was called "the Lady with the Lamp"?','Florence Nightingale',['Grace Darling','Mary Seacole'],1,'Florence Nightingale checked on sick soldiers at night, carrying a lamp.'],
+  ['🌙','Who was the first person to walk on the Moon?','Neil Armstrong',['Guy Fawkes','Samuel Pepys'],1,'Neil Armstrong stepped onto the Moon in 1969.'],
+  ['🚣','Who rowed out from a lighthouse in a storm to save people from a shipwreck?','Grace Darling',['Florence Nightingale','Rosa Parks'],1,'Grace Darling and her father rowed out to rescue survivors in 1838.'],
+  ['✈️','Who flew the first aeroplane?','the Wright brothers',['Neil Armstrong','King Charles II'],1,'Orville and Wilbur Wright flew the first aeroplane in 1903.'],
+  ['🩺','What job did Florence Nightingale do?','nurse',['pilot','baker'],1,'She was a nurse who made hospitals cleaner and safer.'],
+  ['🇯🇲','Mary Seacole was a nurse who was born in…','Jamaica',['France','the Moon'],2,'Mary Seacole came from Jamaica and cared for soldiers in the Crimean War.'],
+  ['🏨','Mary Seacole opened a "British Hotel" to look after…','soldiers',['horses','children at school'],2,'She gave soldiers food, care and medicine near the battlefield.'],
+  ['🌙','Where did Neil Armstrong go in 1969?','the Moon',['the North Pole','Australia'],2,'He flew there in a rocket called Apollo 11.'],
+  ['🚀','Neil Armstrong travelled to the Moon in a…','rocket',['hot air balloon','submarine'],2,'Apollo 11 was a huge rocket.'],
+  ['💡','Grace Darling lived in a…','lighthouse',['castle','bakery'],2,'Her father looked after the Longstone Lighthouse.'],
+  ['🛩️','Amelia Earhart was the first woman to fly alone across the…','Atlantic Ocean',['road','playground'],3,'Amelia Earhart, who shares your name, flew across the Atlantic alone in 1932!'],
+  ['🚌','Rosa Parks became famous for refusing to give up her seat on a…','bus',['train','boat'],3,'She stood up for fairness in America.'],
+  ['🗳️','Emmeline Pankhurst fought for women to be allowed to…','vote',['drive','fly'],3,'She led the suffragettes, who won women the right to vote.'],
+  ['🧼','Florence Nightingale made hospitals better by keeping them…','clean',['dark','noisy'],3,'Clean hospitals stopped germs spreading.'],
+  ['👑','Which queen reigned for 70 years?','Queen Elizabeth II',['Queen Victoria','Queen Elizabeth I'],3,'Queen Elizabeth the Second was queen for 70 years.']],
+ events:[['💥','Guy Fawkes tried to blow up the…','Houses of Parliament',['Tower of London','Big Wheel'],1,'That was the Gunpowder Plot in 1605.'],
+  ['🎆','On which night do we remember Guy Fawkes with fireworks?','Bonfire Night',['Christmas Eve','Halloween'],1,'Bonfire Night is on the 5th of November.'],
+  ['🌺','On Remembrance Day we wear a red…','poppy',['rose','daisy'],1,'Poppies help us remember people who died in wars.'],
+  ['🌙','In 1969 people watched on TV as astronauts landed on the…','Moon',['Sun','sea'],1,'Millions of people watched the Moon landing on TV.'],
+  ['📅','What date is Bonfire Night?','5th November',['25th December','1st January'],2,'Remember, remember the 5th of November!'],
+  ['🕚','Remembrance Day is in which month?','November',['July','March'],2,'It is on the 11th of November.'],
+  ['🤫','On Remembrance Day many people stay quiet for…','two minutes',['two hours','two days'],2,'A two minute silence, to remember.'],
+  ['✈️','The first aeroplane flight lasted about…','12 seconds',['12 hours','12 days'],3,'The Wright brothers\' first flight was only 12 seconds long!'],
+  ['🧸','Teddy bears were named after an American president called…','Teddy Roosevelt',['Neil Armstrong','Guy Fawkes'],3,'The first teddy bears were made in 1902.'],
+  ['☎️','Who invented the telephone?','Alexander Graham Bell',['Samuel Pepys','Neil Armstrong'],3,'Alexander Graham Bell made the first telephone in 1876.']],
+ toys:[['🪀','Which toy did children play with long ago?','a wooden spinning top',['a tablet','a video game'],1,'Long ago, toys were made of wood, metal and cloth.'],
+  ['🎮','Which toy is modern?','a video game',['a hoop and stick','marbles'],1,'Video games need electricity and screens, so they are new.'],
+  ['🧸','Toys long ago were mostly made of…','wood, metal and cloth',['plastic','screens'],1,'Plastic toys are much newer.'],
+  ['🔵','Which game did your grandparents play in the playground?','marbles',['online games','phone games'],1,'Marbles, skipping and hopscotch have been played for a very long time.'],
+  ['📺','Long ago, before TV, families listened to the…','radio',['tablet','smart speaker'],2,'Radio came before TV.'],
+  ['🧺','Long ago, people washed clothes…','by hand',['in a washing machine','with a robot'],2,'Washing machines came later. Washing by hand was hard work!'],
+  ['🏫','Long ago, children wrote at school on a…','slate with chalk',['laptop','tablet'],2,'Children wrote on little slate boards with chalk.'],
+  ['🕯️','Before electricity, homes were lit by…','candles and lamps',['light bulbs','torches on phones'],2,'People used candles and oil or gas lamps.'],
+  ['❄️','Before fridges, how did people keep food cool?','in a cold larder',['in the oven','in the sun'],3,'A larder was a cool cupboard or room.'],
+  ['☎️','When Grandma was little, a telephone was…','fixed to the wall with a wire',['in her pocket','a watch'],3,'Mobile phones are quite new.'],
+  ['🎞️','Old photographs are often…','black and white',['moving','3D'],3,'Colour photos became common later.']],
+ time:[['⏮️','Things that have already happened are in the…','past',['future','present'],1,'The past is everything that has already happened.'],
+  ['⏭️','Things that have not happened yet are in the…','future',['past','present'],1,'Tomorrow is in the future.'],
+  ['👵','Who is usually the oldest?','Grandma',['Mum','Amelia'],1,'Grandma was born before Mum, and Mum before Amelia.'],
+  ['🕰️','"Long ago" means…','a very long time in the past',['tomorrow','right now'],1,'Long ago means many years before now.'],
+  ['📅','Ten years is called a…','decade',['century','week'],2,'A decade is 10 years.'],
+  ['💯','A hundred years is called a…','century',['decade','month'],2,'A century is 100 years.'],
+  ['⏺️','What is happening now is called the…','present',['past','future'],2,'The present is now.'],
+  ['📏','Which is the longest time?','a century',['a year','a decade'],3,'A century (100 years) is longer than a decade (10 years).'],
+  ['🗓️','A line that shows events in order of time is a…','timeline',['map','recipe'],3,'A timeline puts the oldest things first.'],
+  ['📜','Who can tell us about the past?','grandparents, diaries and old photos',['only cartoons','nobody'],3,'These are called sources. They help us find out about the past.']]
+};
+const THENNOW=[['🕯️','a candle','💡','a light bulb'],['✉️','a letter','📱','a mobile phone'],['🐎','a horse and cart','🚗','a car'],['🚂','a steam train','🚄','a fast electric train'],
+  ['🪀','a spinning top','🎮','a video game'],['📻','an old radio','📺','a flat TV'],['📜','a scroll','📖','a printed book'],['🪶','a feather quill pen','🖊️','a ballpoint pen'],
+  ['⛵','a sailing ship','🛳️','a cruise ship'],['🧹','a broom','🤖','a robot vacuum cleaner']];
+const THEN3=[['🐎','a horse and cart','🚂','a steam train','✈️','an aeroplane'],['✉️','a letter','☎️','a home telephone','📱','a mobile phone'],
+  ['📜','a scroll','📖','a printed book','📱','a tablet'],['⛵','a sailing ship','🚂','a steam train','🚀','a rocket'],['🕯️','a candle','📻','a radio','💻','a laptop']];
+const HEV=[['💥','the Gunpowder Plot',1605],['🔥','the Great Fire of London',1666],['🚣','Grace Darling\'s rescue',1838],['🏮','Florence Nightingale nursing soldiers',1854],
+  ['☎️','the first telephone',1876],['✈️','the first aeroplane flight',1903],['🛩️','Amelia Earhart flying the Atlantic',1932],['🌙','the first Moon landing',1969],['📱','the first touch-screen phones',2007]];
+const HGAMES={
+ thennow:{name:'Then and Now',icon:'🕰️',topic:'Old and new things',who:'amelia',theme:'thennow',btn:'his',
+  intro:"Let's be history detectives! Which things are old, and which are new?",
+  make(L){const lab=(e,n)=>`<i class="be">${e}</i><small>${n}</small>`;
+    if(L>=3&&Math.random()<.5){const t=freshPick(THEN3,x=>x[1]),its=[[t[0],t[1]],[t[2],t[3]],[t[4],t[5]]],first=Math.random()<.5,a=first?its[0]:its[2],labels={};its.forEach(([e,n])=>labels[e]=lab(e,n));
+      const q=first?'Which came first, long ago?':'Which is the newest?';
+      return {cls:'eng sciq',show:`<div class="sci"><span class="semoji">⏳</span><div class="sq">${q}</div></div>`,say:`${q} ${its.map(x=>x[1]).join(', ')}?`,ans:a[0],opts:shuffle(its.map(x=>x[0])),labels,
+        hint:`<p class="hsmall">In order: ${its.map(([e,n])=>e+' '+esc(n)).join(' → ')}</p>`,hintSay:`First ${its[0][1]}, then ${its[1][1]}, then ${its[2][1]}.`};}
+    const [oe,on,ne,nn]=freshPick(THENNOW,x=>x[1]),old=L<=1||Math.random()<.5,a=old?oe:ne,labels={[oe]:lab(oe,on),[ne]:lab(ne,nn)};
+    const q=old?'Which one is from long ago?':'Which one is new?';
+    return {cls:'eng sciq',show:`<div class="sci"><span class="semoji">${old?'🕰️':'✨'}</span><div class="sq">${q}</div></div>`,say:`${q} ${on}, or ${nn}?`,ans:a,opts:shuffle([oe,ne]),labels,
+      hint:`<p class="hsmall">${oe} ${esc(on)} is from long ago.<br>${ne} ${esc(nn)} is newer.</p>`,hintSay:`People used ${on} long ago. ${nn} came later.`};}},
+ fire:{name:'The Great Fire',icon:'🔥',topic:'The Great Fire of London, 1666',who:'dad',theme:'fire',btn:'his',intro:"Long ago, in 1666, a great fire burned in London. Let's find out what happened!",make(L){return bankQ(L,HB.fire);}},
+ people:{name:'Famous People',icon:'⭐',topic:'People who changed the world',who:'mum',theme:'people',btn:'his',intro:"Let's meet some amazing people from history!",make(L){return bankQ(L,HB.people);}},
+ events:{name:'Big Days',icon:'🎆',topic:'Bonfire Night, Remembrance, the Moon landing',who:'amelia',theme:'events',btn:'his',intro:"Some days in history were so important we still remember them!",make(L){return bankQ(L,HB.events);}},
+ toys:{name:'Long Ago at Home',icon:'🧸',topic:'Toys, homes and school in the past',who:'mum',theme:'toys',btn:'his',intro:"What was life like when Grandma was little? Let's find out!",make(L){return bankQ(L,HB.toys);}},
+ timeline:{name:'Time Detective',icon:'🔎',topic:'Timelines and time words',who:'dad',theme:'timeline',btn:'his',
+  intro:"Let's put history in order, from long ago to now!",
+  make(L){if(L<=1||Math.random()<.4)return bankQ(Math.max(1,L-1),HB.time);
+    const n=L>=3?3:2;let ev;for(let k=0;k<30;k++){ev=shuffle(HEV.slice()).slice(0,n).sort((a,b)=>a[2]-b[2]);if(ev.every((e,i)=>!i||e[2]-ev[i-1][2]>=25))break;}
+    const oldest=Math.random()<.6,a=oldest?ev[0]:ev[n-1],labels={};ev.forEach(([e,nm])=>labels[nm]=`<i class="be">${e}</i><small>${nm}</small>`);
+    const q=oldest?'Which happened longest ago?':'Which happened most recently?';
+    return {cls:'eng sciq',show:`<div class="sci"><span class="semoji">🔎</span><div class="sq">${q}</div></div>`,say:`${q} ${ev.map(x=>x[1]).join(', or ')}?`,ans:a[1],opts:shuffle(ev.map(x=>x[1])),labels,
+      hint:`<p class="hsmall">${ev.map(([e,nm,y])=>`${e} ${esc(nm)}: <b>${y}</b>`).join('<br>')}<br>The smaller the year, the longer ago it was.</p>`,hintSay:ev.map(([,nm,y])=>`${nm} was in ${y}.`).join(' ')};}},
+ hmixed:{name:'Mixed Challenge',icon:'🌟',topic:'A bit of everything',who:'mum',theme:'mixed',btn:'his',intro:"A history mixed challenge! You can do it!",
+  make(){const ids=Object.keys(HGAMES).filter(k=>k!=='hmixed'),id=rnd(ids);return HGAMES[id].make(mp(id).level);}}
+};
+Object.assign(START_LEVEL,{thennow:1,fire:1,people:1,events:1,toys:1,timeline:1,hmixed:1});
+Object.assign(SSTRIPS,{thennow:['linear-gradient(#fff3d6,#ffd98a)','🕯💡🐎🚗🪀🎮📜📖'],fire:['linear-gradient(#ffe3d6,#ffc49a)','🔥🍞🏠🪣🔥🧱👑🔥'],
+  people:['linear-gradient(#efe6ff,#d6c4ff)','🏮🌙🚀💡🩺🚌🗳👑'],events:['linear-gradient(#e6f4ff,#c4e4ff)','🎆🌺🌙🎆🌺🌙🎆🌺'],
+  toys:['linear-gradient(#ffe3ec,#ffd0e0)','🧸🪀🔵🪁🧸🪀🔵🪁'],timeline:['linear-gradient(#fff6c8,#ffe27a)','⏳📅🔎📜⏳📅🔎📜']});
+const SUBJECTS={maths:['🧮','Maths',()=>MGAMES],english:['📚','English',()=>EGAMES],science:['🔬','Science',()=>SGAMES],geography:['🌍','Geography',()=>GGAMES],history:['🏛️','History',()=>HGAMES]};
+const GAME=id=>MGAMES[id]||EGAMES[id]||SGAMES[id]||GGAMES[id]||HGAMES[id];
+const subjOf=id=>EGAMES[id]?'english':SGAMES[id]?'science':GGAMES[id]?'geography':HGAMES[id]?'history':'maths';
 const STRIPS={block:['linear-gradient(#d8f0ff,#a8d8ff)','🧱🧱🧱🧱🧱🧱🧱🧱'],coin:['linear-gradient(#fff3d6,#ffd98a)','🍎🍌🥕🧀🍞🥛🍓🥚'],clock:['linear-gradient(#ffe3ec,#ffd0e0)','🌅🥣🎒🏫🍎⚽🛁🌙'],
   slice:['linear-gradient(#e3f7d6,#bfe8a8)','🧺🍓🥪🧃🍰🍇🧁🍌'],gem:['linear-gradient(#efe6ff,#d6c4ff)','🔷🔶🟣🟢🔺⭐💗🟦'],mixed:['linear-gradient(#fff6c8,#ffe27a)','🌟🌟🌟🌟🌟🌟🌟🌟']};
 /* sticker book: 8 themed pages of 12 (the first 24 stickers are spread through them, so nothing she has is lost) */
@@ -2916,7 +3029,7 @@ $('#mathcard').addEventListener('click',e=>{
 function reportText(){
   const d=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
   let t=`📝 Amelia's learning report, ${d}\n`;const played=[];
-  for(const [title,SET] of [['🧮 MATHS',MGAMES],['📚 ENGLISH',EGAMES],['🔬 SCIENCE',SGAMES],['🌍 GEOGRAPHY',GGAMES]]){t+=`\n${title}`;
+  for(const [title,SET] of [['🧮 MATHS',MGAMES],['📚 ENGLISH',EGAMES],['🔬 SCIENCE',SGAMES],['🌍 GEOGRAPHY',GGAMES],['🏛️ HISTORY',HGAMES]]){t+=`\n${title}`;
     for(const [id,g] of Object.entries(SET)){const p=mp(id),pc=p.asked?Math.round(p.right/p.asked*100):0;
       if(p.asked)played.push([g.name,pc]);
       t+=`\n${g.icon} ${g.name} (${g.topic}): `+(p.asked?`level ${p.level} of 5, ${pc}% right first time, ${p.rounds} round${p.rounds===1?'':'s'}`:'not played yet');}t+='\n';}
@@ -2924,7 +3037,7 @@ function reportText(){
   t+=`\n\n🌟 Stickers collected: ${MPROG._stickers.length}\n🗺️ Treasure hunt: ${LEVELS.filter(L=>PROG.done[L.id]).length} of ${LEVELS.length} levels finished`;
   return t;}
 function waLink(){return (window.AndroidTTS?'whatsapp://send?text=':'https://wa.me/?text=')+encodeURIComponent(reportText());}
-function mathsReport(){return [MGAMES,EGAMES,SGAMES,GGAMES].map(SET=>Object.entries(SET)).flat().map(([id,g])=>{const p=mp(id),pc=p.asked?Math.round(p.right/p.asked*100):0;
+function mathsReport(){return [MGAMES,EGAMES,SGAMES,GGAMES,HGAMES].map(SET=>Object.entries(SET)).flat().map(([id,g])=>{const p=mp(id),pc=p.asked?Math.round(p.right/p.asked*100):0;
   return `<button class="mrep" data-pgame="${id}" aria-label="Play ${esc(g.name)}"><span>${g.icon} ${g.name}</span><b>Level ${p.level}</b><em>${p.asked?pc+'% right first time':'not played yet'}</em><em>${p.rounds} round${p.rounds===1?'':'s'} <i class="mrplay">▶ Play</i></em></button>`;}).join('');}
 /* tap a game in the Settings progress list to start it */
 $('#mcard').addEventListener('click',e=>{const r=e.target.closest('[data-pgame]');if(!r)return;ac();sfx.found();
@@ -3281,7 +3394,7 @@ function whereNow(){if(!$('#artPanel').hidden)return 'art';if(!$('#dressPanel').
   if(!$('#mathPanel').hidden)return MS.subject||'maths';if(!$('#mapPanel').hidden||state.started&&panel.hidden)return 'hunt';return 'start';}
 function openHome(){const here=whereNow(),T=[['start','🏠','Start','#6b8f3a']];
   if(PARENT.hunt)T.push(['hunt','🗺️','Treasure hunt','#3f8a4a']);
-  T.push(['maths','🧮','Maths','#2f8fcf'],['english','📚','English','#8e5bd6'],['science','🔬','Science','#e07a2e'],['geography','🌍','Geography','#1f9fb0'],['art','🎨','Art Studio','#c2459a'],['stickers','📒','Stickers','#e6a817']);
+  T.push(['maths','🧮','Maths','#2f8fcf'],['english','📚','English','#8e5bd6'],['science','🔬','Science','#e07a2e'],['geography','🌍','Geography','#1f9fb0'],['history','🏛️','History','#a0522d'],['art','🎨','Art Studio','#c2459a'],['stickers','📒','Stickers','#e6a817']);
   if(PARENT.dress)T.push(['dress','👗','Dress up','#e2456b']);
   $('#homecard').innerHTML=`<div class="mhead"><button class="marrow" data-homeclose aria-label="Close">✖</button><div class="mtitle"><i>🧭</i><b>Where shall we go?</b></div><span class="mspacer"></span></div>
     <div class="homegrid">${T.map(([k,i,n,c])=>`<button data-home="${k}" class="${k===here?'here':''}" style="background:${c}"><i>${i}</i>${n}</button>`).join('')}</div>`;
