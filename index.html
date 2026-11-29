@@ -314,6 +314,8 @@ button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
 .aphead{font:700 calc(var(--u)*1.1)/1 var(--display);color:#7a6a5c;white-space:nowrap}
 .aswatch{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*.6)}
 .aswatch .anote{font-size:calc(var(--u)*1)}
+.rb7{display:inline-block;width:1.15em;height:.72em;vertical-align:-.05em;overflow:visible}
+.aswatch button.rbsw{background:conic-gradient(#e53935,#fb8c00,#fdd835,#43a047,#1e88e5,#3949ab,#8e24aa,#e53935)!important}
 .aswatch button{aspect-ratio:1;border-radius:50%;border:calc(var(--u)*.3) solid #d8ccb6;cursor:pointer}
 /* full-screen free draw */
 #artPanel.full{position:fixed;inset:0;padding:0;background:var(--paper)}
@@ -348,6 +350,10 @@ button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
 .cbnkey button b{font:700 calc(var(--u)*2.6)/1 var(--display)}
 .cbnkey button small{font:700 calc(var(--u)*1.2)/1 var(--body);color:#7a6a5c;margin-left:auto}
 .cbnkey button.on{border-color:var(--c);box-shadow:0 0 0 calc(var(--u)*.3) var(--c);background:#fffaf0}
+.apick{position:absolute;inset:0;z-index:6;background:rgba(255,250,240,.98);display:flex;flex-direction:column;padding:calc(var(--u)*1.4) calc(var(--u)*1.8);border-radius:inherit}
+.apickhead{display:flex;align-items:center;justify-content:space-between;flex:none}
+.apickhead b{font:700 calc(var(--u)*2.4)/1.1 var(--display);color:var(--moss)}
+.apickhead button{font-family:var(--emoji);font-size:calc(var(--u)*2.2);background:#fff;border:calc(var(--u)*.3) solid #e8dcc6;border-radius:999px;padding:.25em .55em;cursor:pointer}
 .agcols{display:flex;gap:calc(var(--u)*.5)}
 .agcols button{width:calc(var(--u)*5);height:calc(var(--u)*4);display:grid;place-items:center;background:#fff;border:calc(var(--u)*.3) solid #e8dcc6;border-radius:calc(var(--u)*.9);cursor:pointer;padding:0}
 .agcols button.on{border-color:var(--berry);background:#fff0f4}
@@ -2976,11 +2982,20 @@ const SNAMES=['Lion','Panda','Fox','Tiger','Koala','Bunny','Bear','Monkey','Gira
   'Diplodocus','T. rex','Parrot','Penguin','Owl','Eagle','Flamingo','Peacock','Chick','Swan','Rooster','Egg',
   'Trophy','Paint palette','Football','Carousel','Big wheel','Circus tent','Guitar','Drum','Teddy bear','Kite','Dice','Target'];
 const sName=s=>SNAMES[STICKERS.indexOf(s)]||'Sticker';
+/* a proper 7-band rainbow (red, orange, yellow, green, blue, indigo, violet). The 🌈 emoji font only has 6,
+   so the game draws its own wherever the rainbow sticker or stamp is shown. */
+const RB7=['#e53935','#fb8c00','#fdd835','#43a047','#1e88e5','#3949ab','#8e24aa'];
+const RB_SVG='<svg class="rb7" viewBox="0 0 100 62" aria-hidden="true">'+RB7.map((c,i)=>{const r=44-i*5.2;return `<path d="M${(50-r).toFixed(1)} 56 A${r.toFixed(1)} ${r.toFixed(1)} 0 0 1 ${(50+r).toFixed(1)} 56" fill="none" stroke="${c}" stroke-width="5.4"/>`;}).join('')
+  +'<g fill="#fff" stroke="#d5dee8" stroke-width="1.2"><circle cx="9" cy="55" r="6.5"/><circle cx="17" cy="57" r="5"/><circle cx="91" cy="55" r="6.5"/><circle cx="83" cy="57" r="5"/></g></svg>';
+const stk=s=>s==='🌈'?RB_SVG:s;
+function drawRainbow(g,x,y,size){const u=size/100,bx=x-50*u,by=y-31*u;g.save();g.lineWidth=5.4*u;g.lineCap='butt';
+  RB7.forEach((c,i)=>{const r=(44-i*5.2)*u;g.strokeStyle=c;g.beginPath();g.arc(bx+50*u,by+56*u,r,Math.PI,0);g.stroke();});
+  g.fillStyle='#fff';g.strokeStyle='#d5dee8';g.lineWidth=1.2*u;for(const [cx,cy,r] of [[9,55,6.5],[17,57,5],[91,55,6.5],[83,57,5]]){g.beginPath();g.arc(bx+cx*u,by+cy*u,r*u,0,7);g.fill();g.stroke();}g.restore();}
 /* colour families, so stickers can be shown grouped by colour (scenes and Free Draw) */
 const SCOLORS=[['red','Red','#e53935','🍓🍉🍒🐞🍄🦀🦞🎈🦜🐓🎪🥁🎯'],['orange','Orange','#fb8c00','🦁🦊🐯🪐☄️🎸'],['yellow','Yellow','#fdd835','🦒🐡🌟👑✨🌻🐝🌼🌙⭐🐥🏆'],
   ['green','Green','#43a047','🐢🧜‍♀️🐉🐛🌳🍀🚁🦕🦖'],['blue','Blue','#1e88e5','🐬🐠🐳💎🦋🌍🦚🪁'],['purple','Purple','#8e5bd6','🦄🧚🔮'],
   ['pink','Pink','#ec6fa7','🐙🐚🦑🎀🧁🍩🍭🎂🍬🌷🌸🦩'],['brown','Brown','#8d5a33','🐻🐵🦔🍪🍫🐌🦉🦅🧸'],['grey','Grey','#90a4ae','🐨🐘🦈🦭🏰🚀🛸👽🚂'],
-  ['white','White','#e0e0e0','🐼🐰🦓🍦🍰⛵🐧🦢🥚⚽🎲'],['rainbow','Rainbow','linear-gradient(90deg,#e53935,#fdd835,#43a047,#1e88e5,#8e5bd6)','🌈🎨🎠🎡']];
+  ['white','White','#e0e0e0','🐼🐰🦓🍦🍰⛵🐧🦢🥚⚽🎲'],['rainbow','Rainbow','linear-gradient(90deg,#e53935,#fb8c00,#fdd835,#43a047,#1e88e5,#3949ab,#8e24aa)','🌈🎨🎠🎡']];
 const SCOLOR_OF=(()=>{const m={};for(const [k,,,list] of SCOLORS){const seg=typeof Intl!=='undefined'&&Intl.Segmenter?[...new Intl.Segmenter().segment(list)].map(x=>x.segment):Array.from(list.matchAll(/\p{Extended_Pictographic}(️)?(‍\p{Extended_Pictographic}️?)*/gu),x=>x[0]);seg.forEach(e=>m[e]=k);}return m;})();
 /* her stickers in colour groups: [[key,label,colour,[stickers]], ...] */
 function byColour(list){const out=SCOLORS.map(([k,n,c])=>[k,n,c,[]]),other=['other','Other','#bbb',[]];
@@ -2997,7 +3012,7 @@ function giveSticker(from){const owned=MPROG._stickers,missing=p=>p[3].filter(s=
   saveM();return st;}
 /* the sticker card on every win screen: the sticker, its name, which page it belongs to and how full that page is */
 function stickerWinHTML(st){const pi=stickerPage(st),P=SBOOK[pi],owned=MPROG._stickers,c=owned.filter(x=>x===st).length,n=P[3].filter(s=>owned.includes(s)).length;
-  return `<div class="swin" data-sbook="${pi}" style="--pg:${P[2]}"><span class="swst">${st}</span><div class="swtxt">
+  return `<div class="swin" data-sbook="${pi}" style="--pg:${P[2]}"><span class="swst">${stk(st)}</span><div class="swtxt">
     <b>${c===1?'NEW!':'Another one! ×'+c} ${sName(st)}</b><small>${P[0]} ${P[1]} sticker</small>
     <span class="swbar"><i style="width:${n/12*100}%"></i></span><small>${n===12?'🎉 Page complete!':n+' of 12 on this page'}</small></div>
     <button class="sbopen">📒 Open my Sticker Book</button></div>`;}
@@ -3257,7 +3272,7 @@ $('#dresscard').addEventListener('click',e=>{
    ART STUDIO: free drawing, colour by number, tracing, drawing challenges, gallery
    ===================================================================== */
 const ART={view:'menu',tool:'brush',color:'#e2456b',size:1,mirror:false,stamp:'⭐',undo:[],cv:null,ctx:null,guide:null,down:false,last:null,task:null,from:'start'};
-const ART_COLORS=['#2a2320','#5c5c66','#9a9aa4','#ffffff',
+const ART_COLORS=['rainbow','#2a2320','#5c5c66','#9a9aa4','#ffffff',
   '#b71c1c','#e53935','#ff8a80','#e2456b','#ff5fa8','#ffb3d1',
   '#e65100','#ff8c1a','#ffb74d','#ffd21a','#fff176','#f3cba5',
   '#1b5e20','#2e9e3e','#4cd137','#b5e88f','#1ec8c8','#a8f0ee',
@@ -3272,9 +3287,10 @@ function artColoursInner(){
   if(ART.tool==='stamp'){const mine=STICKERS.filter(s=>MPROG._stickers.includes(s)),set=ART.stampSet==='mine'?mine:ART_STAMPS;
     return `<div class="asets"><button class="${ART.stampSet!=='mine'?'on':''}" data-astampset="basic">⭐ Stamps</button><button class="${ART.stampSet==='mine'?'on':''}" data-astampset="mine">📒 Mine</button></div>
       <div class="astamps">${!set.length?'<p class="anote">Win stickers in the games to stamp them here!</p>'
-        :ART.stampSet==='mine'?byColour(set).map(([k,n,c,list])=>`<span class="acolhead" style="--c:${c}">${n}</span>`+list.map(s=>`<button class="${ART.stamp===s?'on':''}" data-astamp="${s}">${s}</button>`).join('')).join('')
-        :set.map(s=>`<button class="${ART.stamp===s?'on':''}" data-astamp="${s}">${s}</button>`).join('')}</div>`;}
-  const sw=c=>`<button class="${ART.color===c?'on':''}" data-acol="${c}" style="background:${c}" aria-label="Colour"></button>`,top=topColours();
+        :ART.stampSet==='mine'?byColour(set).map(([k,n,c,list])=>`<span class="acolhead" style="--c:${c}">${n}</span>`+list.map(s=>`<button class="${ART.stamp===s?'on':''}" data-astamp="${s}">${stk(s)}</button>`).join('')).join('')
+        :set.map(s=>`<button class="${ART.stamp===s?'on':''}" data-astamp="${s}">${stk(s)}</button>`).join('')}</div>`;}
+  const sw=c=>c==='rainbow'?`<button class="rbsw${ART.color===c?' on':''}" data-acol="rainbow" aria-label="Rainbow colours"></button>`
+    :`<button class="${ART.color===c?'on':''}" data-acol="${c}" style="background:${c}" aria-label="Colour"></button>`,top=topColours();
   return `<div class="vslide" id="artvs" style="--t:${ART.vt};--c:${colourAt(RAINBOW.clothes,ART.vt)};background:linear-gradient(to bottom,${RAINBOW.clothes.join(',')})" aria-label="Colour slider"><span class="vthumb"></span></div>
     <div class="apal"><b class="aphead">⭐ My colours</b><div class="aswatch">${top.length?top.map(sw).join(''):'<small class="anote">Your favourite colours will appear here!</small>'}</div>
       <b class="aphead">🎨 All colours</b><div class="aswatch">${ART_COLORS.map(sw).join('')}</div></div>`;}
@@ -3314,9 +3330,9 @@ function artMenu(){ART.view='menu';artFull(false);
 
 /* ---------- the drawing canvas ---------- */
 function artCanvasView(title,top,doneLabel){
-  const tools=ART_TOOLS.map(([k,i,n])=>`<button class="atool${ART.tool===k?' on':''}" data-atool="${k}" aria-label="${n}"><i>${k==='stamp'?ART.stamp:i}</i><small>${n}</small></button>`).join('');
+  const tools=ART_TOOLS.map(([k,i,n])=>`<button class="atool${ART.tool===k?' on':''}" data-atool="${k}" aria-label="${n}"><i>${k==='stamp'?stk(ART.stamp):i}</i><small>${n}</small></button>`).join('');
   $('#artcard').innerHTML=`<div class="ahead"><button class="marrow" data-amenu aria-label="Back to Art Studio">◀</button><b class="atitle">${title}</b>
-      <div class="atop">${ART.task&&ART.task.type==='free'?`${ART.full?'<button data-aset aria-label="Settings">⚙️</button>':''}<button class="afull" data-afull aria-label="${ART.full?'Smaller page':'Bigger page'}">${ART.full?'➖ Smaller page':'➕ Bigger page'}</button>`:''}<button data-aundo aria-label="Undo">↩️</button><button data-aclear aria-label="Clear">🗑️</button>${doneLabel?`<button class="adone" data-adone>${doneLabel}</button>`:''}</div></div>
+      <div class="atop">${ART.task&&ART.task.type==='free'?`<button class="afull" data-aopen aria-label="Open a saved picture">📂 My pictures</button>${ART.full?'<button data-aset aria-label="Settings">⚙️</button>':''}<button class="afull" data-afull aria-label="${ART.full?'Smaller page':'Bigger page'}">${ART.full?'➖ Smaller page':'➕ Bigger page'}</button>`:''}<button data-aundo aria-label="Undo">↩️</button><button class="afull" data-aclear>${ART.task&&ART.task.type==='free'?'📄 New page':'🔄 Start again'}</button>${doneLabel?`<button class="adone" data-adone>${doneLabel}</button>`:''}</div></div>
     ${top||''}
     <div class="awrap"><div class="atools">${tools}<div class="asizes">${ART_SIZES.map((s,k)=>`<button class="${ART.size===k?'on':''}" data-asize="${k}" aria-label="Size ${k+1}"><span style="width:${6+k*7}px;height:${6+k*7}px"></span></button>`).join('')}</div>
       <button class="atool${ART.mirror?' on':''}" data-amirror aria-label="Mirror"><i>🪞</i><small>Mirror</small></button></div>
@@ -3343,25 +3359,27 @@ function artPt(e){const r=ART.cv.getBoundingClientRect();return {x:(e.clientX-r.
 function artPush(){try{ART.undo.push(ART.ctx.getImageData(0,0,ART.cv.width,ART.cv.height));if(ART.undo.length>12)ART.undo.shift();}catch(e){}}
 function artSeg(a,b){const c=ART.ctx,s=ART_SIZES[ART.size]*(ART.tool==='pencil'?.45:ART.tool==='eraser'?1.6:1);
   const pts=ART.mirror?[[a,b],[{x:ART.w-a.x,y:a.y},{x:ART.w-b.x,y:b.y}]]:[[a,b]];
+  /* rainbow colour: the shade moves round the rainbow as the line gets longer */
+  const col=ART.color==='rainbow'?(ART.hue=((ART.hue||0)+Math.hypot(b.x-a.x,b.y-a.y)*1.1)%360,`hsl(${ART.hue},88%,54%)`):ART.color;
   c.globalCompositeOperation=ART.tool==='eraser'?'destination-out':'source-over';
   for(const [p,q] of pts){
-    if(ART.tool==='crayon'){const d=Math.hypot(q.x-p.x,q.y-p.y),n=Math.max(1,Math.ceil(d/2));c.fillStyle=ART.color;
+    if(ART.tool==='crayon'){const d=Math.hypot(q.x-p.x,q.y-p.y),n=Math.max(1,Math.ceil(d/2));c.fillStyle=col;
       for(let i=0;i<=n;i++){const t=i/n,x=p.x+(q.x-p.x)*t,y=p.y+(q.y-p.y)*t;for(let k=0;k<4;k++){c.globalAlpha=.35+Math.random()*.4;c.beginPath();c.arc(x+(Math.random()-.5)*s,y+(Math.random()-.5)*s,Math.max(1,s*.18),0,7);c.fill();}}
       c.globalAlpha=1;}
-    else{c.strokeStyle=ART.tool==='eraser'?'#000':ART.color;c.lineWidth=s;c.lineCap='round';c.lineJoin='round';c.beginPath();c.moveTo(p.x,p.y);c.lineTo(q.x+.01,q.y);c.stroke();}}
+    else{c.strokeStyle=ART.tool==='eraser'?'#000':col;c.lineWidth=s;c.lineCap='round';c.lineJoin='round';c.beginPath();c.moveTo(p.x,p.y);c.lineTo(q.x+.01,q.y);c.stroke();}}
   c.globalCompositeOperation='source-over';}
 function artDown(e){e.preventDefault();ac();try{ART.cv.setPointerCapture(e.pointerId);}catch(err){}const p=artPt(e);
   if(ART.tool!=='eraser'&&ART.tool!=='stamp'){ART.topBefore=topColours().join();useColour(ART.color);}
   if(ART.tool==='fill'){artPush();artFill(p);if(ART.mirror)artFill({x:ART.w-p.x,y:p.y});sfx.tap();return;}
   if(ART.tool==='stamp'){artPush();const c=ART.ctx,sz=[34,60,100][ART.size];c.font=`${sz}px ${getComputedStyle(document.body).getPropertyValue('--emoji')||'sans-serif'}`;
-    c.textAlign='center';c.textBaseline='middle';c.fillText(ART.stamp,p.x,p.y);if(ART.mirror)c.fillText(ART.stamp,ART.w-p.x,p.y);sfx.ding();return;}
+    c.textAlign='center';c.textBaseline='middle';const st=(x,y)=>{if(ART.stamp==='🌈')drawRainbow(c,x,y,sz*1.15);else c.fillText(ART.stamp,x,y);};st(p.x,p.y);if(ART.mirror)st(ART.w-p.x,p.y);sfx.ding();return;}
   artPush();ART.down=true;ART.last=p;artSeg(p,p);}
 function artMove(e){if(!ART.down)return;e.preventDefault();const p=artPt(e);artSeg(ART.last,p);ART.last=p;}
 function artUp(){ART.down=false;
   if(ART.topBefore!=null){if(topColours().join()!==ART.topBefore)artColoursRefresh();ART.topBefore=null;}} // "My colours" changed order: show it
 function artFill(p){const c=ART.ctx,W=ART.cv.width,H=ART.cv.height,x0=Math.floor(p.x*ART.dpr),y0=Math.floor(p.y*ART.dpr);
   const img=c.getImageData(0,0,W,H),d=img.data,g=ART.guide.getContext('2d').getImageData(0,0,W,H).data,i0=(y0*W+x0)*4;
-  const sr=d[i0],sg=d[i0+1],sb=d[i0+2],sa=d[i0+3],[fr,fg,fb]=hx(ART.color);
+  const sr=d[i0],sg=d[i0+1],sb=d[i0+2],sa=d[i0+3],[fr,fg,fb]=hx(ART.color==='rainbow'?RB7[ART.rbi=((ART.rbi==null?-1:ART.rbi)+1)%7]:ART.color);/* rainbow fill: next band each tap */
   if(sa>200&&Math.abs(sr-fr)+Math.abs(sg-fg)+Math.abs(sb-fb)<10)return;
   const same=i=>Math.abs(d[i]-sr)+Math.abs(d[i+1]-sg)+Math.abs(d[i+2]-sb)+Math.abs(d[i+3]-sa)<60&&g[i+3]<120;
   const stack=[[x0,y0]],seen=new Uint8Array(W*H);
@@ -3459,7 +3477,16 @@ async function artGallery(){ART.view='gallery';const pics=(await artAll()).sort(
   ART.pics=pics;}
 function artViewPic(id){const p=(ART.pics||[]).find(x=>x.id===id);if(!p)return;
   $('#artcard').innerHTML=`<div class="ahead"><button class="marrow" data-agal aria-label="Back to gallery">◀</button><b class="atitle">${esc(p.title||'My picture')}</b>
-    <div class="atop"><button data-adelpic="${p.id}" aria-label="Delete">🗑️</button></div></div><div class="aview"><img src="${p.img}" alt=""></div>`;}
+    <div class="atop"><button class="afull" data-adrawon="${p.id}">✏️ Draw on it</button><button data-adelpic="${p.id}" aria-label="Delete">🗑️</button></div></div><div class="aview"><img src="${p.img}" alt=""></div>`;}
+/* start Free Draw from a saved picture: it is drawn onto the page, fitted and centred; saving makes a new copy */
+function artLoadPic(src){const im=new Image();im.onload=()=>{if(!ART.ctx)return;artPush();const c=ART.ctx;c.save();c.globalCompositeOperation='source-over';
+    c.fillStyle='#fff';c.fillRect(0,0,ART.w,ART.h);const k=Math.min(ART.w/im.width,ART.h/im.height),w=im.width*k,h=im.height*k;c.drawImage(im,(ART.w-w)/2,(ART.h-h)/2,w,h);c.restore();
+    sfx.found();artSay('Here is your picture. Keep drawing!');};im.src=src;}
+async function artOpenPicker(){const pics=(await artAll()).sort((a,b)=>b.date-a.date),box=document.createElement('div');box.className='apick';
+  box.innerHTML=`<div class="apickhead"><b>📂 Choose a picture to draw on</b><button data-apickclose aria-label="Close">✖</button></div>
+    ${pics.length?`<div class="agal" style="--cols:4">${pics.map(p=>`<button data-aload="${p.id}"><img src="${p.img}" alt=""><small>${esc(p.title||'My picture')}</small></button>`).join('')}</div>`
+      :'<p class="recnote" style="text-align:center">No saved pictures yet. Draw something and tap 💾 Save!</p>'}`;
+  ART.pickPics=pics;$('#artcard').appendChild(box);}
 
 /* ---------- sticker scenes: make a picture with the stickers she has won ----------
    She can place each sticker as many times as she owns it, so spare copies are useful.
@@ -3473,7 +3500,7 @@ const SCENES=[
  ['space','🚀','Space',0,'<rect width="160" height="100" fill="#141b3d"/>'+SC_STARS+'<circle cx="128" cy="24" r="12" fill="#e9c46a"/><ellipse cx="128" cy="24" rx="20" ry="4" fill="none" stroke="#f4a261" stroke-width="1.6"/><circle cx="26" cy="80" r="16" fill="#cfd6e6"/><circle cx="20" cy="76" r="3" fill="#b3bccf"/><circle cx="31" cy="86" r="2.4" fill="#b3bccf"/>'],
  ['castle','🏰','Fairy Castle',25,'<defs><linearGradient id="sccas" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d5ff"/><stop offset="1" stop-color="#ffe9f3"/></linearGradient></defs><rect width="160" height="100" fill="url(#sccas)"/><path d="M0 70 Q40 60 80 68 T160 64 V100 H0Z" fill="#9ad38a"/><g fill="#f4b6d2" stroke="#d987ad" stroke-width=".8"><rect x="62" y="34" width="36" height="34"/><rect x="54" y="26" width="10" height="42"/><rect x="96" y="26" width="10" height="42"/><rect x="74" y="20" width="12" height="16"/></g><g fill="#a77bd6"><path d="M53 26 L59 14 L65 26Z"/><path d="M95 26 L101 14 L107 26Z"/><path d="M73 20 L80 6 L87 20Z"/></g><path d="M74 68 V56 Q80 50 86 56 V68Z" fill="#8a5a8f"/>'],
  ['snow','⛄','Snowy Day',40,'<rect width="160" height="100" fill="#cfe8ff"/><path d="M0 50 L30 24 L52 44 L80 16 L112 46 L134 28 L160 50 V100 H0Z" fill="#eef6ff"/><path d="M0 66 Q50 56 100 66 T160 62 V100 H0Z" fill="#fff"/><g fill="#fff">'+[[12,10],[40,30],[70,8],[98,26],[124,12],[148,34],[22,44],[88,40]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.2"/>`).join('')+'</g>'],
- ['rainbow','🌈','Rainbow Land',60,'<rect width="160" height="100" fill="#e6f6ff"/><g fill="none" stroke-width="5">'+['#e2456b','#f6a23b','#ffd84a','#5aa846','#3fa0e0','#8e5bd6'].map((c,i)=>`<path d="M${30+i*5} 74 A${50-i*5} ${50-i*5} 0 0 1 ${130-i*5} 74" stroke="${c}"/>`).join('')+'</g><path d="M0 72 Q50 64 100 72 T160 68 V100 H0Z" fill="#8fd17c"/>'],
+ ['rainbow','🌈','Rainbow Land',60,'<rect width="160" height="100" fill="#e6f6ff"/><g fill="none" stroke-width="5">'+RB7.map((c,i)=>`<path d="M${30+i*5} 74 A${50-i*5} ${50-i*5} 0 0 1 ${130-i*5} 74" stroke="${c}"/>`).join('')+'</g><path d="M0 72 Q50 64 100 72 T160 68 V100 H0Z" fill="#8fd17c"/>'],
  ['party','🎉','Party Time',80,'<rect width="160" height="100" fill="#ffe3ec"/><path d="M0 6 Q40 18 80 6 T160 6" stroke="#b07a9a" stroke-width=".8" fill="none"/>'+Array.from({length:12},(_,i)=>`<path d="M${4+i*13} ${8+Math.sin(i)*2} l5 9 l5 -9Z" fill="${['#e2456b','#ffd84a','#3fa0e0','#5aa846'][i%4]}"/>`).join('')+'<rect y="76" width="160" height="24" fill="#f7c98b"/><path d="M0 76 H160" stroke="#d9a86a" stroke-width="1"/>']];
 const SC={bg:'garden',items:[],sel:-1};try{Object.assign(SC,JSON.parse(localStorage.getItem('atf-scene')||'{}'));SC.sel=-1;}catch(e){}
 const scSave=()=>{try{localStorage.setItem('atf-scene',JSON.stringify({bg:SC.bg,items:SC.items}));}catch(e){}};
@@ -3489,12 +3516,12 @@ function sceneOpen(){ART.view='scene';
 function sceneRender(){
   const uniq=scUniq(),sc=SCENES.find(x=>x[0]===SC.bg)||SCENES[0],mine=STICKERS.filter(s=>scOwned(s)>0),sel=SC.items[SC.sel];
   $('#artcard').innerHTML=`<div class="ahead"><button class="marrow" data-amenu aria-label="Back to Art Studio">◀</button><b class="atitle">🖼️ Sticker Scenes</b>
-      <div class="atop"><button data-scclear aria-label="Clear the picture">🗑️</button><button class="adone" data-scsave>💾 Save</button></div></div>
+      <div class="atop"><button class="afull" data-scclear>📄 New page</button><button class="adone" data-scsave>💾 Save</button></div></div>
     <div class="scbgs">${SCENES.map(([k,i,n,need])=>{const lock=uniq<need;return `<button class="${k===SC.bg?'on':''}${lock?' lock':''}" data-scbg="${k}" aria-label="${n}"><i>${lock?'🔒':i}</i><small>${lock?need+' ⭐':n}</small></button>`;}).join('')}</div>
     <div class="scmain"><div class="scbox" id="scbox"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice">${sc[4]}</svg>
-        ${SC.items.map((it,k)=>`<span class="scit${k===SC.sel?' sel':''}" data-sci="${k}" style="left:${it.x}%;top:${it.y}%;font-size:calc(var(--u)*${it.z});--f:${it.f?-1:1};z-index:${k+1}">${it.s}</span>`).join('')}</div>
+        ${SC.items.map((it,k)=>`<span class="scit${k===SC.sel?' sel':''}" data-sci="${k}" style="left:${it.x}%;top:${it.y}%;font-size:calc(var(--u)*${it.z});--f:${it.f?-1:1};z-index:${k+1}">${stk(it.s)}</span>`).join('')}</div>
       <div class="sctools${sel?'':' off'}"><button data-sct="big" aria-label="Bigger">➕</button><button data-sct="small" aria-label="Smaller">➖</button><button data-sct="flip" aria-label="Flip">↔️</button><button data-sct="front" aria-label="Bring to front">⬆️</button><button data-sct="del" aria-label="Take off">🗑️</button></div></div>
-    <div class="sctray">${mine.length?byColour(mine).map(([k,n,c,list])=>`<span class="sccol" style="background:${c}" title="${n}"></span>`+list.map(s=>{const left=scOwned(s)-scUsed(s);return `<button class="${left?'':'none'}" data-scadd="${s}" aria-label="${esc(sName(s))}"><i>${s}</i><b>${left}</b></button>`;}).join('')).join('')
+    <div class="sctray">${mine.length?byColour(mine).map(([k,n,c,list])=>`<span class="sccol" style="background:${c}" title="${n}"></span>`+list.map(s=>{const left=scOwned(s)-scUsed(s);return `<button class="${left?'':'none'}" data-scadd="${s}" aria-label="${esc(sName(s))}"><i>${stk(s)}</i><b>${left}</b></button>`;}).join('')).join('')
       :'<p class="recnote">No stickers yet! Win some in the learning games or the treasure hunt.</p>'}</div>`;
   const box=$('#scbox');box.addEventListener('pointerdown',sceneDown);box.addEventListener('pointermove',sceneMove);box.addEventListener('pointerup',sceneUp);box.addEventListener('pointercancel',sceneUp);}
 function sceneMark(){const box=$('#scbox');box.querySelectorAll('.scit').forEach(x=>x.classList.toggle('sel',+x.dataset.sci===SC.sel));
@@ -3512,7 +3539,7 @@ async function sceneSnapshot(){const sc=SCENES.find(x=>x[0]===SC.bg)||SCENES[0],
   const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,W,H);try{g.drawImage(img,0,0,W,H);}catch(e){}
   const box=$('#scbox').getBoundingClientRect(),u=parseFloat(getComputedStyle($('#stage')).getPropertyValue('--u'))||box.width/100,emoji=getComputedStyle(document.body).getPropertyValue('--emoji')||'sans-serif';
   g.textAlign='center';g.textBaseline='middle';
-  for(const it of SC.items){const px=it.z*u/box.width*W;g.save();g.translate(it.x/100*W,it.y/100*H);if(it.f)g.scale(-1,1);g.font=`${px}px ${emoji}`;g.fillText(it.s,0,0);g.restore();}
+  for(const it of SC.items){const px=it.z*u/box.width*W;g.save();g.translate(it.x/100*W,it.y/100*H);if(it.f)g.scale(-1,1);g.font=`${px}px ${emoji}`;if(it.s==='🌈')drawRainbow(g,0,0,px*1.15);else g.fillText(it.s,0,0);g.restore();}
   return c.toDataURL('image/jpeg',.88);}
 /* scene buttons */
 $('#artcard').addEventListener('click',async e=>{if(ART.view!=='scene')return;const t=e.target;
@@ -3528,7 +3555,7 @@ $('#artcard').addEventListener('click',async e=>{if(ART.view!=='scene')return;co
     else if(k==='front'){SC.items.splice(SC.sel,1);SC.items.push(it);SC.sel=SC.items.length-1;}
     else if(k==='del'){SC.items.splice(SC.sel,1);SC.sel=-1;}
     scSave();sceneRender();return;}
-  if(t.closest('[data-scclear]')){if(!SC.items.length)return;if(!SC.sure){SC.sure=true;artSay('Tap the bin again to clear your picture.');setTimeout(()=>{SC.sure=false;},3000);return;}
+  if(t.closest('[data-scclear]')){if(!SC.items.length)return;if(!SC.sure){SC.sure=true;artSay('Tap New page again to start a new picture. Your saved pictures stay safe in the gallery.');setTimeout(()=>{SC.sure=false;},3000);return;}
     SC.sure=false;SC.items=[];SC.sel=-1;scSave();sfx.tap();sceneRender();return;}
   if(t.closest('[data-scsave]')){if(!SC.items.length){artSay('Put some stickers in your picture first!');return;}
     const b=t.closest('[data-scsave]');b.textContent='…';await artSave(await sceneSnapshot(),'Sticker scene');sfx.fanfare();confetti();artSay('Beautiful! Your sticker picture is saved in your gallery.');
@@ -3552,9 +3579,14 @@ $('#artcard').addEventListener('click',async e=>{
   const gc=t.closest('[data-agcols]');if(gc){sfx.tap();try{localStorage.setItem('atf-galcols',gc.dataset.agcols);}catch(err){}
     const g=$('#artcard .agal');if(g)g.style.setProperty('--cols',gc.dataset.agcols);$('#artcard').querySelectorAll('[data-agcols]').forEach(b=>b.classList.toggle('on',b===gc));return;}
   if(t.closest('[data-aset]')){$('#snd').click();return;}
+  if(t.closest('[data-aopen]')){sfx.tap();artOpenPicker();return;}
+  if(t.closest('[data-apickclose]')){sfx.tap();const b=$('#artcard .apick');if(b)b.remove();return;}
+  const ld=t.closest('[data-aload]');if(ld){const p=(ART.pickPics||[]).find(x=>x.id===+ld.dataset.aload);const b=$('#artcard .apick');if(b)b.remove();if(p)artLoadPic(p.img);return;}
+  const dw=t.closest('[data-adrawon]');if(dw){const p=(ART.pics||[]).find(x=>x.id===+dw.dataset.adrawon);sfx.found();artFree();if(p)setTimeout(()=>artLoadPic(p.img),50);return;}
   if(t.closest('[data-afull]')){sfx.tap();artFull(!ART.full);try{localStorage.setItem('atf-artfull',ART.full?'1':'0');}catch(err){}artRefresh();artSay(ART.full?'Big drawing space!':'Back to the normal window.');return;}
   if(t.closest('[data-aundo]')){const u=ART.undo.pop();if(u){ART.ctx.putImageData(u,0,0);sfx.tap();}return;}
-  if(t.closest('[data-aclear]')){artPush();ART.ctx.clearRect(0,0,ART.w,ART.h);sfx.tap();return;}
+  if(t.closest('[data-aclear]')){artPush();ART.ctx.clearRect(0,0,ART.w,ART.h);sfx.tap();
+    if(ART.task&&ART.task.type==='free')artSay('A new page! Your saved pictures are safe in your gallery.');return;}
   if(t.closest('[data-asay]')){if(ART.task)artSay(ART.task.text||'');return;}
   if(t.closest('[data-adone]')){const k=ART.task&&ART.task.type;
     if(k==='free'){await artSave(artSnapshot(),'My drawing');sfx.found();artSay('Saved to your gallery!');const b=t.closest('[data-adone]');b.textContent='✓ Saved!';setTimeout(()=>{b.textContent='💾 Save';},1500);return;}
@@ -3630,7 +3662,7 @@ function renderSwap(){const owned=MPROG._stickers,sp=spareCount(),missing=STICKE
     <div class="swapinfo">${!missing.length?'🎉 You have every sticker! Amazing!'
       :sp>=SWAP_COST?(pick?`Swap ${SWAP_COST} spares for the <b>${esc(sName(pick))}</b> ${pick}? <button class="big" data-swapyes>✅ Yes, swap!</button> <button class="big alt" data-swapno>No</button>`:'Choose a sticker you want! It costs 3 spare stickers.')
       :`You need ${SWAP_COST} spare stickers to swap. Spares are extra copies (the ×2, ×3 ones). Keep winning games to get more!`}</div>
-    <div class="swapgrid">${missing.map(s=>`<button class="${sp>=SWAP_COST?'':'cant'}${pick===s?' on':''}" data-swappick="${s}" style="--pg:${SBOOK[stickerPage(s)][2]}"><i>${s}</i><small>${esc(sName(s))}</small></button>`).join('')}</div>`;}
+    <div class="swapgrid">${missing.map(s=>`<button class="${sp>=SWAP_COST?'':'cant'}${pick===s?' on':''}" data-swappick="${s}" style="--pg:${SBOOK[stickerPage(s)][2]}"><i>${stk(s)}</i><small>${esc(sName(s))}</small></button>`).join('')}</div>`;}
 function doSwap(st){const owned=MPROG._stickers;if(MPROG._won==null)MPROG._won=owned.length; // remember how many she had won before spending any
   for(let k=0;k<SWAP_COST;k++){const counts={};owned.forEach(x=>counts[x]=(counts[x]||0)+1);
     const top=Object.keys(counts).filter(x=>counts[x]>1).sort((a,b)=>counts[b]-counts[a])[0];if(!top)return false;owned.splice(owned.lastIndexOf(top),1);}
@@ -3641,7 +3673,7 @@ function renderStickers(pop){const owned=MPROG._stickers,cnt=s=>owned.filter(x=>
       <div class="mtitle"><i>📒</i><b>My Sticker Book</b><span>${uniq} of ${STICKERS.length} different · ${owned.length} stickers</span></div>${sbHeadBtns()}</div>
     <div class="sbtabs">${SBOOK.map((p,k)=>{const h=p[3].filter(s=>owned.includes(s)).length;return `<button class="${k===SBK.page?'on':''}${h===12?' full':''}" data-sbpage="${k}" aria-label="${p[1]}"><i>${p[0]}</i><small>${h===12?'⭐':h+'/12'}</small></button>`;}).join('')}</div>
     <div class="sbpage" style="background:${bg}"><h2>${icon} ${name} <small>${have} of 12</small></h2>
-      <div class="sbgrid">${list.map((s,k)=>{const c=cnt(s);return `<button class="sbslot ${c?'got':'no'}${pop===k?' pop':''}" data-sbst="${k}" style="--r:${((k*37)%7)-3}deg"><span>${s}</span>${c>1?`<b>×${c}</b>`:''}</button>`;}).join('')}</div>
+      <div class="sbgrid">${list.map((s,k)=>{const c=cnt(s);return `<button class="sbslot ${c?'got':'no'}${pop===k?' pop':''}" data-sbst="${k}" style="--r:${((k*37)%7)-3}deg"><span>${stk(s)}</span>${c>1?`<b>×${c}</b>`:''}</button>`;}).join('')}</div>
       ${have===12?'<div class="sbdone">🎉 Page complete!</div>':''}</div>
     ${(MPROG._log||[]).length?`<div class="sblog"><b>Latest:</b>${MPROG._log.slice(-5).reverse().map(x=>`<span><i>${x.s}</i>${esc(sName(x.s))} · ${esc(x.g)}</span>`).join('')}</div>`:''}`;}
 document.addEventListener('click',e=>{
