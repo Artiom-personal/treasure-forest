@@ -296,10 +296,21 @@ button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
 .acanvas{position:relative;flex:1;min-width:0;background:#fff;border:calc(var(--u)*.35) solid #e8dcc6;border-radius:calc(var(--u)*1.2);overflow:hidden;touch-action:none}
 .acanvas canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 .amline{position:absolute;left:50%;top:0;bottom:0;border-left:2px dashed #ff9ec0;pointer-events:none}
-.acolors{width:calc(var(--u)*15);flex:none;display:flex;flex-direction:column;overflow-y:auto}
-.acolors .rainbow{flex:none;width:100%;margin:calc(var(--u)*.4) 0 calc(var(--u)*.8)}
+/* colour column: a tall rainbow slider beside a full-height palette */
+.acolors{width:calc(var(--u)*17);flex:none;display:flex;gap:calc(var(--u)*.8);min-height:0}
+.acolors.stampcol{flex-direction:column;overflow-y:auto;gap:0}
+.vslide{position:relative;flex:none;width:calc(var(--u)*3.4);border-radius:999px;touch-action:none;cursor:pointer;box-shadow:inset 0 0 0 calc(var(--u)*.2) rgba(0,0,0,.15)}
+.vthumb{position:absolute;left:50%;top:calc(var(--u)*1.7 + var(--t) * (100% - var(--u)*3.4));width:calc(var(--u)*4.4);height:calc(var(--u)*4.4);border-radius:50%;background:var(--c);
+  border:calc(var(--u)*.55) solid #fff;box-shadow:0 0 0 calc(var(--u)*.25) var(--ink),0 calc(var(--u)*.3) calc(var(--u)*.6) rgba(0,0,0,.3);transform:translate(-50%,-50%);pointer-events:none}
+.apal{flex:1;min-width:0;overflow-y:auto;display:flex;flex-direction:column;gap:calc(var(--u)*.5);padding:calc(var(--u)*.3)}
+.aphead{font:700 calc(var(--u)*1.1)/1 var(--display);color:#7a6a5c;white-space:nowrap}
 .aswatch{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*.6)}
+.aswatch .anote{font-size:calc(var(--u)*1)}
 .aswatch button{aspect-ratio:1;border-radius:50%;border:calc(var(--u)*.3) solid #d8ccb6;cursor:pointer}
+/* full-screen free draw */
+#artPanel.full{padding:0}
+#artPanel.full .artcard{width:100%;height:100%;border-radius:0;border:0;padding:calc(var(--u)*.8) calc(var(--u)*1)}
+#stage.artfull .hud.btns{display:none}
 .aswatch button.on{outline:calc(var(--u)*.35) solid var(--berry);outline-offset:2px}
 .astamps{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*.4);margin-top:calc(var(--u)*.8)}
 .astamps button{font-family:var(--emoji);font-size:calc(var(--u)*2.2);line-height:1.2;background:#fff;border:calc(var(--u)*.25) solid #e8dcc6;border-radius:calc(var(--u)*.8);cursor:pointer;padding:0}
@@ -328,7 +339,12 @@ button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
 .cbnkey button b{font:700 calc(var(--u)*2.6)/1 var(--display)}
 .cbnkey button small{font:700 calc(var(--u)*1.2)/1 var(--body);color:#7a6a5c;margin-left:auto}
 .cbnkey button.on{border-color:var(--c);box-shadow:0 0 0 calc(var(--u)*.3) var(--c);background:#fffaf0}
-.agal{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*1.2);margin-top:calc(var(--u)*1.2);overflow-y:auto;min-height:0}
+.agcols{display:flex;gap:calc(var(--u)*.5)}
+.agcols button{width:calc(var(--u)*5);height:calc(var(--u)*4);display:grid;place-items:center;background:#fff;border:calc(var(--u)*.3) solid #e8dcc6;border-radius:calc(var(--u)*.9);cursor:pointer;padding:0}
+.agcols button.on{border-color:var(--berry);background:#fff0f4}
+.gcico{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:2px;width:calc(var(--u)*3)}
+.gcico i{height:calc(var(--u)*2);background:#c2459a;border-radius:2px}
+.agal{display:grid;grid-template-columns:repeat(var(--cols,4),1fr);gap:calc(var(--u)*1.2);margin-top:calc(var(--u)*1.2);overflow-y:auto;min-height:0}
 .agal button{background:#fff;border:calc(var(--u)*.3) solid #e8dcc6;border-radius:calc(var(--u)*1);padding:calc(var(--u)*.5);cursor:pointer;display:flex;flex-direction:column;gap:.3em}
 .agal img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;border-radius:calc(var(--u)*.6)}
 .agal small{font:700 calc(var(--u)*1.1)/1.2 var(--body);color:#7a6a5c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -3231,7 +3247,38 @@ $('#dresscard').addEventListener('click',e=>{
    ART STUDIO: free drawing, colour by number, tracing, drawing challenges, gallery
    ===================================================================== */
 const ART={view:'menu',tool:'brush',color:'#e2456b',size:1,mirror:false,stamp:'⭐',undo:[],cv:null,ctx:null,guide:null,down:false,last:null,task:null,from:'start'};
-const ART_COLORS=['#2a2320','#ffffff','#e2456b','#ff8c1a','#ffd21a','#4cd137','#1ec8c8','#3b82ff','#8e5bd6','#ff5fa8','#8b5a2b','#9a9aa4'];
+const ART_COLORS=['#2a2320','#5c5c66','#9a9aa4','#ffffff',
+  '#b71c1c','#e53935','#ff8a80','#e2456b','#ff5fa8','#ffb3d1',
+  '#e65100','#ff8c1a','#ffb74d','#ffd21a','#fff176','#f3cba5',
+  '#1b5e20','#2e9e3e','#4cd137','#b5e88f','#1ec8c8','#a8f0ee',
+  '#0d47a1','#3b82ff','#90caf9','#4a2a9a','#8e5bd6','#d1b8ff',
+  '#5d3a1a','#8b5a2b','#c8915a','#e8c9a0'];
+/* the colours she uses most, remembered between visits (shown as the top circles) */
+const CUSE={};try{Object.assign(CUSE,JSON.parse(localStorage.getItem('atf-colours')||'{}'));}catch(e){}
+const topColours=()=>Object.entries(CUSE).sort((a,b)=>b[1]-a[1]).slice(0,6).map(x=>x[0]);
+function useColour(c){CUSE[c]=(CUSE[c]||0)+1;try{localStorage.setItem('atf-colours',JSON.stringify(CUSE));}catch(e){}}
+try{ART.vt=+(localStorage.getItem('atf-vt')||0)||0;}catch(e){ART.vt=0;}
+function artColoursInner(){
+  if(ART.tool==='stamp'){const mine=STICKERS.filter(s=>MPROG._stickers.includes(s)),set=ART.stampSet==='mine'?mine:ART_STAMPS;
+    return `<div class="asets"><button class="${ART.stampSet!=='mine'?'on':''}" data-astampset="basic">⭐ Stamps</button><button class="${ART.stampSet==='mine'?'on':''}" data-astampset="mine">📒 Mine</button></div>
+      <div class="astamps">${!set.length?'<p class="anote">Win stickers in the games to stamp them here!</p>'
+        :ART.stampSet==='mine'?byColour(set).map(([k,n,c,list])=>`<span class="acolhead" style="--c:${c}">${n}</span>`+list.map(s=>`<button class="${ART.stamp===s?'on':''}" data-astamp="${s}">${s}</button>`).join('')).join('')
+        :set.map(s=>`<button class="${ART.stamp===s?'on':''}" data-astamp="${s}">${s}</button>`).join('')}</div>`;}
+  const sw=c=>`<button class="${ART.color===c?'on':''}" data-acol="${c}" style="background:${c}" aria-label="Colour"></button>`,top=topColours();
+  return `<div class="vslide" id="artvs" style="--t:${ART.vt};--c:${colourAt(RAINBOW.clothes,ART.vt)};background:linear-gradient(to bottom,${RAINBOW.clothes.join(',')})" aria-label="Colour slider"><span class="vthumb"></span></div>
+    <div class="apal"><b class="aphead">⭐ My colours</b><div class="aswatch">${top.length?top.map(sw).join(''):'<small class="anote">Your favourite colours will appear here!</small>'}</div>
+      <b class="aphead">🎨 All colours</b><div class="aswatch">${ART_COLORS.map(sw).join('')}</div></div>`;}
+/* the colour column alone, so the drawing and tools are left as they are */
+function artColoursRefresh(){const el=$('#artcard .acolors');if(!el)return;const sc=el.querySelector('.apal')?.scrollTop||0;el.innerHTML=artColoursInner();artBindSlider();const p=el.querySelector('.apal');if(p)p.scrollTop=sc;}
+/* vertical rainbow slider: the thumb stays where she leaves it */
+function artBindSlider(){const vs=$('#artvs');if(!vs)return;
+  const set=e=>{const r=vs.getBoundingClientRect(),pad=r.width*.5,t=Math.max(0,Math.min(1,(e.clientY-r.top-pad)/Math.max(1,r.height-2*pad))),c=colourAt(RAINBOW.clothes,t);
+    ART.vt=t;ART.color=c;vs.style.setProperty('--t',t);vs.style.setProperty('--c',c);$('#artcard').querySelectorAll('[data-acol].on').forEach(b=>b.classList.remove('on'));};
+  vs.addEventListener('pointerdown',e=>{e.preventDefault();ac();try{vs.setPointerCapture(e.pointerId);}catch(err){}vs.dragging=true;set(e);});
+  vs.addEventListener('pointermove',e=>{if(vs.dragging){e.preventDefault();set(e);}});
+  const up=()=>{if(!vs.dragging)return;vs.dragging=false;try{localStorage.setItem('atf-vt',String(ART.vt));}catch(e){}sfx.tap();
+    if(ART.tool==='eraser'||ART.tool==='stamp'){ART.tool='brush';artRefresh();}};
+  vs.addEventListener('pointerup',up);vs.addEventListener('pointercancel',up);}
 const ART_STAMPS=['⭐','❤️','🌸','🦋','🐞','🌈','☀️','🌙','🐱','🐶','🦄','🍎','🌳','🏠','👑','💎','🐟','🚀'];
 const ART_SIZES=[4,11,24];
 const ART_TOOLS=[['pencil','✏️','Pencil'],['brush','🖌️','Brush'],['crayon','🖍️','Crayon'],['fill','🪣','Fill'],['stamp','⭐','Stickers'],['eraser','🧽','Rubber']];
@@ -3246,9 +3293,10 @@ function openArt(from){
   ART.from=from||'start';lensClose();cancelIntro();clearTimeout(state.idle);clearBubbles();clearCall();state.locked=true;state.busy=false;
   chest.hidden=true;dim.hidden=true;panel.hidden=true;$('#mapPanel').hidden=true;$('#mathPanel').hidden=true;$('#dressPanel').hidden=true;stage.classList.add('onmap');
   artMenu();$('#artPanel').hidden=false;}
-function closeArt(){$('#artPanel').hidden=true;try{speechSynthesis.cancel();}catch(e){}if(ART.from==='map'&&PARENT.hunt)showMap(mapWorld);else{stage.classList.remove('onmap');showStart();}}
+function closeArt(){artFull(false);$('#artPanel').hidden=true;try{speechSynthesis.cancel();}catch(e){}if(ART.from==='map'&&PARENT.hunt)showMap(mapWorld);else{stage.classList.remove('onmap');showStart();}}
 function artSay(t){lspeak(t,'amelia');}
-function artMenu(){ART.view='menu';
+function artFull(on){ART.full=!!on;$('#artPanel').classList.toggle('full',ART.full);stage.classList.toggle('artfull',ART.full);}
+function artMenu(){ART.view='menu';artFull(false);
   const tiles=[['scene','🖼️','Sticker Scenes','Make a picture with your stickers'],['free','🖌️','Free Draw','Paint anything you like!'],['cbn','🔢','Colour by Number','Work out the sums to colour the picture'],['trace','✍️','Trace and Write','Trace numbers, letters and words'],
     ['challenge','💡','Draw Challenge','Draw what the challenge says'],['gallery','🖼️','My Gallery','See your saved pictures']];
   $('#artcard').innerHTML=`<div class="mhead"><button class="marrow" data-aclose aria-label="Back">◀</button><div class="mtitle"><i>🎨</i><b>Art Studio</b><span>Draw, paint and learn</span></div><span class="mspacer"></span></div>
@@ -3258,29 +3306,27 @@ function artMenu(){ART.view='menu';
 function artCanvasView(title,top,doneLabel){
   const tools=ART_TOOLS.map(([k,i,n])=>`<button class="atool${ART.tool===k?' on':''}" data-atool="${k}" aria-label="${n}"><i>${k==='stamp'?ART.stamp:i}</i><small>${n}</small></button>`).join('');
   $('#artcard').innerHTML=`<div class="ahead"><button class="marrow" data-amenu aria-label="Back to Art Studio">◀</button><b class="atitle">${title}</b>
-      <div class="atop"><button data-aundo aria-label="Undo">↩️</button><button data-aclear aria-label="Clear">🗑️</button>${doneLabel?`<button class="adone" data-adone>${doneLabel}</button>`:''}</div></div>
+      <div class="atop">${ART.task&&ART.task.type==='free'?`<button data-afull aria-label="${ART.full?'Smaller window':'Full screen'}">${ART.full?'🗗':'⛶'}</button>`:''}<button data-aundo aria-label="Undo">↩️</button><button data-aclear aria-label="Clear">🗑️</button>${doneLabel?`<button class="adone" data-adone>${doneLabel}</button>`:''}</div></div>
     ${top||''}
     <div class="awrap"><div class="atools">${tools}<div class="asizes">${ART_SIZES.map((s,k)=>`<button class="${ART.size===k?'on':''}" data-asize="${k}" aria-label="Size ${k+1}"><span style="width:${6+k*7}px;height:${6+k*7}px"></span></button>`).join('')}</div>
       <button class="atool${ART.mirror?' on':''}" data-amirror aria-label="Mirror"><i>🪞</i><small>Mirror</small></button></div>
       <div class="acanvas"><canvas id="artguide"></canvas><canvas id="artc"></canvas>${ART.mirror?'<span class="amline"></span>':''}</div>
-      <div class="acolors"><input type="range" class="rainbow" id="artrb" min="0" max="1000" value="0" style="--c:${ART.color};background:linear-gradient(90deg,${RAINBOW.clothes.join(',')})" aria-label="Colour">
-        <div class="aswatch">${ART_COLORS.map(c=>`<button class="${ART.color===c?'on':''}" data-acol="${c}" style="background:${c}" aria-label="Colour"></button>`).join('')}</div>
-        ${ART.tool==='stamp'?(()=>{const mine=STICKERS.filter(s=>MPROG._stickers.includes(s)),set=ART.stampSet==='mine'?mine:ART_STAMPS;
-          return `<div class="asets"><button class="${ART.stampSet!=='mine'?'on':''}" data-astampset="basic">⭐ Stamps</button><button class="${ART.stampSet==='mine'?'on':''}" data-astampset="mine">📒 Mine</button></div>
-          <div class="astamps">${!set.length?'<p class="anote">Win stickers in the games to stamp them here!</p>'
-            :ART.stampSet==='mine'?byColour(set).map(([k,n,c,list])=>`<span class="acolhead" style="--c:${c}">${n}</span>`+list.map(s=>`<button class="${ART.stamp===s?'on':''}" data-astamp="${s}">${s}</button>`).join('')).join('')
-            :set.map(s=>`<button class="${ART.stamp===s?'on':''}" data-astamp="${s}">${s}</button>`).join('')}</div>`;})():''}</div></div>`;
+      <div class="acolors${ART.tool==='stamp'?' stampcol':''}">${artColoursInner()}</div></div>`;
+  artBindSlider();
   const box=$('#artcard .acanvas'),w=box.clientWidth,h=box.clientHeight,dpr=Math.min(2,window.devicePixelRatio||1);
   const keep=ART.cv&&ART.keep?ART.cv:null;
   for(const id of ['artguide','artc']){const c=$('#'+id);c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);c.getContext('2d').setTransform(dpr,0,0,dpr,0,0);}
   ART.cv=$('#artc');ART.ctx=ART.cv.getContext('2d');ART.guide=$('#artguide');ART.w=w;ART.h=h;ART.dpr=dpr;
-  if(keep){ART.ctx.save();ART.ctx.setTransform(1,0,0,1,0,0);ART.ctx.drawImage(keep,0,0,ART.cv.width,ART.cv.height);ART.ctx.restore();}
+  ART.resized=!!keep&&(keep.width!==ART.cv.width||keep.height!==ART.cv.height);
+  // keep the drawing when the window changes size (full screen): scale it evenly and centre it, never stretch
+  if(keep){const k=Math.min(ART.cv.width/keep.width,ART.cv.height/keep.height),dw=keep.width*k,dh=keep.height*k;
+    ART.ctx.save();ART.ctx.setTransform(1,0,0,1,0,0);ART.ctx.drawImage(keep,(ART.cv.width-dw)/2,(ART.cv.height-dh)/2,dw,dh);ART.ctx.restore();}
   ART.keep=false;
   ART.cv.addEventListener('pointerdown',artDown);ART.cv.addEventListener('pointermove',artMove);ART.cv.addEventListener('pointerup',artUp);ART.cv.addEventListener('pointercancel',artUp);
 }
 function artRefresh(){ /* re-render the toolbars but keep the drawing and the guide */
   const old=ART.cv,oldGuide=ART.guide,u=ART.undo;ART.keep=true;
-  const t=ART.task;artCanvasView(ART.vtitle,ART.vtop,ART.vdone);ART.undo=u;
+  const t=ART.task;artCanvasView(ART.vtitle,ART.vtop,ART.vdone);ART.undo=ART.resized?[]:u; // old undo steps don't fit a resized canvas
   if(oldGuide){const g=ART.guide.getContext('2d');g.save();g.setTransform(1,0,0,1,0,0);g.drawImage(oldGuide,0,0,ART.guide.width,ART.guide.height);g.restore();}
   ART.task=t;}
 function artPt(e){const r=ART.cv.getBoundingClientRect();return {x:(e.clientX-r.left)*ART.w/r.width,y:(e.clientY-r.top)*ART.h/r.height};}
@@ -3295,12 +3341,14 @@ function artSeg(a,b){const c=ART.ctx,s=ART_SIZES[ART.size]*(ART.tool==='pencil'?
     else{c.strokeStyle=ART.tool==='eraser'?'#000':ART.color;c.lineWidth=s;c.lineCap='round';c.lineJoin='round';c.beginPath();c.moveTo(p.x,p.y);c.lineTo(q.x+.01,q.y);c.stroke();}}
   c.globalCompositeOperation='source-over';}
 function artDown(e){e.preventDefault();ac();try{ART.cv.setPointerCapture(e.pointerId);}catch(err){}const p=artPt(e);
+  if(ART.tool!=='eraser'&&ART.tool!=='stamp'){ART.topBefore=topColours().join();useColour(ART.color);}
   if(ART.tool==='fill'){artPush();artFill(p);if(ART.mirror)artFill({x:ART.w-p.x,y:p.y});sfx.tap();return;}
   if(ART.tool==='stamp'){artPush();const c=ART.ctx,sz=[34,60,100][ART.size];c.font=`${sz}px ${getComputedStyle(document.body).getPropertyValue('--emoji')||'sans-serif'}`;
     c.textAlign='center';c.textBaseline='middle';c.fillText(ART.stamp,p.x,p.y);if(ART.mirror)c.fillText(ART.stamp,ART.w-p.x,p.y);sfx.ding();return;}
   artPush();ART.down=true;ART.last=p;artSeg(p,p);}
 function artMove(e){if(!ART.down)return;e.preventDefault();const p=artPt(e);artSeg(ART.last,p);ART.last=p;}
-function artUp(){ART.down=false;}
+function artUp(){ART.down=false;
+  if(ART.topBefore!=null){if(topColours().join()!==ART.topBefore)artColoursRefresh();ART.topBefore=null;}} // "My colours" changed order: show it
 function artFill(p){const c=ART.ctx,W=ART.cv.width,H=ART.cv.height,x0=Math.floor(p.x*ART.dpr),y0=Math.floor(p.y*ART.dpr);
   const img=c.getImageData(0,0,W,H),d=img.data,g=ART.guide.getContext('2d').getImageData(0,0,W,H).data,i0=(y0*W+x0)*4;
   const sr=d[i0],sg=d[i0+1],sb=d[i0+2],sa=d[i0+3],[fr,fg,fb]=hx(ART.color);
@@ -3393,8 +3441,10 @@ function artCBN(){const L=mp('cbn').level,pic=rnd(CBN_PICS),k=pic.cols.length;
     <div class="cbnkey"><p>Work out each sum, then paint it with the matching colour!</p>${pic.cols.map(([n,c],i)=>`<button data-ckey="${i}" style="--c:${c}"><span style="background:${c}"></span><b>${nums[i]}</b><small>${n}</small></button>`).join('')}</div></div>`;
   artSay('Work out each sum. Then pick the colour with that answer, and tap the part of the picture.');}
 async function artGallery(){ART.view='gallery';const pics=(await artAll()).sort((a,b)=>b.date-a.date);
-  $('#artcard').innerHTML=`<div class="ahead"><button class="marrow" data-amenu aria-label="Back">◀</button><b class="atitle">🖼️ My Gallery</b><span class="mspacer"></span></div>
-    ${pics.length?`<div class="agal">${pics.map(p=>`<button data-apic="${p.id}"><img src="${p.img}" alt="${esc(p.title||'My picture')}"><small>${esc(p.title||'My picture')}</small></button>`).join('')}</div>`
+  let cols=4;try{cols=Math.min(4,Math.max(1,+(localStorage.getItem('atf-galcols')||4)||4));}catch(e){}
+  const pick=[1,2,3,4].map(n=>`<button class="${n===cols?'on':''}" data-agcols="${n}" aria-label="${n} in a row"><span class="gcico" style="--n:${n}">${'<i></i>'.repeat(n)}</span></button>`).join('');
+  $('#artcard').innerHTML=`<div class="ahead"><button class="marrow" data-amenu aria-label="Back">◀</button><b class="atitle">🖼️ My Gallery</b><div class="agcols">${pick}</div></div>
+    ${pics.length?`<div class="agal" style="--cols:${cols}">${pics.map(p=>`<button data-apic="${p.id}"><img src="${p.img}" alt="${esc(p.title||'My picture')}"><small>${esc(p.title||'My picture')}</small></button>`).join('')}</div>`
       :'<p class="recnote" style="text-align:center">No pictures yet. Draw something and tap 💾 Save!</p>'}`;
   ART.pics=pics;}
 function artViewPic(id){const p=(ART.pics||[]).find(x=>x.id===id);if(!p)return;
@@ -3489,6 +3539,9 @@ $('#artcard').addEventListener('click',async e=>{
   const sp=t.closest('[data-astamp]');if(sp){sfx.tap();ART.stamp=sp.dataset.astamp;const sc=$('#artcard .acolors').scrollTop;artRefresh();$('#artcard .acolors').scrollTop=sc;return;}
   const ss=t.closest('[data-astampset]');if(ss){sfx.tap();ART.stampSet=ss.dataset.astampset;artRefresh();
     if(ART.stampSet==='mine'){const a=$('#artcard .asets');if(a)a.scrollIntoView({block:'start'});artSay(MPROG._stickers.length?'Your stickers! Tap one, then tap the picture to stamp it.':'Win stickers in the games to stamp them here!');}return;}
+  const gc=t.closest('[data-agcols]');if(gc){sfx.tap();try{localStorage.setItem('atf-galcols',gc.dataset.agcols);}catch(err){}
+    const g=$('#artcard .agal');if(g)g.style.setProperty('--cols',gc.dataset.agcols);$('#artcard').querySelectorAll('[data-agcols]').forEach(b=>b.classList.toggle('on',b===gc));return;}
+  if(t.closest('[data-afull]')){sfx.tap();artFull(!ART.full);artRefresh();artSay(ART.full?'Big drawing space!':'Back to the normal window.');return;}
   if(t.closest('[data-aundo]')){const u=ART.undo.pop();if(u){ART.ctx.putImageData(u,0,0);sfx.tap();}return;}
   if(t.closest('[data-aclear]')){artPush();ART.ctx.clearRect(0,0,ART.w,ART.h);sfx.tap();return;}
   if(t.closest('[data-asay]')){if(ART.task)artSay(ART.task.text||'');return;}
@@ -3534,6 +3587,7 @@ function goHome(k){
   ac();if(!state.started){state.started=true;musicPlay();mapWorld=firstOpenWorld();}
   try{speechSynthesis.cancel();}catch(e){}
   for(const id of ['#homePanel','#sbPanel','#artPanel','#mathPanel','#dressPanel'])$(id).hidden=true;
+  $('#artPanel').classList.remove('full');stage.classList.remove('artfull');ART.full=false;
   if(k==='stickers'){openStickers();return;}
   lensClose();cancelIntro();clearTimeout(state.idle);clearBubbles();clearCall();state.locked=true;state.busy=false;
   chest.hidden=true;dim.hidden=true;$('#mapPanel').hidden=true;
