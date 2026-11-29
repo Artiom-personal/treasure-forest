@@ -404,6 +404,32 @@ button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
 .semoji{font-family:var(--emoji);font-size:calc(var(--u)*6);line-height:1.1;white-space:nowrap}.semoji.big{font-size:calc(var(--u)*8)}
 .sq{font:700 calc(var(--u)*3.2)/1.25 var(--display);max-width:calc(var(--u)*40);text-align:left;text-wrap:balance}
 .mbtn.t-sci{background:linear-gradient(#ff9f5a,#e07a2e);font-size:calc(var(--u)*2.5);min-width:calc(var(--u)*14);padding:0 .7em}
+.big.geo{background:#1f9fb0;box-shadow:0 .18em 0 #13707d}
+.mbtn.t-geo{background:linear-gradient(#5fd3e0,#1f9fb0);font-size:calc(var(--u)*2.5);min-width:calc(var(--u)*13);padding:0 .7em}
+.mbtn.t-geo small{display:block;font-size:.6em;opacity:.9}
+/* compass map: Amelia in the middle, four things around her, N/E/S/W round the edge */
+.cmap{display:grid;grid-template-columns:auto auto auto;grid-template-areas:". n ." "w g e" ". s .";align-items:center;justify-items:center;gap:calc(var(--u)*.3);
+  font:700 calc(var(--u)*2)/1 var(--display);color:#13707d}
+.cmap .cn{grid-area:n}.cmap .cs{grid-area:s}.cmap .ce{grid-area:e}.cmap .cw{grid-area:w}
+.cgrid{grid-area:g;display:grid;grid-template-columns:repeat(3,calc(var(--u)*5.2));grid-template-rows:repeat(3,calc(var(--u)*5.2));gap:calc(var(--u)*.3);
+  background:#dff3c8;border:calc(var(--u)*.3) solid #9cc97a;border-radius:calc(var(--u)*1);padding:calc(var(--u)*.4)}
+.cgrid i{font-style:normal;display:grid;place-items:center;font-family:var(--emoji);font-size:calc(var(--u)*3.8);line-height:1}
+/* Map Explorer: tap regions on a drawn map */
+.tapwrap{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*2)}
+.tmap{height:calc(var(--u)*27);width:auto;display:block;filter:drop-shadow(0 calc(var(--u)*.3) 0 rgba(0,0,0,.15))}
+.tmap.uk{height:calc(var(--u)*30)}
+.mq.tapq+.mans:empty{display:none}
+.tapwrap .sq{max-width:calc(var(--u)*20)}
+.mreg{cursor:pointer;translate:none!important;animation:none!important;transition:opacity .2s}
+.mreg path,.mreg circle,.mreg ellipse,.mreg rect{stroke:#fff;stroke-width:1.6;transition:fill .2s}
+.mreg:active path{filter:brightness(1.1)}
+.mreg .ocean>*{fill:rgba(255,255,255,.22);stroke:#fff;stroke-width:1.4;stroke-dasharray:4 3}
+.mreg .city{fill:#fff;stroke:var(--berry);stroke-width:2.5}
+.mreg.right path,.mreg.right .ocean>*,.mreg.right .city{fill:#5aa846!important;stroke:#fff}
+.mreg.wrong{opacity:.3}
+.mland{stroke:#fff;stroke-width:1.2;opacity:.9}
+.mlabel{font:700 9px/1 var(--body);fill:#5a6b7a}
+.cgrid .cme{background:#fff;border-radius:50%;width:calc(var(--u)*4.8);height:calc(var(--u)*4.8);display:grid;place-items:center;box-shadow:0 0 0 calc(var(--u)*.3) var(--berry)}
 .marrow.swap{background:#fff;border:calc(var(--u)*.3) solid #e8dcc6;box-shadow:none;font-family:var(--emoji);font-size:calc(var(--u)*2.8)}
 .mq.eng{font-size:calc(var(--u)*3.6)}
 .mq.eng .qsmall{font-size:calc(var(--u)*2.6)}
@@ -2032,13 +2058,14 @@ function showStart(){
   card.innerHTML=`<h1><em>Amelia's</em>Adventures</h1>
   <p>${PARENT.hunt?'Help Amelia, Mum and Dad find the hidden treasure in the Treasure Forest!':'Play, learn, draw and collect stickers with Amelia, Mum and Dad!'}</p>
   <div class="family">${mini('dad','wave','Reaches high and lifts rocks')}${mini('mum','','Checks the water with her net')}${mini('amelia','hop','Fits in tiny places')}</div>
-  <div class="startbtns">${PARENT.hunt?'<button class="big" id="play">Play</button>':''}${PARENT.dress?'<button class="big dress" id="dressgo">👗 Dress up</button>':''}<button class="big stick" data-sbook>📒 Stickers</button></div>
-  <div class="startbtns learn"><span>Learn:</span><button class="big math" id="mathgo">🧮 Maths</button><button class="big eng" id="enggo">📚 English</button><button class="big sci" id="scigo">🔬 Science</button><button class="big art" id="artgo">🎨 Art</button></div>`;
+  <div class="startbtns">${PARENT.hunt?'<button class="big" id="play">Play</button>':''}${PARENT.dress?'<button class="big dress" id="dressgo">👗 Dress up</button>':''}<button class="big stick" data-sbook>📒 Stickers</button><button class="big art" id="artgo">🎨 Art</button></div>
+  <div class="startbtns learn"><span>Learn:</span><button class="big math" id="mathgo">🧮 Maths</button><button class="big eng" id="enggo">📚 English</button><button class="big sci" id="scigo">🔬 Science</button><button class="big geo" id="geogo">🌍 Geography</button></div>`;
   panel.hidden=false;
   if($('#play'))$('#play').onclick=()=>{ac();sfx.found();state.started=true;musicPlay();showMap(firstOpenWorld());};
   $('#mathgo').onclick=()=>{ac();sfx.found();state.started=true;musicPlay();mapWorld=firstOpenWorld();openMaths('maths');};
   $('#enggo').onclick=()=>{ac();sfx.found();state.started=true;musicPlay();mapWorld=firstOpenWorld();openMaths('english');};
   $('#scigo').onclick=()=>{ac();sfx.found();state.started=true;musicPlay();mapWorld=firstOpenWorld();openMaths('science');};
+  $('#geogo').onclick=()=>{ac();sfx.found();state.started=true;musicPlay();mapWorld=firstOpenWorld();openMaths('geography');};
   $('#artgo').onclick=()=>{ac();sfx.found();state.started=true;musicPlay();mapWorld=firstOpenWorld();openArt('start');};
   if($('#dressgo'))$('#dressgo').onclick=()=>{ac();sfx.found();if(!state.started){state.started=true;musicPlay();}openDress('start');};
 }
@@ -2543,7 +2570,11 @@ const SB={
   ['🦇','A bat can fly, but it is a…','mammal',['bird','reptile'],3,'Bats have fur and feed babies milk, so they are mammals.'],['🐧','A penguin can\'t fly, but it is a…','bird',['fish','mammal'],3,'Penguins have feathers, so they are birds.'],
   ['🐬','A dolphin lives in the sea, but it is a…','mammal',['fish','reptile'],3,'Dolphins breathe air and feed babies milk.'],['🐊','A crocodile is a…','reptile',['amphibian','fish'],3,'Crocodiles have dry, scaly skin.']]
 };
-function bankQ(L,bank){const pool=bank.filter(x=>x[4]<=L),top=pool.filter(x=>x[4]>=L-1),[e,q,a,w,,h]=rnd(top.length?top:pool.length?pool:bank);
+/* pick a question not already asked in this round (MS.seen is cleared when a game starts) */
+function freshPick(list,key){const seen=MS.seen||(MS.seen=[]),fresh=list.filter(x=>!seen.includes(key(x))),x=rnd(fresh.length?fresh:list);seen.push(key(x));return x;}
+function bankQ(L,bank){const pool=bank.filter(x=>x[4]<=L),top=pool.filter(x=>x[4]>=L-1),list=top.length?top:pool.length?pool:bank;
+  const unseen=l=>l.some(x=>!(MS.seen||[]).includes(x[1])),use=unseen(list)?list:unseen(pool)?pool:list; // her level first, then easier ones not yet asked
+  const [e,q,a,w,,h]=freshPick(use,x=>x[1]);
   return {cls:'eng sciq',show:`<div class="sci"><span class="semoji">${e}</span><div class="sq">${esc(q)}</div></div>`,say:q,ans:a,opts:shuffle([a,...w]),hint:`<p class="hsmall">${esc(h)}</p>`,hintSay:h};}
 const SGAMES={
  alive:{name:'Alive or Not?',icon:'🌱',topic:'Living, dead and never alive',who:'amelia',theme:'sprout',btn:'sci',
@@ -2569,8 +2600,182 @@ Object.assign(START_LEVEL,{alive:1,habitat:1,food:1,plants:1,life:1,healthy:1,ma
 const SSTRIPS={sprout:['linear-gradient(#e3f7d6,#bfe8a8)','🌱🌱🌱🌱🌱🌱🌱🌱'],home:['linear-gradient(#fff3d6,#ffd98a)','🏠🌳🏜️🌊❄️🌴🪵🌾'],chain:['linear-gradient(#e6f4ff,#c4e4ff)','🌿🐛🐦🦊🌾🐭🦉🐌'],
   flower:['linear-gradient(#e3f7d6,#bfe8a8)','🌱🌿🌷🌸🌻🌼🌹🪴'],egg:['linear-gradient(#fff6c8,#ffe27a)','🥚🐣🐥🐔🐛🦋🐸🐶'],apple:['linear-gradient(#ffe3ec,#ffd0e0)','🍎🥕🥦🍌💧🧼🏃😴'],
   brick:['linear-gradient(#efe6ff,#d6c4ff)','🧱🪵🔩🪟🧦📄🥤🧽'],season:['linear-gradient(#e6f4ff,#c4e4ff)','🌸☀️🍂❄️🌸☀️🍂❄️'],paw:['linear-gradient(#fff3d6,#ffd98a)','🐶🐦🐟🐍🐸🐬🦇🐧']};
-const SUBJECTS={maths:['🧮','Maths',()=>MGAMES],english:['📚','English',()=>EGAMES],science:['🔬','Science',()=>SGAMES]};
-const GAME=id=>MGAMES[id]||EGAMES[id]||SGAMES[id];
+/* =====================================================================
+   GEOGRAPHY ADVENTURES: Year 2 (UK National Curriculum, KS1 geography)
+   UK countries, capitals and seas; continents and oceans; compass directions;
+   physical and human features; hot and cold places; maps, keys and globes.
+   Banks use the science format: [picture, question, answer, wrong answers, level, hint]
+   ===================================================================== */
+const GB={
+ uk:[['🇬🇧','How many countries are in the United Kingdom?','4',['2','10'],1,'England, Scotland, Wales and Northern Ireland.'],
+  ['🏰','What is the capital city of England?','London',['Cardiff','Belfast'],1,'London is the capital of England, and of the whole UK.'],
+  ['🐉','Which country has a red dragon on its flag?','Wales',['England','Scotland'],1,'The Welsh flag has a red dragon on green and white.'],
+  ['🌊','What is all around the UK?','the sea',['a desert','a jungle'],1,'The UK is made of islands, so the sea is all around it.'],
+  ['👑','Who lives in Buckingham Palace in London?','the King',['a dragon','a pirate'],1,'Buckingham Palace is the King\'s home in London.'],
+  ['🏰','What is the capital city of Scotland?','Edinburgh',['London','Cardiff'],2,'Edinburgh has a big castle on a hill.'],
+  ['🐉','What is the capital city of Wales?','Cardiff',['Belfast','Edinburgh'],2,'Cardiff is the capital of Wales.'],
+  ['🚢','What is the capital city of Northern Ireland?','Belfast',['Cardiff','London'],2,'Belfast is the capital of Northern Ireland. The Titanic was built there!'],
+  ['🕰️','Big Ben is a famous clock in which city?','London',['Edinburgh','Belfast'],2,'Big Ben is next to the Houses of Parliament in London.'],
+  ['🇬🇧','What is the flag of the United Kingdom called?','the Union Jack',['the Red Dragon','the Big Ben'],2,'The Union Jack mixes the crosses of England, Scotland and Ireland.'],
+  ['⛰️','Ben Nevis is the highest mountain in the UK. Which country is it in?','Scotland',['England','Wales'],3,'Ben Nevis is in the Scottish Highlands.'],
+  ['🌊','Which sea is to the east of England?','the North Sea',['the Irish Sea','the Red Sea'],3,'The North Sea is between the UK and countries like Norway.'],
+  ['🌊','Which sea is between Great Britain and Ireland?','the Irish Sea',['the North Sea','the Dead Sea'],3,'The Irish Sea is between Great Britain and the island of Ireland.'],
+  ['⛴️','Which narrow sea is between England and France?','the English Channel',['the North Sea','the Irish Sea'],3,'The English Channel. A train tunnel goes under it!'],
+  ['🌊','Which big ocean is to the west of the UK?','the Atlantic Ocean',['the Indian Ocean','the Pacific Ocean'],3,'The Atlantic Ocean is to the west, between the UK and America.'],
+  ['👥','Which country in the UK has the most people?','England',['Wales','Northern Ireland'],3,'England is the biggest country in the UK and has the most people.']],
+ world:[['🌍','How many continents are there?','7',['3','20'],1,'Africa, Antarctica, Asia, Australia, Europe, North America and South America.'],
+  ['🌊','How many oceans are there?','5',['2','10'],1,'Pacific, Atlantic, Indian, Arctic and Southern.'],
+  ['🇬🇧','Which continent is the UK in?','Europe',['Africa','Asia'],1,'The UK is part of Europe.'],
+  ['🐧','Which icy continent is at the South Pole?','Antarctica',['Africa','Europe'],1,'Antarctica is the coldest continent. Penguins live there.'],
+  ['🦘','Kangaroos live wild on which continent?','Australia',['Europe','Antarctica'],1,'Kangaroos hop around in Australia.'],
+  ['🦁','Most wild lions live on which continent?','Africa',['Europe','Antarctica'],1,'Lions live on the grasslands of Africa.'],
+  ['🐼','Giant pandas live in China. Which continent is China in?','Asia',['Europe','Australia'],2,'China is in Asia.'],
+  ['🗽','The USA is on which continent?','North America',['South America','Africa'],2,'The USA and Canada are in North America.'],
+  ['🦜','The Amazon rainforest is on which continent?','South America',['Europe','Antarctica'],2,'The Amazon rainforest is in South America.'],
+  ['🐫','The Sahara is a huge desert on which continent?','Africa',['Europe','Antarctica'],2,'The Sahara is in the north of Africa.'],
+  ['🌏','Which is the biggest continent?','Asia',['Europe','Australia'],2,'Asia is the biggest continent, and it has the most people.'],
+  ['🗼','France is on which continent?','Europe',['Asia','South America'],2,'France is our neighbour in Europe.'],
+  ['🌊','Which is the biggest ocean?','the Pacific Ocean',['the Arctic Ocean','the Indian Ocean'],2,'The Pacific Ocean is the biggest and deepest ocean.'],
+  ['🌊','Which ocean is between Europe and North America?','the Atlantic Ocean',['the Pacific Ocean','the Indian Ocean'],3,'You cross the Atlantic Ocean to fly from the UK to America.'],
+  ['🧊','Which ocean is around the North Pole?','the Arctic Ocean',['the Indian Ocean','the Southern Ocean'],3,'The Arctic Ocean is at the top of the world. It is often frozen.'],
+  ['🐋','Which ocean is all around Antarctica?','the Southern Ocean',['the Arctic Ocean','the Atlantic Ocean'],3,'The Southern Ocean goes all the way around Antarctica.'],
+  ['🐘','Which ocean is named after a country?','the Indian Ocean',['the Pacific Ocean','the Arctic Ocean'],3,'The Indian Ocean is named after India.'],
+  ['🗺️','Which is the smallest continent?','Australia',['Asia','Africa'],3,'Australia is the smallest continent. Sometimes it is called Oceania.']],
+ vocab:[['⛰️','A very high hill is called a…','mountain',['valley','beach'],1,'Mountains are very high hills, often with snow on top.'],
+  ['🏞️','Water that flows along to the sea is a…','river',['mountain','road'],1,'Rivers flow downhill to the sea.'],
+  ['🏝️','Land with water all around it is an…','island',['ocean','valley'],1,'The UK is made of islands!'],
+  ['🏖️','Sandy land next to the sea is a…','beach',['forest','city'],1,'Beaches are by the sea.'],
+  ['🌳','Lots of trees growing together make a…','forest',['desert','harbour'],1,'A forest is a big area full of trees.'],
+  ['⚓','A safe place by the sea where boats stop is a…','harbour',['cliff','hill'],2,'Boats stop in a harbour or port.'],
+  ['🏙️','A very big town is called a…','city',['village','farm'],2,'Cities are big, with lots of buildings and people.'],
+  ['🏡','A small group of houses in the countryside is a…','village',['city','ocean'],2,'A village is smaller than a town.'],
+  ['🪨','A steep wall of rock by the sea is a…','cliff',['valley','beach'],2,'The White Cliffs of Dover are famous cliffs.'],
+  ['🌄','The low land between hills or mountains is a…','valley',['cliff','island'],3,'A valley is the low land between hills. Rivers often flow through valleys.'],
+  ['💧','A big area of water with land all around it is a…','lake',['river','sea'],3,'A lake has land all around it.']],
+ hotcold:[['❄️','Where is it freezing cold all year?','near the North and South Poles',['near the equator','in the desert'],1,'The poles are at the top and bottom of the Earth. They are icy all year.'],
+  ['☀️','The equator is a line around the middle of the Earth. Is it hot or cold there?','hot',['freezing','snowy'],1,'It is hot near the equator all year round.'],
+  ['🧥','What should you wear in a very cold place?','a thick coat',['a swimsuit','sandals'],1,'Thick, warm clothes keep you warm in the cold.'],
+  ['🕶️','What should you take to a hot, sunny place?','sun cream and a hat',['a woolly scarf','a sledge'],1,'Sun cream and a hat protect you from the hot sun.'],
+  ['🌍','Which place is colder?','the North Pole',['the equator','a desert'],1,'The North Pole is icy and freezing.'],
+  ['🐻‍❄️','Polar bears live near the…','North Pole',['equator','South Pole'],2,'Polar bears live in the Arctic, near the North Pole. Penguins live in the south!'],
+  ['🐧','Emperor penguins live near the…','South Pole',['North Pole','equator'],2,'Emperor penguins live in Antarctica, near the South Pole.'],
+  ['🌵','A desert is usually very…','dry',['wet','muddy'],2,'Deserts get very little rain.'],
+  ['🌴','Rainforests near the equator are hot and…','wet',['icy','dry'],2,'It rains nearly every day in a rainforest.'],
+  ['🐫','Which animal is made for a hot desert?','a camel',['a polar bear','a penguin'],2,'Camels can go a long time without water.'],
+  ['🇬🇧','The weather in the UK is usually…','not too hot and not too cold',['always freezing','always very hot'],2,'The UK has warm summers, cool winters and plenty of rain!'],
+  ['🧭','Where is the UK?','between the equator and the North Pole',['on the equator','at the South Pole'],3,'The UK is in the north, between the hot equator and the icy North Pole.'],
+  ['🌡️','The nearer you are to the equator, the… it usually is.','hotter',['colder','snowier'],3,'Places near the equator get the strongest sunshine.'],
+  ['🏔️','High up on a mountain, it is usually…','colder',['hotter','sandier'],3,'The higher you go, the colder it gets. That is why mountain tops have snow.'],
+  ['🌞','Why is it hot at the equator?','the Sun shines most strongly there',['it is near the Moon','there are lots of volcanoes'],3,'At the equator the Sun is high in the sky, so it is strong and hot.']],
+ maps:[['🗺️','A map shows a place from…','above',['underneath','inside a box'],1,'Maps show places as a bird would see them, from above.'],
+  ['🟦','On a map, blue usually shows…','water',['roads','forests'],1,'Blue means water, like seas, lakes and rivers.'],
+  ['🟩','On a map, green usually shows…','parks and fields',['the sea','buildings'],1,'Green means grass, parks, fields and woods.'],
+  ['🧭','Which tool shows you which way is north?','a compass',['a thermometer','a clock'],1,'A compass needle always points north.'],
+  ['🌐','A model of the Earth shaped like a ball is a…','globe',['map','compass'],1,'A globe is round, like the real Earth.'],
+  ['🔑','The box that tells you what the map symbols mean is the…','key',['title','compass'],2,'The key explains every symbol on the map.'],
+  ['✈️','A photo taken from high up in a plane is an…','aerial photo',['selfie','x-ray'],2,'Aerial photos are taken from high in the sky.'],
+  ['🦅','Looking down from high above is called a…',"bird's-eye view",["worm's-eye view",'side view'],2,'Birds see everything from above, just like a map.'],
+  ['🅿️','On a map, the letter P in a blue box usually means…','a car park',['a playground','a pond'],2,'P is for parking.'],
+  ['📍','Small pictures on a map that stand for real things are…','symbols',['songs','stickers'],2,'Symbols are little pictures that show where things are.'],
+  ['🧭','On a compass, which direction is opposite north?','south',['east','west'],3,'North and south are opposites. East and west are opposites.'],
+  ['🗺️','Which direction is usually at the top of a map?','north',['south','west'],3,'Most maps have north at the top.'],
+  ['🧭','On a compass, which direction is opposite east?','west',['north','south'],3,'East and west are opposites.'],
+  ['🗺️','A street map helps you…','find your way around a town',['tell the time','see the weather'],3,'Street maps show roads and buildings so you don\'t get lost.']]
+};
+const FEAT=[['⛰️','a mountain','physical',1],['🏖️','a beach','physical',1],['🌊','the sea','physical',1],['🌳','a forest','physical',1],
+  ['🏠','a house','human',1],['🏫','a school','human',1],['🏪','a shop','human',1],['🏭','a factory','human',1],
+  ['🌋','a volcano','physical',2],['🏝️','an island','physical',2],['🌵','a desert','physical',2],['🏞️','a river valley','physical',2],['🪨','a cliff','physical',2],
+  ['🌉','a bridge','human',2],['🚜','a farm','human',2],['🏰','a castle','human',2],['⚓','a harbour','human',2],['🏥','a hospital','human',2],['🚉','a train station','human',2]];
+const CMAP_ITEMS=[['🏰','castle'],['🌳','tree'],['🏠','house'],['⛲','fountain'],['🐄','cow'],['🏫','school'],['🌊','sea'],['⛪','church'],['🏪','shop'],['🌻','sunflower'],['🐴','horse'],['🚂','train']];
+const CDIR=['north','east','south','west'],CPOS={north:2,west:4,east:6,south:8};
+const GEO_HINT='<p class="hsmall">North is at the top ⬆️, south at the bottom ⬇️,<br>east to the right ➡️, west to the left ⬅️.<br><b>N</b>ever <b>E</b>at <b>S</b>oggy <b>W</b>affles, going round clockwise!</p>';
+/* ---- Map Explorer: simple drawn maps where she taps the right place ----
+   Each region is an answer target (class mbtn, so the usual answer code marks it right or wrong). */
+const WMAP={ // world, roughly as on a classroom map (viewBox 0 0 360 190)
+ land:[['North America','#f6b26b','M30 30 L70 18 L120 20 L128 38 L112 52 L98 62 L92 78 L80 88 L70 78 L52 60 L36 52 Z M130 12 L150 10 L152 26 L138 32 Z','at the top on the left'],
+  ['South America','#93c47d','M88 92 L110 90 L128 104 L124 124 L110 146 L100 162 L96 140 L88 118 Z','below North America, on the left'],
+  ['Europe','#8e7cc3','M166 30 L196 22 L206 34 L200 48 L186 54 L172 52 L166 42 Z M154 34 L161 29 L163 42 L156 45 Z','at the top in the middle. The UK is the little island on its left!'],
+  ['Africa','#ffd966','M168 62 L196 58 L214 70 L222 86 L210 104 L204 128 L192 140 L184 124 L178 100 L164 86 Z','in the middle, just below Europe'],
+  ['Asia','#e06666','M206 22 L260 12 L320 18 L340 32 L330 52 L310 62 L296 80 L276 84 L262 74 L246 88 L232 72 L214 62 L206 48 Z','the biggest one, at the top on the right'],
+  ['Australia','#f9a8d4','M286 116 L312 108 L330 118 L328 138 L304 142 L288 134 Z','at the bottom on the right'],
+  ['Antarctica','#ffffff','M20 172 L80 166 L160 170 L240 166 L340 172 L330 187 L30 187 Z','the icy one right at the bottom']],
+ sea:[['Pacific Ocean','<ellipse cx="44" cy="118" rx="30" ry="34"/><ellipse cx="346" cy="88" rx="13" ry="26"/>','the biggest ocean, on both edges of the map'],
+  ['Atlantic Ocean','<ellipse cx="146" cy="82" rx="13" ry="44"/>','between the Americas and Europe and Africa'],
+  ['Indian Ocean','<ellipse cx="250" cy="118" rx="28" ry="18"/>','below Asia, between Africa and Australia'],
+  ['Arctic Ocean','<rect x="60" y="0" width="240" height="9" rx="4"/>','right at the top, around the North Pole'],
+  ['Southern Ocean','<ellipse cx="220" cy="158" rx="70" ry="6"/>','around Antarctica, near the bottom']]};
+const UMAP={ // the UK (viewBox 0 0 200 260)
+ land:[['Scotland','#8e7cc3','M78 20 L100 12 L122 22 L118 44 L130 60 L120 84 L104 98 L84 100 L74 84 L82 66 L68 52 L72 34 Z','at the top'],
+  ['England','#e06666','M84 100 L104 98 L120 110 L130 140 L150 160 L162 190 L152 214 L120 222 L90 226 L50 238 L72 214 L96 204 L98 186 L92 170 L96 150 L88 128 Z','the biggest part, at the bottom'],
+  ['Wales','#93c47d','M96 150 L92 170 L98 186 L96 204 L72 206 L66 190 L78 178 L70 164 Z','on the left of England'],
+  ['Northern Ireland','#f6b26b','M20 96 L44 88 L56 98 L52 116 L32 120 L18 110 Z','across the sea on the left, at the top of the island of Ireland']],
+ ireland:'M18 112 L32 120 L52 116 L60 130 L56 170 L30 184 L10 168 L6 130 Z',
+ city:[['London',140,196,'England'],['Edinburgh',104,76,'Scotland'],['Cardiff',84,195,'Wales'],['Belfast',46,104,'Northern Ireland']],
+ sea:[['North Sea','<ellipse cx="166" cy="98" rx="26" ry="42"/>','on the right, to the east'],
+  ['Irish Sea','<ellipse cx="64" cy="142" rx="10" ry="18"/>','between Great Britain and Ireland'],
+  ['English Channel','<ellipse cx="112" cy="243" rx="42" ry="9"/>','at the bottom, between England and France'],
+  ['Atlantic Ocean','<ellipse cx="30" cy="48" rx="24" ry="34"/>','the big ocean on the left, to the west']]};
+function tapMapQ(L){
+  const kinds=['continent','country'];if(L>=2)kinds.push('ocean');if(L>=3)kinds.push('capital');if(L>=4)kinds.push('sea');
+  // take turns: the kind of map question used least so far this round
+  const seen=MS.seen||(MS.seen=[]),cnt=k=>seen.filter(s=>s==='kind:'+k).length,least=Math.min(...kinds.map(cnt)),kind=rnd(kinds.filter(k=>cnt(k)===least));seen.push('kind:'+kind);
+  const reg=(v,inner)=>`<g class="mbtn mreg" data-v="${esc(v)}">${inner}</g>`;
+  let svg,ask,name,where;
+  if(kind==='continent'||kind==='ocean'){
+    const list=kind==='continent'?WMAP.land:WMAP.sea,t=freshPick(list,x=>x[0]);name=t[0];where=t[kind==='continent'?3:2];
+    svg=`<svg viewBox="0 0 360 190" class="tmap"><rect width="360" height="190" rx="10" fill="#8fd0ef"/>`+
+      (kind==='ocean'?WMAP.sea.map(([n,s])=>reg(n,`<g class="ocean">${s}</g>`)).join(''):'')+
+      WMAP.land.map(([n,c,d])=>kind==='continent'?reg(n,`<path d="${d}" fill="${c}"/>`):`<path d="${d}" fill="${c}" class="mland"/>`).join('')+`</svg>`;
+    ask=kind==='continent'?`Tap the continent <b>${name}</b>.`:`Tap the <b>${name}</b>.`;
+  }else{
+    let parts='';
+    if(kind==='country'){const t=freshPick(UMAP.land,x=>x[0]);name=t[0];where=t[3];parts=UMAP.land.map(([n,c,d])=>reg(n,`<path d="${d}" fill="${c}"/>`)).join('');ask=`Tap <b>${name}</b>.`;}
+    else{parts=UMAP.land.map(([n,c,d])=>`<path d="${d}" fill="${c}" class="mland"/>`).join('');
+      if(kind==='capital'){const t=freshPick(UMAP.city,x=>x[0]);name=t[0];where=`the capital of ${t[3]}`;
+        parts+=UMAP.city.map(([n,x,y])=>reg(n,`<circle cx="${x}" cy="${y}" r="9" class="city"/><circle cx="${x}" cy="${y}" r="3.5" fill="#2b2220"/>`)).join('');ask=`Tap the city <b>${name}</b>.`;}
+      else{const t=freshPick(UMAP.sea,x=>x[0]);name=t[0];where=t[2];parts=UMAP.sea.map(([n,s])=>reg(n,`<g class="ocean">${s}</g>`)).join('')+parts;ask=`Tap the <b>${name}</b>.`;}}
+    svg=`<svg viewBox="0 0 200 260" class="tmap uk"><rect width="200" height="260" rx="10" fill="#8fd0ef"/><path d="${UMAP.ireland}" fill="#d9d4cc" class="mland"/><text x="14" y="156" class="mlabel">Ireland</text><text x="150" y="250" class="mlabel">France →</text>${parts}</svg>`;
+  }
+  const plain=ask.replace(/<[^>]+>/g,'');
+  return {cls:'tapq',show:`<div class="tapwrap">${svg}<div class="sq">${ask}</div></div>`,say:plain,ans:name,opts:[],
+    hint:`<p class="hsmall">${esc(name)} is ${esc(where)}.</p>`,hintSay:`${name} is ${where}.`};}
+const GGAMES={
+ tapmap:{name:'Map Explorer',icon:'📍',topic:'Tap the place on the map',who:'mum',theme:'tapmap',btn:'geo',intro:"Let's look at real maps! Tap the right place.",make(L){return tapMapQ(L);}},
+ uk:{name:'UK Explorer',icon:'🏰',topic:'Countries, capitals and seas of the UK',who:'dad',theme:'ukmap',btn:'geo',intro:"Let's explore the United Kingdom!",make(L){return bankQ(L,GB.uk);}},
+ world:{name:'Around the World',icon:'🌍',topic:'The 7 continents and 5 oceans',who:'mum',theme:'globe',btn:'geo',intro:"Let's travel around the world!",make(L){return bankQ(L,GB.world);}},
+ compass:{name:'Compass Quest',icon:'🧭',topic:'North, south, east and west',who:'amelia',theme:'compass',btn:'geo',
+  intro:"Let's use the compass! North is at the top.",
+  make(L){const its=shuffle(CMAP_ITEMS.slice()).slice(0,4),at={};CDIR.forEach((d,i)=>at[d]=its[i]);
+    const cells=Array.from({length:9},(_,i)=>i===5-1?'<span class="cme">👧</span>':'');
+    CDIR.forEach(d=>cells[CPOS[d]-1]=`<span>${at[d][0]}</span>`);
+    const grid=`<div class="cmap"><b class="cn">N</b><b class="cw">W</b><div class="cgrid">${cells.map(c=>`<i>${c}</i>`).join('')}</div><b class="ce">E</b><b class="cs">S</b></div>`;
+    const arrows={north:'⬆️ North',east:'➡️ East',south:'⬇️ South',west:'⬅️ West'},words={north:'North',east:'East',south:'South',west:'West'};
+    if(L>=3&&Math.random()<.5){const d=rnd(CDIR),[e,nm]=at[d],labels={};its.forEach(([x,n])=>labels[x]=`${x}<small>${n}</small>`);
+      return {cls:'eng sciq',show:`<div class="sci">${grid}<div class="sq">Amelia walks <b>${d}</b>. What will she find?</div></div>`,say:`Amelia walks ${d}. What will she find?`,ans:e,opts:shuffle(its.map(x=>x[0])),labels,
+        hint:GEO_HINT,hintSay:`${d==='north'?'North is up':d==='south'?'South is down':d==='east'?'East is to the right':'West is to the left'}. Look ${d==='north'?'above':d==='south'?'below':d==='east'?'to the right of':'to the left of'} Amelia.`};}
+    const d=rnd(CDIR),[e,nm]=at[d];
+    return {cls:'eng sciq',show:`<div class="sci">${grid}<div class="sq">Which way is the ${e} ${nm} from Amelia?</div></div>`,say:`Which way is the ${nm} from Amelia?`,ans:d,opts:CDIR.slice(),labels:L<=2?arrows:words,
+      hint:GEO_HINT,hintSay:'North is at the top, south at the bottom, east to the right and west to the left.'};}},
+ land:{name:'Land and Places',icon:'🏞️',topic:'Physical and human features',who:'dad',theme:'land',btn:'geo',
+  intro:"Was it made by nature, or made by people? Let's find out!",
+  make(L){if(L>=3&&Math.random()<.45)return bankQ(L-2,GB.vocab);
+    const pool=FEAT.filter(x=>x[3]<=Math.max(1,L)),top=L>=2?FEAT.filter(x=>x[3]===2):pool,[e,nm,a]=rnd(Math.random()<.6?top:pool);
+    return {cls:'eng sciq',show:`<div class="sci"><span class="semoji big">${e}</span><div class="sq">Is ${esc(nm)} a physical or a human feature?</div></div>`,say:`Is ${nm} a physical feature, made by nature, or a human feature, made by people?`,ans:a,opts:['physical','human'],
+      labels:{physical:'🌋 Physical<small>made by nature</small>',human:'🏘️ Human<small>made by people</small>'},
+      hint:'<p class="hsmall">🌋 <b>Physical</b> features are made by nature: mountains, rivers, beaches, seas.<br>🏘️ <b>Human</b> features are made by people: houses, roads, shops, farms.</p>',
+      hintSay:`Did people build ${nm}, or did nature make it?`};}},
+ hotcold:{name:'Hot and Cold Places',icon:'🌡️',topic:'The equator, the poles and weather',who:'mum',theme:'hotcold',btn:'geo',intro:"Brrr or phew? Let's visit hot and cold places!",make(L){return bankQ(L,GB.hotcold);}},
+ maps:{name:'Map Reader',icon:'🗺️',topic:'Maps, keys, symbols and globes',who:'amelia',theme:'maps',btn:'geo',intro:"Let's be map readers, like real explorers!",make(L){return bankQ(L,GB.maps);}},
+ gmixed:{name:'Mixed Challenge',icon:'🌟',topic:'A bit of everything',who:'dad',theme:'mixed',btn:'geo',intro:"A geography mixed challenge! You can do it!",
+  make(){const ids=Object.keys(GGAMES).filter(k=>k!=='gmixed'),id=rnd(ids);return GGAMES[id].make(mp(id).level);}}
+};
+Object.assign(START_LEVEL,{tapmap:1,uk:1,world:1,compass:1,land:1,hotcold:1,maps:1,gmixed:1});
+Object.assign(SSTRIPS,{tapmap:['linear-gradient(#e6f4ff,#c4e4ff)','📍🌍🏰🌊📍🌎🐉🌊'],ukmap:['linear-gradient(#e6f4ff,#c4e4ff)','🏰👑🐉🦁🌹🌊🚌💂'],globe:['linear-gradient(#e6f4ff,#c4e4ff)','🌍🌎🌏🌊🐧🦘🦁🐼'],
+  compass:['linear-gradient(#e3f7d6,#bfe8a8)','🧭🏰🌳🏠🐄🏫🌊🧭'],land:['linear-gradient(#e3f7d6,#bfe8a8)','🌋🌳🏠🏫🌉🏭🌲🏡'],
+  hotcold:['linear-gradient(#fff3d6,#cfe9ff)','🌞🌴🐫🌵🐧🧊⛄🧤'],maps:['linear-gradient(#fff6d6,#ffe9a8)','🧭🌐🔑🏫⛪🚂🦅🌍']});
+const SUBJECTS={maths:['🧮','Maths',()=>MGAMES],english:['📚','English',()=>EGAMES],science:['🔬','Science',()=>SGAMES],geography:['🌍','Geography',()=>GGAMES]};
+const GAME=id=>MGAMES[id]||EGAMES[id]||SGAMES[id]||GGAMES[id];
+const subjOf=id=>EGAMES[id]?'english':SGAMES[id]?'science':GGAMES[id]?'geography':'maths';
 const STRIPS={block:['linear-gradient(#d8f0ff,#a8d8ff)','🧱🧱🧱🧱🧱🧱🧱🧱'],coin:['linear-gradient(#fff3d6,#ffd98a)','🍎🍌🥕🧀🍞🥛🍓🥚'],clock:['linear-gradient(#ffe3ec,#ffd0e0)','🌅🥣🎒🏫🍎⚽🛁🌙'],
   slice:['linear-gradient(#e3f7d6,#bfe8a8)','🧺🍓🥪🧃🍰🍇🧁🍌'],gem:['linear-gradient(#efe6ff,#d6c4ff)','🔷🔶🟣🟢🔺⭐💗🟦'],mixed:['linear-gradient(#fff6c8,#ffe27a)','🌟🌟🌟🌟🌟🌟🌟🌟']};
 /* sticker book: 8 themed pages of 12 (the first 24 stickers are spread through them, so nothing she has is lost) */
@@ -2634,7 +2839,7 @@ function renderHub(subject){
     <div class="mgrid">${tiles}</div>`;
 }
 function startMaths(id){
-  const g=GAME(id);MS.subject=EGAMES[id]?'english':SGAMES[id]?'science':'maths';Object.assign(MS,{id,g,n:0,first:0,tries:0,level:mp(id).level,q:null,lock:false});
+  const g=GAME(id);MS.subject=subjOf(id);Object.assign(MS,{id,g,seen:[],n:0,first:0,tries:0,level:mp(id).level,q:null,lock:false});
   renderGame();mSay(g.who,g.intro);setTimeout(nextQ,1200);
 }
 function mSay(who,text,bub,clip){const b=$('#mathcard .mbub');if(b){b.textContent=bub||text;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');}
@@ -2711,7 +2916,7 @@ $('#mathcard').addEventListener('click',e=>{
 function reportText(){
   const d=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
   let t=`📝 Amelia's learning report, ${d}\n`;const played=[];
-  for(const [title,SET] of [['🧮 MATHS',MGAMES],['📚 ENGLISH',EGAMES],['🔬 SCIENCE',SGAMES]]){t+=`\n${title}`;
+  for(const [title,SET] of [['🧮 MATHS',MGAMES],['📚 ENGLISH',EGAMES],['🔬 SCIENCE',SGAMES],['🌍 GEOGRAPHY',GGAMES]]){t+=`\n${title}`;
     for(const [id,g] of Object.entries(SET)){const p=mp(id),pc=p.asked?Math.round(p.right/p.asked*100):0;
       if(p.asked)played.push([g.name,pc]);
       t+=`\n${g.icon} ${g.name} (${g.topic}): `+(p.asked?`level ${p.level} of 5, ${pc}% right first time, ${p.rounds} round${p.rounds===1?'':'s'}`:'not played yet');}t+='\n';}
@@ -2719,12 +2924,12 @@ function reportText(){
   t+=`\n\n🌟 Stickers collected: ${MPROG._stickers.length}\n🗺️ Treasure hunt: ${LEVELS.filter(L=>PROG.done[L.id]).length} of ${LEVELS.length} levels finished`;
   return t;}
 function waLink(){return (window.AndroidTTS?'whatsapp://send?text=':'https://wa.me/?text=')+encodeURIComponent(reportText());}
-function mathsReport(){return [MGAMES,EGAMES,SGAMES].map(SET=>Object.entries(SET)).flat().map(([id,g])=>{const p=mp(id),pc=p.asked?Math.round(p.right/p.asked*100):0;
+function mathsReport(){return [MGAMES,EGAMES,SGAMES,GGAMES].map(SET=>Object.entries(SET)).flat().map(([id,g])=>{const p=mp(id),pc=p.asked?Math.round(p.right/p.asked*100):0;
   return `<button class="mrep" data-pgame="${id}" aria-label="Play ${esc(g.name)}"><span>${g.icon} ${g.name}</span><b>Level ${p.level}</b><em>${p.asked?pc+'% right first time':'not played yet'}</em><em>${p.rounds} round${p.rounds===1?'':'s'} <i class="mrplay">▶ Play</i></em></button>`;}).join('');}
 /* tap a game in the Settings progress list to start it */
 $('#mcard').addEventListener('click',e=>{const r=e.target.closest('[data-pgame]');if(!r)return;ac();sfx.found();
   const id=r.dataset.pgame;$('#mpanel').hidden=true;if(!state.started){state.started=true;musicPlay();}
-  openMaths(EGAMES[id]?'english':SGAMES[id]?'science':'maths');startMaths(id);});
+  openMaths(subjOf(id));startMaths(id);});
 
 /* =====================================================================
    DRESS UP: choose colours and hats for Amelia, Mum and Dad
@@ -3076,7 +3281,7 @@ function whereNow(){if(!$('#artPanel').hidden)return 'art';if(!$('#dressPanel').
   if(!$('#mathPanel').hidden)return MS.subject||'maths';if(!$('#mapPanel').hidden||state.started&&panel.hidden)return 'hunt';return 'start';}
 function openHome(){const here=whereNow(),T=[['start','🏠','Start','#6b8f3a']];
   if(PARENT.hunt)T.push(['hunt','🗺️','Treasure hunt','#3f8a4a']);
-  T.push(['maths','🧮','Maths','#2f8fcf'],['english','📚','English','#8e5bd6'],['science','🔬','Science','#e07a2e'],['art','🎨','Art Studio','#c2459a'],['stickers','📒','Stickers','#e6a817']);
+  T.push(['maths','🧮','Maths','#2f8fcf'],['english','📚','English','#8e5bd6'],['science','🔬','Science','#e07a2e'],['geography','🌍','Geography','#1f9fb0'],['art','🎨','Art Studio','#c2459a'],['stickers','📒','Stickers','#e6a817']);
   if(PARENT.dress)T.push(['dress','👗','Dress up','#e2456b']);
   $('#homecard').innerHTML=`<div class="mhead"><button class="marrow" data-homeclose aria-label="Close">✖</button><div class="mtitle"><i>🧭</i><b>Where shall we go?</b></div><span class="mspacer"></span></div>
     <div class="homegrid">${T.map(([k,i,n,c])=>`<button data-home="${k}" class="${k===here?'here':''}" style="background:${c}"><i>${i}</i>${n}</button>`).join('')}</div>`;
