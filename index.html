@@ -307,6 +307,9 @@ button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
 .asets{display:flex;gap:calc(var(--u)*.4);margin-top:calc(var(--u)*.8)}
 .asets button{flex:1;font:700 calc(var(--u)*1.15)/1 var(--display);padding:.45em .2em;border-radius:999px;border:calc(var(--u)*.22) solid #e8dcc6;background:#fff;color:var(--ink);cursor:pointer;white-space:nowrap}
 .asets button.on{border-color:var(--berry);background:#fff0f4}
+.acolhead{grid-column:1/-1;display:flex;align-items:center;gap:.4em;font:700 calc(var(--u)*1.1)/1 var(--display);color:#6a5a4c;margin-top:.35em}
+.acolhead::before{content:'';width:1.6em;height:.8em;border-radius:999px;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.sccol{flex:none;align-self:stretch;width:calc(var(--u)*.7);border-radius:999px;margin:0 calc(var(--u)*.3);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
 .anote{grid-column:1/-1;font:700 calc(var(--u)*1.2)/1.3 var(--body);color:#8a7a6c;margin:.3em 0}
 .areward{position:absolute;inset:0;z-index:5;background:rgba(255,250,240,.96);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*.6)}
 .areward h1{font:700 calc(var(--u)*3.6)/1.1 var(--display);color:var(--moss);margin:0}
@@ -2947,6 +2950,16 @@ const SNAMES=['Lion','Panda','Fox','Tiger','Koala','Bunny','Bear','Monkey','Gira
   'Diplodocus','T. rex','Parrot','Penguin','Owl','Eagle','Flamingo','Peacock','Chick','Swan','Rooster','Egg',
   'Trophy','Paint palette','Football','Carousel','Big wheel','Circus tent','Guitar','Drum','Teddy bear','Kite','Dice','Target'];
 const sName=s=>SNAMES[STICKERS.indexOf(s)]||'Sticker';
+/* colour families, so stickers can be shown grouped by colour (scenes and Free Draw) */
+const SCOLORS=[['red','Red','#e53935','🍓🍉🍒🐞🍄🦀🦞🎈🦜🐓🎪🥁🎯'],['orange','Orange','#fb8c00','🦁🦊🐯🪐☄️🎸'],['yellow','Yellow','#fdd835','🦒🐡🌟👑✨🌻🐝🌼🌙⭐🐥🏆'],
+  ['green','Green','#43a047','🐢🧜‍♀️🐉🐛🌳🍀🚁🦕🦖'],['blue','Blue','#1e88e5','🐬🐠🐳💎🦋🌍🦚🪁'],['purple','Purple','#8e5bd6','🦄🧚🔮'],
+  ['pink','Pink','#ec6fa7','🐙🐚🦑🎀🧁🍩🍭🎂🍬🌷🌸🦩'],['brown','Brown','#8d5a33','🐻🐵🦔🍪🍫🐌🦉🦅🧸'],['grey','Grey','#90a4ae','🐨🐘🦈🦭🏰🚀🛸👽🚂'],
+  ['white','White','#e0e0e0','🐼🐰🦓🍦🍰⛵🐧🦢🥚⚽🎲'],['rainbow','Rainbow','linear-gradient(90deg,#e53935,#fdd835,#43a047,#1e88e5,#8e5bd6)','🌈🎨🎠🎡']];
+const SCOLOR_OF=(()=>{const m={};for(const [k,,,list] of SCOLORS){const seg=typeof Intl!=='undefined'&&Intl.Segmenter?[...new Intl.Segmenter().segment(list)].map(x=>x.segment):Array.from(list.matchAll(/\p{Extended_Pictographic}(️)?(‍\p{Extended_Pictographic}️?)*/gu),x=>x[0]);seg.forEach(e=>m[e]=k);}return m;})();
+/* her stickers in colour groups: [[key,label,colour,[stickers]], ...] */
+function byColour(list){const out=SCOLORS.map(([k,n,c])=>[k,n,c,[]]),other=['other','Other','#bbb',[]];
+  for(const s of list){const g=out.find(x=>x[0]===SCOLOR_OF[s]);(g||other)[3].push(s);}
+  return [...out,other].filter(g=>g[3].length);}
 const stickerPage=s=>SBOOK.findIndex(p=>p[3].includes(s));
 /* a new sticker: usually one from the page she is closest to finishing, so pages fill up.
    `from` is the game she won it in, kept in a short history for the sticker book. */
@@ -3254,7 +3267,9 @@ function artCanvasView(title,top,doneLabel){
         <div class="aswatch">${ART_COLORS.map(c=>`<button class="${ART.color===c?'on':''}" data-acol="${c}" style="background:${c}" aria-label="Colour"></button>`).join('')}</div>
         ${ART.tool==='stamp'?(()=>{const mine=STICKERS.filter(s=>MPROG._stickers.includes(s)),set=ART.stampSet==='mine'?mine:ART_STAMPS;
           return `<div class="asets"><button class="${ART.stampSet!=='mine'?'on':''}" data-astampset="basic">⭐ Stamps</button><button class="${ART.stampSet==='mine'?'on':''}" data-astampset="mine">📒 Mine</button></div>
-          <div class="astamps">${set.length?set.map(s=>`<button class="${ART.stamp===s?'on':''}" data-astamp="${s}">${s}</button>`).join(''):'<p class="anote">Win stickers in the games to stamp them here!</p>'}</div>`;})():''}</div></div>`;
+          <div class="astamps">${!set.length?'<p class="anote">Win stickers in the games to stamp them here!</p>'
+            :ART.stampSet==='mine'?byColour(set).map(([k,n,c,list])=>`<span class="acolhead" style="--c:${c}">${n}</span>`+list.map(s=>`<button class="${ART.stamp===s?'on':''}" data-astamp="${s}">${s}</button>`).join('')).join('')
+            :set.map(s=>`<button class="${ART.stamp===s?'on':''}" data-astamp="${s}">${s}</button>`).join('')}</div>`;})():''}</div></div>`;
   const box=$('#artcard .acanvas'),w=box.clientWidth,h=box.clientHeight,dpr=Math.min(2,window.devicePixelRatio||1);
   const keep=ART.cv&&ART.keep?ART.cv:null;
   for(const id of ['artguide','artc']){const c=$('#'+id);c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);c.getContext('2d').setTransform(dpr,0,0,dpr,0,0);}
@@ -3419,7 +3434,7 @@ function sceneRender(){
     <div class="scmain"><div class="scbox" id="scbox"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice">${sc[4]}</svg>
         ${SC.items.map((it,k)=>`<span class="scit${k===SC.sel?' sel':''}" data-sci="${k}" style="left:${it.x}%;top:${it.y}%;font-size:calc(var(--u)*${it.z});--f:${it.f?-1:1};z-index:${k+1}">${it.s}</span>`).join('')}</div>
       <div class="sctools${sel?'':' off'}"><button data-sct="big" aria-label="Bigger">➕</button><button data-sct="small" aria-label="Smaller">➖</button><button data-sct="flip" aria-label="Flip">↔️</button><button data-sct="front" aria-label="Bring to front">⬆️</button><button data-sct="del" aria-label="Take off">🗑️</button></div></div>
-    <div class="sctray">${mine.length?mine.map(s=>{const left=scOwned(s)-scUsed(s);return `<button class="${left?'':'none'}" data-scadd="${s}" aria-label="${esc(sName(s))}"><i>${s}</i><b>${left}</b></button>`;}).join('')
+    <div class="sctray">${mine.length?byColour(mine).map(([k,n,c,list])=>`<span class="sccol" style="background:${c}" title="${n}"></span>`+list.map(s=>{const left=scOwned(s)-scUsed(s);return `<button class="${left?'':'none'}" data-scadd="${s}" aria-label="${esc(sName(s))}"><i>${s}</i><b>${left}</b></button>`;}).join('')).join('')
       :'<p class="recnote">No stickers yet! Win some in the learning games or the treasure hunt.</p>'}</div>`;
   const box=$('#scbox');box.addEventListener('pointerdown',sceneDown);box.addEventListener('pointermove',sceneMove);box.addEventListener('pointerup',sceneUp);box.addEventListener('pointercancel',sceneUp);}
 function sceneMark(){const box=$('#scbox');box.querySelectorAll('.scit').forEach(x=>x.classList.toggle('sel',+x.dataset.sci===SC.sel));
