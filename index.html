@@ -261,6 +261,51 @@ button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
 .artcard{position:relative;width:94%;max-width:none;box-sizing:border-box;height:calc(var(--u)*55);max-height:none;display:flex;flex-direction:column;overflow:hidden;
   padding:calc(var(--u)*1.2) calc(var(--u)*1.6) calc(var(--u)*1.4)}
 .artmenu{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*1.4);margin-top:calc(var(--u)*2)}
+/* eye games: a plain white full-screen page (needed for red-green glasses) */
+#eyePanel{position:fixed;inset:0;z-index:3200;background:#fff;display:flex;flex-direction:column;color:var(--ink);font-family:var(--body)}
+#eyePanel[hidden]{display:none}
+.big.eyes{background:#4b6bd6;box-shadow:0 .18em 0 #2f4aa8}
+.startbtns:not(.learn){gap:calc(var(--u)*1.2)}.startbtns:not(.learn) .big{font-size:calc(var(--u)*2.2);padding:.5em .85em}
+.eyetop{flex:none;display:flex;align-items:center;gap:calc(var(--u)*1.2);padding:calc(var(--u)*.7) calc(var(--u)*1.2);border-bottom:calc(var(--u)*.2) solid #eee}
+.eyetop .marrow{width:calc(var(--u)*5);height:calc(var(--u)*5);flex:none}
+.eyett{font:700 calc(var(--u)*2.2)/1 var(--display);white-space:nowrap}
+.eyeinst{flex:1;text-align:center;font:700 calc(var(--u)*1.9)/1.2 var(--display);color:#444}
+.eyechip{flex:none;font:700 calc(var(--u)*1.5)/1 var(--body);background:#f3f3f3;border-radius:999px;padding:.45em .9em;white-space:nowrap}
+.eyechip.sc{font-size:calc(var(--u)*1.8)}
+.eyedot{display:inline-block;width:.9em;height:.9em;border-radius:50%;vertical-align:-.1em}
+#eyecv{flex:1;width:100%;min-height:0;display:block;touch-action:none}
+.eyescroll{flex:1;overflow-y:auto;padding:calc(var(--u)*1.6) calc(var(--u)*3) calc(var(--u)*3)}
+.eyegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*1.4);margin-bottom:calc(var(--u)*1.4)}
+.eyebig{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*1.2);text-align:center;padding:calc(var(--u)*2);overflow-y:auto}
+.eyebig>i{font-style:normal;font-family:var(--emoji);font-size:calc(var(--u)*9);line-height:1}
+.eyebig h2{margin:0;font:700 calc(var(--u)*3.4)/1.15 var(--display)}
+.eyebig p{margin:0;font:700 calc(var(--u)*2)/1.3 var(--body);color:#555;max-width:calc(var(--u)*70)}
+.eyebig .eyemsg{color:var(--berry)}
+.eyechk{display:flex;gap:calc(var(--u)*8)}
+.eyechk button{width:calc(var(--u)*22);height:calc(var(--u)*22);border:calc(var(--u)*.3) dashed #ddd;border-radius:calc(var(--u)*2);background:#fff;cursor:pointer;padding:calc(var(--u)*1.5)}
+.eyechk svg{width:100%;height:100%;display:block}
+.eyerow{display:flex;align-items:center;gap:calc(var(--u)*.9);flex-wrap:wrap;margin:calc(var(--u)*.9) 0}
+.eyerow.c{justify-content:center}
+.eyerow>b{min-width:calc(var(--u)*20);font:700 calc(var(--u)*1.8)/1.1 var(--display)}
+.eyerow>small{flex-basis:100%;font:700 calc(var(--u)*1.3)/1.3 var(--body);color:#7a6a5c;padding-left:calc(var(--u)*21)}
+.eyerow>span{font:700 calc(var(--u)*1.6)/1.2 var(--body)}
+.eyeopt{font:700 calc(var(--u)*1.6)/1 var(--display);padding:.5em 1em;border-radius:999px;border:calc(var(--u)*.3) solid #e8dcc6;background:#fff;color:var(--ink);cursor:pointer}
+.eyeopt.on{border-color:var(--berry);background:#fff0f4}
+.eyeval{min-width:3em;text-align:center}
+.eyesw{display:inline-block;width:calc(var(--u)*4);height:calc(var(--u)*4);border-radius:50%;border:calc(var(--u)*.35) solid #fff;box-shadow:0 0 0 calc(var(--u)*.2) #ddd;cursor:pointer;padding:0}
+.eyesw.on{box-shadow:0 0 0 calc(var(--u)*.35) var(--ink)}
+.eyeset h3{font:700 calc(var(--u)*2)/1 var(--display);margin:calc(var(--u)*2) 0 calc(var(--u)*.8)}
+.eyelog{display:flex;gap:calc(var(--u)*.6);align-items:flex-end;height:calc(var(--u)*12)}
+.eyelog div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font:700 calc(var(--u)*1.1)/1.2 var(--body);color:#7a6a5c}
+.eyelog i{width:70%;background:#b0bec5;border-radius:calc(var(--u)*.4) calc(var(--u)*.4) 0 0;min-height:2px}.eyelog i.ok{background:#43a047}
+.eyelog b{font-size:calc(var(--u)*1.2);color:var(--ink)}
+.eyeabout p{font:700 calc(var(--u)*1.45)/1.45 var(--body);color:#555;margin:0 0 calc(var(--u)*.8)}
+.eyering{width:calc(var(--u)*13);height:calc(var(--u)*13);border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(#fff 58%,transparent 59%),conic-gradient(#4b6bd6 calc(var(--p)*1%),#eceff1 0)}
+.eyering b{font:700 calc(var(--u)*4)/1 var(--display)}
+.eyewin{position:absolute;inset:0;display:grid;place-items:center;background:rgba(255,255,255,.7);z-index:5}
+.eyewin .card{position:relative;max-width:calc(var(--u)*70)}
+.eyetoast{position:absolute;left:50%;top:calc(var(--u)*8);translate:-50% 0;z-index:6;background:#2e7d32;color:#fff;font:700 calc(var(--u)*2)/1.2 var(--display);padding:.6em 1.2em;border-radius:999px;box-shadow:0 .2em .6em rgba(0,0,0,.25);animation:slotIn .5s}
 /* sticker scenes */
 .scbgs{display:flex;gap:calc(var(--u)*.6);justify-content:center;justify-content:safe center;overflow-x:auto;scrollbar-width:none;margin-top:calc(var(--u)*.6);flex:none}
 .scbgs button{flex:none}
@@ -868,6 +913,7 @@ button.mlink{background:none;border:0;padding:0;font:inherit;color:var(--berry);
   <div id="dressPanel" class="overlay" hidden><div class="card mathcard" id="dresscard"></div></div>
   <div id="artPanel" class="overlay" hidden><div class="card artcard" id="artcard"></div></div>
   <div id="sbPanel" class="overlay" hidden><div class="card sbcard" id="sbcard"></div></div>
+  <div id="eyePanel" hidden></div>
   <div id="homePanel" class="overlay" hidden><div class="card homecard" id="homecard"></div></div>
   <div id="mpanel" class="overlay" hidden><div class="card" id="mcard"></div></div>
   <input type="file" id="mfile" accept="audio/*" multiple>
@@ -2151,7 +2197,7 @@ function showStart(){
   card.innerHTML=`<h1><em>Amelia's</em>Adventures</h1>
   <p>${PARENT.hunt?'Help Amelia, Mum and Dad find the hidden treasure in the Treasure Forest!':'Play, learn, draw and collect stickers with Amelia, Mum and Dad!'}</p>
   <div class="family">${mini('dad','wave','Reaches high and lifts rocks')}${mini('mum','','Checks the water with her net')}${mini('amelia','hop','Fits in tiny places')}</div>
-  <div class="startbtns">${PARENT.hunt?'<button class="big" id="play">Play</button>':''}${PARENT.dress?'<button class="big dress" id="dressgo">👗 Dress up</button>':''}<button class="big stick" data-sbook>📒 Stickers</button><button class="big art" id="artgo">🎨 Art</button></div>
+  <div class="startbtns">${PARENT.hunt?'<button class="big" id="play">Play</button>':''}${PARENT.dress?'<button class="big dress" id="dressgo">👗 Dress up</button>':''}<button class="big stick" data-sbook>📒 Stickers</button><button class="big art" id="artgo">🎨 Art</button><button class="big eyes" id="eyego">👀 Eyes</button></div>
   <div class="startbtns learn"><span>Learn:</span><button class="big math" id="mathgo">🧮 Maths</button><button class="big eng" id="enggo">📚 English</button><button class="big sci" id="scigo">🔬 Science</button><button class="big geo" id="geogo">🌍 Geography</button><button class="big his" id="hisgo">🏛️ History</button></div>`;
   panel.hidden=false;
   if($('#play'))$('#play').onclick=()=>{ac();sfx.found();state.started=true;musicPlay();showMap(firstOpenWorld());};
@@ -2161,6 +2207,7 @@ function showStart(){
   $('#geogo').onclick=()=>{ac();sfx.found();state.started=true;musicPlay();mapWorld=firstOpenWorld();openMaths('geography');};
   $('#hisgo').onclick=()=>{ac();sfx.found();state.started=true;musicPlay();mapWorld=firstOpenWorld();openMaths('history');};
   $('#artgo').onclick=()=>{ac();sfx.found();state.started=true;musicPlay();mapWorld=firstOpenWorld();openArt('start');};
+  $('#eyego').onclick=()=>{ac();sfx.found();state.started=true;musicPlay();mapWorld=firstOpenWorld();openEyes();};
   if($('#dressgo'))$('#dressgo').onclick=()=>{ac();sfx.found();if(!state.started){state.started=true;musicPlay();}openDress('start');};
 }
 function showDone(){
@@ -3739,12 +3786,266 @@ $('#artcard').addEventListener('input',e=>{if(e.target.id!=='artrb')return;const
 $('#artcard').addEventListener('change',e=>{if(e.target.id==='artrb')artRefresh();});
 Object.assign(START_LEVEL,{cbn:1,trace:1,challenge:1});
 
+/* ---------- 👀 Eye Games: amblyopia practice with a patch or red-green glasses ----------
+   Glasses mode works like the clinic's dichoptic games: on a white page each lens hides one ink colour,
+   so each eye sees its own pieces. The weaker eye gets the important pieces at full strength (W),
+   the stronger eye gets faint helper pieces (S, strength set by a grown-up), black pieces (B) are seen by both.
+   A glasses check finds out which ink each eye really sees, so the lens order doesn't matter.
+   Patch mode: the same games in normal colours, for close-up detailed play while patched. */
+const EYE={mode:'glasses',weak:'left',inkL:'red',fade:30,mins:15,rc:'#ff1a1a',gc:'#00a651',log:{},checked:false,spot:8,goalDay:''};
+try{Object.assign(EYE,JSON.parse(localStorage.getItem('atf-eye')||'{}'));}catch(e){}
+const saveEye=()=>{try{localStorage.setItem('atf-eye',JSON.stringify(EYE));}catch(e){}};
+const ES={view:'menu',raf:0,st:null,gid:'',ready:false,gate:null,chk:{step:0,a:''},saveT:0,labT:0};
+const eyeDay=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const eyeMins=d=>Math.floor((EYE.log[d||eyeDay()]||0)/60);
+const eyeInkName=eye=>eye==='left'?EYE.inkL:(EYE.inkL==='red'?'green':'red');
+const eyeInk=eye=>eyeInkName(eye)==='red'?EYE.rc:EYE.gc;
+const eyeStrong=()=>EYE.weak==='left'?'right':'left';
+function mixWhite(hex,k){const n=parseInt(hex.slice(1),16),f=c=>Math.round(255-(255-c)*k);return `rgb(${f(n>>16)},${f(n>>8&255)},${f(n&255)})`;}
+const eyeCols=()=>({W:eyeInk(EYE.weak),S:mixWhite(eyeInk(eyeStrong()),EYE.fade/100),B:'#1e1e1e'});
+/* colour for a piece: its eye role in glasses mode, a normal bright colour in patch mode */
+const ec=(role,pc)=>EYE.mode==='patch'?pc:ES.cols[role];
+const EYE_RED=['#ff1a1a','#e6003a','#ff5a36'],EYE_GREEN=['#00a651','#00b8a0','#3cb400'];
+/* single-colour silhouettes (emoji have many colours, so they would leak to the wrong eye) */
+const ESH={
+  fish(g,x,y,s,c,d){g.save();g.translate(x,y);g.scale(d||1,1);g.fillStyle=c;g.beginPath();g.ellipse(0,0,s*.5,s*.3,0,0,7);g.fill();
+    g.beginPath();g.moveTo(-s*.38,0);g.lineTo(-s*.75,-s*.3);g.lineTo(-s*.75,s*.3);g.closePath();g.fill();
+    g.fillStyle='#fff';g.beginPath();g.arc(s*.26,-s*.06,s*.07,0,7);g.fill();g.restore();},
+  star(g,x,y,s,c){g.fillStyle=c;g.beginPath();for(let i=0;i<10;i++){const r=i%2?s*.21:s*.5,a=-Math.PI/2+i*Math.PI/5;g.lineTo(x+r*Math.cos(a),y+r*Math.sin(a));}g.closePath();g.fill();},
+  heart(g,x,y,s,c){g.fillStyle=c;g.beginPath();g.moveTo(x,y+s*.42);g.bezierCurveTo(x-s*.62,y,x-s*.42,y-s*.52,x,y-s*.2);g.bezierCurveTo(x+s*.42,y-s*.52,x+s*.62,y,x,y+s*.42);g.fill();},
+  balloon(g,x,y,s,c){g.fillStyle=c;g.beginPath();g.ellipse(x,y,s*.36,s*.45,0,0,7);g.fill();g.beginPath();g.moveTo(x,y+s*.42);g.lineTo(x-s*.07,y+s*.52);g.lineTo(x+s*.07,y+s*.52);g.fill();
+    g.fillStyle='#fff';g.beginPath();g.ellipse(x-s*.13,y-s*.18,s*.06,s*.11,-.5,0,7);g.fill();},
+  butterfly(g,x,y,s,c,flap){const w=.5+.5*Math.abs(Math.sin(flap||0));g.fillStyle=c;
+    for(const sd of[-1,1]){g.beginPath();g.ellipse(x+sd*s*.24*w,y-s*.13,s*.25*w,s*.21,sd*.4,0,7);g.fill();g.beginPath();g.ellipse(x+sd*s*.18*w,y+s*.17,s*.17*w,s*.14,-sd*.4,0,7);g.fill();}
+    g.beginPath();g.ellipse(x,y,s*.055,s*.3,0,0,7);g.fill();g.strokeStyle=c;g.lineWidth=Math.max(1.5,s*.03);
+    for(const sd of[-1,1]){g.beginPath();g.moveTo(x,y-s*.28);g.quadraticCurveTo(x+sd*s*.06,y-s*.45,x+sd*s*.14,y-s*.48);g.stroke();}},
+  bird(g,x,y,s,c,flap){g.fillStyle=c;g.beginPath();g.ellipse(x,y,s*.34,s*.27,0,0,7);g.fill();g.beginPath();g.arc(x+s*.3,y-s*.18,s*.17,0,7);g.fill();
+    g.beginPath();g.moveTo(x+s*.44,y-s*.23);g.lineTo(x+s*.64,y-s*.16);g.lineTo(x+s*.44,y-s*.1);g.fill();
+    g.beginPath();g.moveTo(x-s*.28,y-s*.02);g.lineTo(x-s*.6,y-s*.14);g.lineTo(x-s*.55,y+s*.12);g.closePath();g.fill();
+    const w=Math.sin(flap||0)*s*.28;g.beginPath();g.moveTo(x-s*.12,y-s*.06);g.quadraticCurveTo(x-s*.1,y-s*.4-w,x+s*.12,y-s*.42-w);g.quadraticCurveTo(x+s*.08,y-s*.12,x+s*.1,y);g.fill();
+    g.fillStyle='#fff';g.beginPath();g.arc(x+s*.34,y-s*.21,s*.045,0,7);g.fill();},
+  nest(g,x,y,s,c){g.fillStyle=c;g.strokeStyle=c;g.beginPath();g.ellipse(x,y,s*.5,s*.32,0,0,Math.PI);g.closePath();g.fill();g.lineWidth=Math.max(2,s*.05);g.lineCap='round';
+    g.beginPath();g.ellipse(x,y,s*.54,s*.09,0,0,7);g.stroke();
+    for(const [a,b] of [[-.62,.3],[-.3,.62],[-.55,.5],[-.45,.45]]){g.beginPath();g.moveTo(x+a*s,y-s*.06);g.lineTo(x+b*s,y+s*.06);g.stroke();}},
+  flower(g,x,y,s,c){g.fillStyle=c;for(let i=0;i<5;i++){const a=i*Math.PI*2/5;g.beginPath();g.arc(x+Math.cos(a)*s*.22,y+Math.sin(a)*s*.22,s*.17,0,7);g.fill();}
+    g.fillStyle='#fff';g.beginPath();g.arc(x,y,s*.1,0,7);g.fill();},
+  cloud(g,x,y,s,c){g.fillStyle=c;g.beginPath();g.arc(x-s*.25,y,s*.22,0,7);g.arc(x,y-s*.1,s*.28,0,7);g.arc(x+s*.27,y,s*.2,0,7);g.fill();g.fillRect(x-s*.25,y-s*.02,s*.52,s*.22);},
+  ring(g,x,y,s,c){g.strokeStyle=c;g.lineWidth=Math.max(1.5,s*.07);g.beginPath();g.arc(x,y,s*.38,0,7);g.stroke();}
+};
+const PATCHC=['#e2456b','#1e88e5','#fb8c00','#8e24aa','#43a047','#00897b'];
+const EYEDOTS=[['Star',(()=>{const p=[];for(let i=0;i<10;i++){const r=i%2?.2:.46,a=-Math.PI/2+i*Math.PI/5;p.push([.5+r*Math.cos(a),.53+r*Math.sin(a)]);}return p;})()],
+  ['House',[[.25,.9],[.25,.5],[.15,.5],[.5,.15],[.85,.5],[.75,.5],[.75,.9],[.58,.9],[.58,.68],[.42,.68],[.42,.9]]],
+  ['Fish',[[.12,.5],[.28,.34],[.48,.28],[.66,.34],[.78,.46],[.92,.3],[.88,.5],[.92,.7],[.78,.54],[.66,.66],[.48,.72],[.28,.66]]],
+  ['Heart',(()=>{const p=[];for(let i=0;i<14;i++){const t=i/14*Math.PI*2,x=16*Math.pow(Math.sin(t),3),y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);p.push([.5+x/38,.45-y/38]);}return p;})()],
+  ['Boat',[[.1,.6],[.48,.6],[.48,.12],[.8,.54],[.52,.54],[.52,.6],[.9,.6],[.76,.8],[.24,.8]]],
+  ['Kite',[[.5,.08],[.75,.4],[.5,.78],[.25,.4]]]];
+const eyeHit=(x,y,ox,oy,r)=>Math.hypot(x-ox,y-oy)<r;
+function eyePraise(st){sfx.found();if(Math.random()<.5)lspeak(rnd(PRAISE.amelia),'amelia');}
+function eyeSpark(st,x,y){st.fx.push({x,y,t:0});}
+/* the games: init / step / draw / down / move / up; st.W, st.H in px, st.u = 1% of width */
+const EGX={
+  fish:{icon:'🐟',name:'Catch the Fish',desc:'Tap the fish as they swim by',say:'Tap the fish to catch them!',goal:12,unit:'🐟',
+    init(st){st.fish=[];st.next=0;st.bub=[];st.weed=[...Array(7)].map((_,i)=>({x:(i+.5)/7,h:.12+Math.random()*.12,p:Math.random()*6}));},
+    step(st,dt){const u=st.u;st.next-=dt;
+      if(st.fish.length<3&&st.next<=0){const d=Math.random()<.5?1:-1,s=Math.max(6,10-st.score*.3)*u;st.fish.push({d,x:d>0?-s*.4:st.W+s*.4,y0:st.H*(.18+Math.random()*.6),v:(4.5+st.score*.2)*u,s,p:Math.random()*6,c:rnd(PATCHC)});st.next=1.8;}
+      for(const f of st.fish){f.x+=f.d*f.v*dt;f.y=f.y0+Math.sin(st.t*1.4+f.p)*u*1.2;}
+      st.fish=st.fish.filter(f=>f.x>-f.s*1.2&&f.x<st.W+f.s*1.2);
+      if(Math.random()<dt*1.2)st.bub.push({x:Math.random()*st.W,y:st.H,s:(1+Math.random()*1.5)*u});
+      for(const b of st.bub)b.y-=u*4*dt;st.bub=st.bub.filter(b=>b.y>-b.s);},
+    draw(st,g){const u=st.u;for(const w of st.weed){g.strokeStyle=ec('S','#7cc576');g.lineWidth=u*.9;g.lineCap='round';g.beginPath();const x=w.x*st.W;g.moveTo(x,st.H);
+        g.quadraticCurveTo(x+Math.sin(st.t+w.p)*u*2,st.H*(1-w.h/2),x+Math.sin(st.t*.8+w.p)*u*2.5,st.H*(1-w.h));g.stroke();}
+      for(const b of st.bub)ESH.ring(g,b.x,b.y,b.s,ec('S','#90caf9'));
+      g.fillStyle=ec('B','#d9b77a');g.fillRect(0,st.H-u*.8,st.W,u*.8);
+      for(const f of st.fish)ESH.fish(g,f.x,f.y,f.s,ec('W',f.c),f.d);},
+    down(st,x,y){const i=st.fish.findIndex(f=>eyeHit(x,y,f.x,f.y,f.s*.65));if(i<0)return;const f=st.fish.splice(i,1)[0];st.score++;eyeSpark(st,f.x,f.y);eyePraise(st);}},
+  balloon:{icon:'🎈',name:'Star Balloons',desc:'Pop only the balloons with a star',say:'Pop the balloons that have a star on the string!',goal:10,unit:'⭐',inst:'Pop the balloons with a ⭐ star!',
+    init(st){st.bl=[];st.next=0;st.warn=0;},
+    step(st,dt){const u=st.u;st.next-=dt;st.warn-=dt;
+      if(st.bl.length<4&&st.next<=0){const s=10*u;st.bl.push({x:st.W*(.1+Math.random()*.8),y:st.H+s,v:(4+st.score*.2)*u,s,star:Math.random()<.6,c:rnd(PATCHC),p:Math.random()*6});st.next=1.5;}
+      for(const b of st.bl){b.y-=b.v*dt;b.xx=b.x+Math.sin(st.t*.9+b.p)*u*1.5;}st.bl=st.bl.filter(b=>b.y>-b.s*1.6);},
+    draw(st,g){const u=st.u;for(const b of st.bl){g.strokeStyle=ec('B','#555');g.lineWidth=Math.max(1.5,u*.18);g.beginPath();g.moveTo(b.xx,b.y+b.s*.52);
+        g.quadraticCurveTo(b.xx+u,b.y+b.s*.75,b.xx,b.y+b.s*.92);g.stroke();
+        ESH[b.star?'star':'heart'](g,b.xx,b.y+b.s*1.1,b.s*.42,ec('S',b.star?'#f9a825':'#ec407a'));ESH.balloon(g,b.xx,b.y,b.s,ec('W',b.c));}},
+    down(st,x,y){const i=st.bl.findIndex(b=>eyeHit(x,y,b.xx,b.y,b.s*.5));if(i<0)return;const b=st.bl[i];
+      if(b.star){st.bl.splice(i,1);st.score++;eyeSpark(st,b.xx,b.y);eyePraise(st);}
+      else{sfx.nope();if(st.warn<=0){lspeak('That one has a heart. Find a star!','amelia');st.warn=4;}}}},
+  bird:{icon:'🐦',name:'Bird to the Nest',desc:'Help the bird fly home',say:'Drag the bird into its nest!',goal:8,unit:'🪺',
+    init(st){const u=st.u;st.b={x:st.W*.15,y:st.H*.6,s:11*u};st.cl=[...Array(3)].map(()=>({x:Math.random()*st.W,y:st.H*(.1+Math.random()*.3),s:(12+Math.random()*6)*u,v:(1+Math.random())*u}));eyeNest(st);},
+    step(st,dt){for(const c of st.cl){c.x+=c.v*dt;if(c.x>st.W+c.s)c.x=-c.s;}st.n.y=st.n.y0+Math.sin(st.t*.9)*st.u*2;},
+    draw(st,g){for(const c of st.cl)ESH.cloud(g,c.x,c.y,c.s,ec('S','#cfd8dc'));
+      g.strokeStyle=ec('S','#8d6e63');g.lineWidth=st.u*1.2;g.lineCap='round';g.beginPath();g.moveTo(st.n.x-st.n.s*.9,st.n.y+st.n.s*.25);g.lineTo(st.n.x+st.n.s*.9,st.n.y+st.n.s*.3);g.stroke();
+      ESH.nest(g,st.n.x,st.n.y,st.n.s,ec('S','#a1887f'));ESH.bird(g,st.b.x,st.b.y,st.b.s,ec('W','#1e88e5'),st.t*(st.drag?14:4));},
+    down(st,x,y){if(eyeHit(x,y,st.b.x,st.b.y,st.b.s*.8)){st.drag=true;st.ox=st.b.x-x;st.oy=st.b.y-y;}},
+    move(st,x,y){if(!st.drag)return;st.b.x=Math.max(0,Math.min(st.W,x+st.ox));st.b.y=Math.max(0,Math.min(st.H,y+st.oy));eyeNestCheck(st);},
+    up(st){st.drag=false;eyeNestCheck(st);}},
+  follow:{icon:'🦋',name:'Follow the Butterfly',desc:'Keep your finger on the butterfly',say:'Put your finger on the butterfly and follow it!',inst:'Keep your finger on the butterfly!',goal:25,unit:'s',
+    init(st){st.fl=[...Array(7)].map(()=>({x:Math.random(),y:.55+Math.random()*.4,c:rnd(PATCHC)}));st.on=false;st.k=.22;},
+    step(st,dt){const u=st.u,k=st.k+st.score*.004;st.bx=st.W/2+st.W*.36*Math.sin(st.t*k*1.0);st.by=st.H*.5+st.H*.3*Math.sin(st.t*k*1.7+.6);st.bs=12*u;
+      st.on=!!(st.down&&eyeHit(st.px,st.py,st.bx,st.by,st.bs*.9));if(st.on){const was=Math.floor(st.score);st.score=Math.min(st.goal,st.score+dt);if(Math.floor(st.score)>was&&Math.floor(st.score)%5===0)sfx.ding();}},
+    draw(st,g){for(const f of st.fl)ESH.flower(g,f.x*st.W,f.y*st.H,st.u*6,ec('S',f.c));
+      if(st.on){g.strokeStyle=ec('B','#888');g.lineWidth=st.u*.3;g.setLineDash([st.u,st.u]);g.beginPath();g.arc(st.bx,st.by,st.bs*.75,0,7);g.stroke();g.setLineDash([]);}
+      ESH.butterfly(g,st.bx,st.by,st.bs,ec('W','#8e24aa'),st.t*7);},
+    label:st=>`🦋 ${Math.floor(st.score)} of ${st.goal} seconds`},
+  spot:{icon:'🔍',name:'Tiny Spotter',desc:'Find the odd one out. It gets smaller!',say:'Find the odd one out!',goal:10,unit:'🔍',
+    init(st){eyeSpotRound(st);},
+    draw(st,g){const R=st.r;g.strokeStyle=ec('S','#e0d4bd');g.lineWidth=st.u*.5;g.strokeRect(R.x0-st.u,R.y0-st.u,R.w+2*st.u,R.h+2*st.u);
+      for(const [cx,cy] of [[R.x0-st.u,R.y0-st.u],[R.x0+R.w+st.u,R.y0-st.u],[R.x0-st.u,R.y0+R.h+st.u],[R.x0+R.w+st.u,R.y0+R.h+st.u]])ESH.flower(g,cx,cy,st.u*4,ec('S','#f48fb1'));
+      for(const it of R.items){const c=ec('W','#263238');if(R.kind==='fish')ESH.fish(g,it.x,it.y,R.s,c,it.odd?1:-1);else ESH[it.odd?'star':'heart'](g,it.x,it.y,R.s,c);}},
+    down(st,x,y){const R=st.r,it=R.items.find(i=>Math.abs(x-i.x)<R.cell/2&&Math.abs(y-i.y)<R.cell/2);if(!it||R.done)return;
+      if(it.odd){R.done=true;st.score++;eyeSpark(st,it.x,it.y);eyePraise(st);EYE.spot=Math.max(1.4,EYE.spot*.88);saveEye();if(st.score<st.goal)setTimeout(()=>{if(ES.st===st)eyeSpotRound(st);},450);}
+      else{sfx.nope();EYE.spot=Math.min(9,EYE.spot*1.04);}},
+    label:st=>`🔍 ${st.score} of ${st.goal}`},
+  dots:{icon:'✏️',name:'Dot to Dot',desc:'Join the dots in order to make a picture',say:'Join the dots! Start at number 1.',goal:3,unit:'🖼️',
+    init(st){st.order=[...EYEDOTS.keys()].sort(()=>Math.random()-.5);st.pi=0;eyeDotsPic(st);},
+    draw(st,g){const P=st.pts,u=st.u,n=P.length;
+      if(st.fill>0){g.fillStyle=ec('S','#ffe082');g.beginPath();P.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fill();}
+      g.strokeStyle=ec('B','#37474f');g.lineWidth=u*.45;g.lineJoin=g.lineCap='round';g.beginPath();
+      for(let i=0;i<st.i;i++){const [x,y]=P[i];i?g.lineTo(x,y):g.moveTo(x,y);}if(st.i===n)g.closePath();g.stroke();
+      if(!st.ff)st.ff=getComputedStyle(document.body).getPropertyValue('--display').trim()||'sans-serif';g.font=`700 ${u*2.3}px ${st.ff}`;g.textAlign='center';g.textBaseline='middle';
+      P.forEach(([x,y],i)=>{const nx=i===st.i,c=ec('W',nx?'#e2456b':'#1e88e5');g.fillStyle=c;g.beginPath();g.arc(x,y,u*(nx?1.2+.35*Math.sin(st.t*6):1),0,7);g.fill();
+        const a=Math.atan2(y-st.cy,x-st.cx);g.fillText(String(i+1),x+Math.cos(a)*u*3,y+Math.sin(a)*u*3);});},
+    down(st,x,y){eyeDotTry(st,x,y);},move(st,x,y){eyeDotTry(st,x,y);},
+    label:st=>`🖼️ ${st.score} of ${st.goal} pictures`},
+  rest:{icon:'😌',name:'Eye Break',desc:'Blink, look far away, relax',goal:0,html:true}
+};
+function eyeNest(st){const u=st.u;let x,y,tries=0;do{x=st.W*(.2+Math.random()*.6);y=st.H*(.35+Math.random()*.45);tries++;}while(Math.hypot(x-st.b.x,y-st.b.y)<st.W*.3&&tries<20);st.n={x,y0:y,y,s:17*u};}
+function eyeNestCheck(st){const n=st.n,b=st.b;if(Math.abs(b.x-n.x)<n.s*.42&&Math.abs(b.y-(n.y-n.s*.08))<n.s*.32){st.score++;st.drag=false;b.x=n.x;b.y=n.y-n.s*.12;eyeSpark(st,b.x,b.y);eyePraise(st);if(st.score<st.goal)eyeNest(st);}}
+function eyeSpotRound(st){const u=st.u,s=EYE.spot*u,cell=s*1.75,cols=Math.max(3,Math.min(12,Math.floor(st.W*.86/cell))),rows=Math.max(2,Math.min(7,Math.floor(st.H*.8/cell))),
+    w=cols*cell,h=rows*cell,x0=(st.W-w)/2,y0=(st.H-h)/2,odd=Math.floor(Math.random()*cols*rows),kind=st.score%2?'shape':'fish',items=[];
+  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const j=(Math.random()-.5)*cell*.18;items.push({x:x0+(c+.5)*cell+j,y:y0+(r+.5)*cell+j,odd:r*cols+c===odd});}
+  st.r={s,cell,x0,y0,w,h,items,kind};const t=kind==='fish'?'Find the fish swimming the other way!':'Find the star hiding with the hearts!';eyeInst(t);}
+function eyeDotsPic(st){const [nm,pts]=EYEDOTS[st.order[st.pi%st.order.length]],side=Math.min(st.W*.8,st.H*.84),ox=(st.W-side)/2,oy=(st.H-side)/2;
+  st.pts=pts.map(([x,y])=>[ox+x*side,oy+y*side]);st.cx=st.W/2;st.cy=st.H/2;st.i=0;st.fill=0;st.nm=nm;eyeInst('Join the dots: start at 1!');}
+function eyeDotTry(st,x,y){if(st.i>=st.pts.length)return;const [px,py]=st.pts[st.i];if(!eyeHit(x,y,px,py,st.u*4.5))return;st.i++;sfx.tap();
+  if(st.i===st.pts.length){st.fill=1;st.score++;eyeSpark(st,st.cx,st.cy);sfx.found();lspeak(`It's a ${st.nm.toLowerCase()}!`,'amelia');eyeInst(`It's a ${st.nm}! 🎉`);
+    if(st.score<st.goal)setTimeout(()=>{if(ES.st===st){st.pi++;eyeDotsPic(st);}},1800);}}
+function eyeInst(t){const e=$('#eyeinst');if(e)e.textContent=t;}
+const EYEREST=[['😌','Blink slowly','Blink slowly 10 times, like a sleepy cat.',15],['🪟','Look far away','Look out of the window at something far away. Count to 20.',20],
+  ['☝️','Near and far','Hold up a finger near your face. Look at your finger, then at something far away. Do it 5 times.',30],['🙌','Warm hands','Rub your hands to make them warm. Close your eyes and cup your hands gently over them. Breathe slowly.',20]];
+
+function openEyes(){
+  if(window.__applyPendingUpdate&&window.__applyPendingUpdate())return;
+  lensClose();cancelIntro();clearTimeout(state.idle);clearBubbles();clearCall();state.locked=true;state.busy=false;
+  chest.hidden=true;dim.hidden=true;panel.hidden=true;for(const id of ['#mapPanel','#mathPanel','#dressPanel','#artPanel'])$(id).hidden=true;stage.classList.add('onmap');
+  ES.view='menu';eyeRender();$('#eyePanel').hidden=false;lspeak('Eye games! Pick a game.','amelia');}
+function eyeStop(){cancelAnimationFrame(ES.raf);ES.raf=0;ES.st=null;clearTimeout(ES.restT);saveEye();}
+function closeEyes(){eyeStop();$('#eyePanel').hidden=true;try{speechSynthesis.cancel();}catch(e){}stage.classList.remove('onmap');showStart();}
+function eyeTop(back,title,mid,right){return `<div class="eyetop"><button class="marrow" data-ey="${back}" aria-label="Back">◀</button><b class="eyett">${title}</b>
+  <span class="eyeinst" id="eyeinst">${mid||''}</span>${right||''}<span class="eyechip" id="eyetime">⏱️ ${eyeMins()} of ${EYE.mins} min</span></div>`;}
+function eyeModeLine(){if(EYE.mode==='patch')return '🏴‍☠️ Patch games';const w=eyeInkName(EYE.weak);
+  return `🕶️ Red-green glasses · ${EYE.weak} eye sees <i class="eyedot" style="background:${eyeInk(EYE.weak)}"></i> ${w}${EYE.checked?'':' · ⚠️ do the glasses check'}`;}
+function eyeRender(){const P=$('#eyePanel');ES.cols=eyeCols();
+  if(ES.view==='menu'){const keys=Object.keys(EGX);
+    P.innerHTML=eyeTop('close','👀 Eye Games',eyeModeLine())+`<div class="eyescroll"><div class="eyegrid">
+      ${keys.map(k=>`<button class="mtile" data-eg="${k}"><i>${EGX[k].icon}</i><b>${EGX[k].name}</b><small>${EGX[k].desc}</small></button>`).join('')}
+      ${EYE.mode==='glasses'?'<button class="mtile" data-ey="check"><i>🕶️</i><b>Glasses check</b><small>Which colour does each eye see?</small></button>':''}
+      <button class="mtile" data-ey="grown"><i>⚙️</i><b>Grown-ups</b><small>Glasses or patch, eye, time, colours</small></button></div>
+      ${ES.gate?`<div class="pgate"><b>Grown-ups only: what is ${ES.gate.a} × ${ES.gate.b}?</b><input id="eyegin" type="number" inputmode="numeric" aria-label="Answer"><button class="big alt" data-ey="gok">OK</button><button class="big" data-ey="gno">Cancel</button>${ES.gate.bad?'<span>Not quite. Try again.</span>':''}</div>`:''}</div>`;
+    if(ES.gate)setTimeout(()=>{const i=$('#eyegin');if(i){i.focus();i.scrollIntoView({block:'center'});}},50);return;}
+  if(ES.view==='ready'){const g=EYE.mode==='glasses';
+    P.innerHTML=eyeTop('menu',EGX[ES.gid].icon+' '+EGX[ES.gid].name)+`<div class="eyebig"><i>${g?'🕶️':'🏴‍☠️'}</i><h2>${g?'Glasses on?':'Patch on?'}</h2>
+      <p>${g?'Put on your red and green glasses, the way the eye clinic showed you.':'Put your patch on your stronger eye, the way the eye clinic showed you.'}</p><button class="big" data-ey="go">✅ Ready!</button></div>`;
+    lspeak(g?'Glasses on? Tap ready!':'Patch on? Tap ready!','amelia');return;}
+  if(ES.view==='check'){const c=ES.chk,cover=c.step===0?'LEFT':'RIGHT';
+    P.innerHTML=eyeTop('menu','🕶️ Glasses check',`Step ${c.step+1} of 2`)+`<div class="eyebig chk">${c.msg?`<p class="eyemsg">${c.msg}</p>`:''}
+      <h2>Glasses on. Cover your <u>${cover}</u> eye with your hand.</h2><p>Tap the picture you can still see.</p>
+      <div class="eyechk"><button data-ek="red"><svg viewBox="-50 -50 100 100"><path d="${(()=>{let d='';for(let i=0;i<10;i++){const r=i%2?21:48,a=-Math.PI/2+i*Math.PI/5;d+=(i?'L':'M')+(r*Math.cos(a)).toFixed(1)+' '+(r*Math.sin(a)).toFixed(1);}return d+'Z';})()}" fill="${EYE.rc}"/></svg></button>
+        <button data-ek="green"><svg viewBox="-50 -50 100 100"><path d="M0 40 C-60 0 -40 -50 0 -18 C40 -50 60 0 0 40Z" fill="${EYE.gc}"/></svg></button></div>
+      <div class="eyerow c"><button class="eyeopt" data-ek="both">I can see both</button><button class="eyeopt" data-ek="none">I can't see either</button></div></div>`;
+    lspeak(`Cover your ${cover.toLowerCase()} eye. Tap the picture you can still see.`,'amelia');return;}
+  if(ES.view==='grown'){eyeGrown();return;}
+  if(ES.view==='rest'){eyeRest();return;}
+  if(ES.view==='game'){const G=EGX[ES.gid];
+    P.innerHTML=eyeTop('menu',G.icon+' '+G.name,G.inst||G.say,`<span class="eyechip sc" id="eyescore"></span>`)+`<canvas id="eyecv"></canvas>`;
+    const cv=$('#eyecv'),st={score:0,goal:G.goal,t:0,fx:[],down:false,px:0,py:0};ES.st=st;eyeSize(cv,st);G.init(st);
+    cv.addEventListener('pointerdown',e=>{if(st.done)return;try{cv.setPointerCapture(e.pointerId);}catch(err){}const r=cv.getBoundingClientRect();st.down=true;st.px=e.clientX-r.left;st.py=e.clientY-r.top;G.down&&G.down(st,st.px,st.py);});
+    cv.addEventListener('pointermove',e=>{if(!st.down||st.done)return;const r=cv.getBoundingClientRect();st.px=e.clientX-r.left;st.py=e.clientY-r.top;G.move&&G.move(st,st.px,st.py);});
+    const up=()=>{if(!st.down)return;st.down=false;G.up&&G.up(st);};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+    lspeak(G.say,'amelia');ES.raf=requestAnimationFrame(eyeLoop);}}
+function eyeSize(cv,st){const r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);st.W=r.width;st.H=r.height;st.u=r.width/100;st.g=cv.getContext('2d');st.g.setTransform(d,0,0,d,0,0);}
+window.addEventListener('resize',()=>{const st=ES.st,cv=$('#eyecv');if(st&&cv)eyeSize(cv,st);});
+function eyeLoop(ts){const st=ES.st;if(!st||ES.view!=='game'||$('#eyePanel').hidden)return;const G=EGX[ES.gid],dt=Math.min(.1,(ts-(st.last||ts))/1000);st.last=ts;
+  if(!st.done){st.t+=dt;G.step&&G.step(st,dt);eyeTick(dt);}
+  const g=st.g;g.clearRect(0,0,st.W,st.H);G.draw(st,g);
+  for(const f of st.fx){f.t+=dt;const k=f.t/.7;g.globalAlpha=Math.max(0,1-k);for(let i=0;i<6;i++){const a=i*Math.PI/3+k;ESH.star(g,f.x+Math.cos(a)*st.u*7*k,f.y+Math.sin(a)*st.u*7*k,st.u*3,ec('W','#fdd835'));}g.globalAlpha=1;}
+  st.fx=st.fx.filter(f=>f.t<.7);
+  const sc=$('#eyescore');if(sc)sc.textContent=G.label?G.label(st):`${G.unit} ${st.score} of ${st.goal}`;
+  if(!st.done&&st.score>=st.goal){st.done=true;setTimeout(()=>{if(ES.st===st)eyeWin(G);},700);}
+  ES.raf=requestAnimationFrame(eyeLoop);}
+/* counts eye-practice time for today (only while a game is being played) */
+function eyeTick(dt){const d=eyeDay();EYE.log[d]=(EYE.log[d]||0)+dt;ES.saveT+=dt;ES.labT+=dt;
+  if(ES.labT>1){ES.labT=0;const e=$('#eyetime');if(e)e.textContent=`⏱️ ${eyeMins()} of ${EYE.mins} min`;}
+  if(ES.saveT>5){ES.saveT=0;const ks=Object.keys(EYE.log).sort();while(ks.length>90)delete EYE.log[ks.shift()];saveEye();}
+  if(EYE.goalDay!==d&&EYE.log[d]>=EYE.mins*60){EYE.goalDay=d;saveEye();eyeToast(`🎉 ${EYE.mins} minutes of eye games today! Brilliant!`);sfx.fanfare();lspeak('You did all your eye games time for today! Brilliant!','amelia');}}
+function eyeToast(t){const P=$('#eyePanel'),d=document.createElement('div');d.className='eyetoast';d.textContent=t;P.appendChild(d);setTimeout(()=>d.remove(),5000);}
+function eyeWin(G){cancelAnimationFrame(ES.raf);saveEye();const st=giveSticker(G.icon+' '+G.name);sfx.fanfare();
+  const d=document.createElement('div');d.className='eyewin';
+  d.innerHTML=`<div class="card"><h1><em>Well done!</em>${G.name}</h1>${stickerWinHTML(st)}<div class="eyerow c"><button class="big alt" data-ey="again">🔁 Play again</button><button class="big" data-ey="menu">👀 Eye games</button></div></div>`;
+  $('#eyePanel').appendChild(d);lspeak('Well done! '+stickerWinSay(st),'amelia');}
+function eyeRest(){const P=$('#eyePanel'),R=ES.rest;
+  if(R.i>=EYEREST.length){const st=giveSticker('😌 Eye Break');P.innerHTML=eyeTop('menu','😌 Eye Break','All done!')+`<div class="eyebig"><h2>Lovely and relaxed!</h2>${stickerWinHTML(st)}<button class="big" data-ey="menu">👀 Eye games</button></div>`;
+    sfx.fanfare();lspeak('Lovely! '+stickerWinSay(st),'amelia');return;}
+  const [ic,nm,tx,sec]=EYEREST[R.i];R.left=sec;
+  P.innerHTML=eyeTop('menu','😌 Eye Break',`Step ${R.i+1} of ${EYEREST.length}`)+`<div class="eyebig"><i>${ic}</i><h2>${nm}</h2><p>${tx}</p>
+    <div class="eyering" id="eyering" style="--p:0"><b id="eyesec">${sec}</b></div><button class="big alt" data-ey="restnext">Next ▶</button></div>`;
+  lspeak(nm+'. '+tx,'amelia');clearTimeout(ES.restT);
+  const tick=()=>{R.left--;const e=$('#eyesec'),r=$('#eyering');if(!e)return;e.textContent=Math.max(0,R.left);r.style.setProperty('--p',(1-R.left/sec)*100);
+    if(R.left<=0){sfx.ding();ES.restT=setTimeout(()=>{if(ES.view==='rest'&&ES.rest===R){R.i++;eyeRest();}},900);}else ES.restT=setTimeout(tick,1000);};
+  ES.restT=setTimeout(tick,1000);}
+function eyeGrown(){const P=$('#eyePanel'),opt=(k,v,l)=>`<button class="eyeopt${EYE[k]===v?' on':''}" data-eset="${k}" data-v="${v}">${l}</button>`,
+  days=[...Array(14)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-13+i);return eyeDay(d);}),mx=Math.max(EYE.mins,...days.map(eyeMins));
+  P.innerHTML=eyeTop('menu','⚙️ Grown-ups: Eye Games','')+`<div class="eyescroll eyeset">
+  <div class="eyerow"><b>Treatment</b>${opt('mode','glasses','🕶️ Red-green glasses')}${opt('mode','patch','🏴‍☠️ Patch')}</div>
+  <div class="eyerow"><b>Weaker (lazy) eye</b>${opt('weak','left','Left eye')}${opt('weak','right','Right eye')}<small>Amelia's own left or right.</small></div>
+  <div class="eyerow"><b>Daily goal</b>${[5,10,15,20,30,45,60].map(m=>opt('mins',m,m+' min')).join('')}<small>Use the time the eye clinic gave you.</small></div>
+  ${EYE.mode==='glasses'?`
+  <div class="eyerow"><b>Stronger eye's pieces</b><button class="eyeopt" data-efade="-10">➖</button><span class="eyeval">${EYE.fade}%</span><button class="eyeopt" data-efade="10">➕</button>
+    <span class="eyesw" style="background:${eyeCols().S}"></span><small>Faint helper pieces for the stronger eye. Lower = the weaker eye works harder. Clinic games usually start faint and raise it as the eyes work together.</small></div>
+  <div class="eyerow"><b>Red ink</b>${EYE_RED.map(c=>`<button class="eyesw${EYE.rc===c?' on':''}" data-erc="${c}" style="background:${c}" aria-label="Red ${c}"></button>`).join('')}
+    <b>Green ink</b>${EYE_GREEN.map(c=>`<button class="eyesw${EYE.gc===c?' on':''}" data-egc="${c}" style="background:${c}" aria-label="Green ${c}"></button>`).join('')}
+    <small>Pick the shades that disappear best through your glasses: through each lens, one colour should almost vanish.</small></div>
+  <div class="eyerow"><b>Glasses check</b><span>${EYE.checked?`✅ Left eye sees <i class="eyedot" style="background:${eyeInk('left')}"></i> ${eyeInkName('left')}, right eye sees <i class="eyedot" style="background:${eyeInk('right')}"></i> ${eyeInkName('right')}`:'⚠️ Not done yet'}</span><button class="eyeopt" data-ey="check">Run the check</button></div>`:''}
+  <h3>Eye games time, last 14 days</h3><div class="eyelog">${days.map(d=>{const m=eyeMins(d);return `<div><i style="height:${m/mx*100}%" class="${m>=EYE.mins?'ok':''}"></i><b>${m}</b><small>${d.slice(8)}</small></div>`;}).join('')}</div>
+  <h3>About these games</h3><div class="eyeabout">
+  <p><b>Please use them only as your orthoptist or eye doctor advises.</b> They are a fun way to fill prescribed time, not a replacement for the treatment plan, glasses or patching the clinic gave you.</p>
+  <p><b>Red-green glasses:</b> on a white screen each lens hides one colour, so each eye sees different pieces. The weaker eye gets the important moving pieces at full strength; the stronger eye only gets faint helper pieces; black pieces are seen by both. This is the idea behind clinic "dichoptic" games (such as Dig Rush, CureSight and Luminopia). Trials found they can help, mostly in younger children, about as much as patching in some studies and less in others, and only when played regularly.</p>
+  <p><b>Patch:</b> NHS eye clinics suggest close-up, detailed activities while patched (drawing, dot-to-dot, spotting small things), so the patch games use small detail and fine finger work.</p>
+  <p><b>Eye Break</b> (blinking, looking far away, warm hands) is for comfort and screen breaks. It is not a treatment for lazy eye.</p>
+  <p><b>Stop and tell the clinic</b> if Amelia gets headaches, sore eyes, double vision or a turning eye. Turn screen brightness up, sit at arm's length, and take breaks.</p></div></div>`;}
+$('#eyePanel').addEventListener('click',e=>{const t=e.target;
+  if(t.closest('[data-sbook]')){closeEyes();return;}
+  const g=t.closest('[data-eg]');if(g){ac();sfx.found();ES.gid=g.dataset.eg;
+    if(ES.gid==='rest'){ES.view='rest';ES.rest={i:0};eyeRender();return;}
+    ES.view=!ES.ready?'ready':(EYE.mode==='glasses'&&!EYE.checked?'check':'game');if(ES.view==='check')ES.chk={step:0,next:ES.gid};eyeRender();return;}
+  const k=t.closest('[data-ek]');if(k){const v=k.dataset.ek,c=ES.chk;sfx.tap();
+    if(v==='both'||v==='none'){c.step=0;c.msg=v==='both'?'If both pictures show through one lens, the colours are leaking. A grown-up can try a different red or green in ⚙️ Grown-ups, and check the glasses are on properly.':'Check the glasses are on and the screen is bright, then try again.';eyeRender();return;}
+    if(c.step===0){c.right=v;c.step=1;c.msg='';eyeRender();return;}
+    if(v===c.right){c.step=0;c.msg='Hmm, both eyes picked the same picture. Let’s try again: cover one eye at a time.';eyeRender();return;}
+    EYE.inkL=v;EYE.checked=true;saveEye();sfx.found();lspeak('Brilliant! Your glasses are working.','amelia');
+    const nx=c.next;ES.chk={step:0};if(nx){ES.gid=nx;ES.view='game';}else ES.view='menu';eyeRender();
+    if(!nx)eyeToast(`✅ Left eye sees ${eyeInkName('left')}, right eye sees ${eyeInkName('right')}.`);return;}
+  const s=t.closest('[data-eset]');if(s){sfx.tap();const v=s.dataset.v;EYE[s.dataset.eset]=s.dataset.eset==='mins'?+v:v;saveEye();eyeRender();return;}
+  const f=t.closest('[data-efade]');if(f){sfx.tap();EYE.fade=Math.max(10,Math.min(100,EYE.fade+ +f.dataset.efade));saveEye();eyeRender();return;}
+  const rc=t.closest('[data-erc]');if(rc){sfx.tap();EYE.rc=rc.dataset.erc;EYE.checked=false;saveEye();eyeRender();return;}
+  const gc=t.closest('[data-egc]');if(gc){sfx.tap();EYE.gc=gc.dataset.egc;EYE.checked=false;saveEye();eyeRender();return;}
+  const b=t.closest('[data-ey]');if(!b)return;const a=b.dataset.ey;sfx.tap();
+  if(a==='close'){closeEyes();return;}
+  if(a==='menu'){eyeStop();ES.view='menu';ES.gate=null;eyeRender();return;}
+  if(a==='go'){ES.ready=true;ES.view=EYE.mode==='glasses'&&!EYE.checked?'check':'game';if(ES.view==='check')ES.chk={step:0,next:ES.gid};eyeRender();return;}
+  if(a==='again'){eyeStop();ES.view='game';eyeRender();return;}
+  if(a==='check'){eyeStop();ES.view='check';ES.chk={step:0};eyeRender();return;}
+  if(a==='grown'){ES.gate={a:ri(6,9),b:ri(6,9),bad:false};eyeRender();return;}
+  if(a==='gno'){ES.gate=null;eyeRender();return;}
+  if(a==='gok'){const v=+(($('#eyegin')||{}).value||-1);if(v===ES.gate.a*ES.gate.b){ES.gate=null;ES.view='grown';}else ES.gate.bad=true;eyeRender();return;}
+  if(a==='restnext'){clearTimeout(ES.restT);ES.rest.i++;eyeRender();return;}
+});
+
 /* ---------- home menu: every part of the game, one tap away ---------- */
-function whereNow(){if(!$('#artPanel').hidden)return 'art';if(!$('#dressPanel').hidden)return 'dress';
+function whereNow(){if(!$('#eyePanel').hidden)return 'eyes';if(!$('#artPanel').hidden)return 'art';if(!$('#dressPanel').hidden)return 'dress';
   if(!$('#mathPanel').hidden)return MS.subject||'maths';if(!$('#mapPanel').hidden||state.started&&panel.hidden)return 'hunt';return 'start';}
 function openHome(){const here=whereNow(),T=[['start','🏠','Start','#6b8f3a']];
   if(PARENT.hunt)T.push(['hunt','🗺️','Treasure hunt','#3f8a4a']);
-  T.push(['maths','🧮','Maths','#2f8fcf'],['english','📚','English','#8e5bd6'],['science','🔬','Science','#e07a2e'],['geography','🌍','Geography','#1f9fb0'],['history','🏛️','History','#a0522d'],['art','🎨','Art Studio','#c2459a'],['stickers','📒','Stickers','#e6a817']);
+  T.push(['maths','🧮','Maths','#2f8fcf'],['english','📚','English','#8e5bd6'],['science','🔬','Science','#e07a2e'],['geography','🌍','Geography','#1f9fb0'],['history','🏛️','History','#a0522d'],['art','🎨','Art Studio','#c2459a'],['eyes','👀','Eye games','#4b6bd6'],['stickers','📒','Stickers','#e6a817']);
   if(PARENT.dress)T.push(['dress','👗','Dress up','#e2456b']);
   $('#homecard').innerHTML=`<div class="mhead"><button class="marrow" data-homeclose aria-label="Close">✖</button><div class="mtitle"><i>🧭</i><b>Where shall we go?</b></div><span class="mspacer"></span></div>
     <div class="homegrid">${T.map(([k,i,n,c])=>`<button data-home="${k}" class="${k===here?'here':''}" style="background:${c}"><i>${i}</i>${n}</button>`).join('')}</div>`;
@@ -3753,7 +4054,7 @@ function goHome(k){
   if(window.__applyPendingUpdate&&window.__applyPendingUpdate())return;
   ac();if(!state.started){state.started=true;musicPlay();mapWorld=firstOpenWorld();}
   try{speechSynthesis.cancel();}catch(e){}
-  for(const id of ['#homePanel','#sbPanel','#artPanel','#mathPanel','#dressPanel'])$(id).hidden=true;
+  eyeStop();for(const id of ['#homePanel','#sbPanel','#artPanel','#mathPanel','#dressPanel','#eyePanel'])$(id).hidden=true;
   $('#artPanel').classList.remove('full');stage.classList.remove('artfull');ART.full=false;
   if(k==='stickers'){openStickers();return;}
   lensClose();cancelIntro();clearTimeout(state.idle);clearBubbles();clearCall();state.locked=true;state.busy=false;
@@ -3761,6 +4062,7 @@ function goHome(k){
   if(k==='start'){stage.classList.remove('onmap');showStart();return;}
   if(k==='hunt'){showMap(mapWorld);return;}
   if(k==='art'){openArt(PARENT.hunt?'map':'start');return;}
+  if(k==='eyes'){openEyes();return;}
   if(k==='dress'){openDress(PARENT.hunt?'map':'start');return;}
   openMaths(k);}
 $('#homeb').onclick=e=>{e.stopPropagation();ac();sfx.tap();openHome();};
