@@ -269,11 +269,17 @@ button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
 .scbgs button.on{border-color:var(--berry);background:#fff0f4}.scbgs button.lock{opacity:.55}
 .scmain{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*1.2);margin-top:calc(var(--u)*.8)}
 .scbox{position:relative;height:calc(var(--u)*31);aspect-ratio:16/10;border-radius:calc(var(--u)*1.4);overflow:hidden;touch-action:none;box-shadow:0 0 0 calc(var(--u)*.3) #e8dcc6}
-.scbox svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.scit{position:absolute;transform:translate(-50%,-50%) scaleX(var(--f,1));font-family:var(--emoji);line-height:1;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none}
+.scbox>svg{position:absolute;inset:0;width:100%;height:100%;display:block} /* the background only, not the sticker drawings */
+.afloat{position:absolute;z-index:2;transform:translate(-50%,-50%) rotate(var(--r,0deg)) scaleX(var(--f,1));font-family:var(--emoji);line-height:1;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;
+  outline:calc(var(--u)*.3) dashed var(--berry);outline-offset:calc(var(--u)*.3);border-radius:calc(var(--u)*.8)}
+.afbar{position:absolute;z-index:3;left:50%;top:calc(var(--u)*.6);translate:-50% 0;display:flex;gap:calc(var(--u)*.4);background:rgba(255,255,255,.95);border:calc(var(--u)*.25) solid #e8dcc6;border-radius:999px;padding:calc(var(--u)*.35)}
+.afbar button{min-width:calc(var(--u)*4);height:calc(var(--u)*4);border:0;border-radius:999px;background:#fff6e8;font-family:var(--emoji);font-size:calc(var(--u)*1.9);cursor:pointer}
+.afbar .afok{background:var(--berry);color:#fff;font:700 calc(var(--u)*1.6)/1 var(--display);padding:0 .9em}
+.stksvg{display:inline-block;width:1.2em;height:1em;vertical-align:-.12em;overflow:visible}
+.scit{position:absolute;transform:translate(-50%,-50%) rotate(var(--r,0deg)) scaleX(var(--f,1));font-family:var(--emoji);line-height:1;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none}
 .scit.sel{outline:calc(var(--u)*.3) dashed var(--berry);outline-offset:calc(var(--u)*.2);border-radius:calc(var(--u)*.8)}
-.sctools{display:flex;flex-direction:column;gap:calc(var(--u)*.6)}
-.sctools button{width:calc(var(--u)*5.6);height:calc(var(--u)*5.6);border-radius:50%;border:calc(var(--u)*.25) solid #e8dcc6;background:#fff;font-family:var(--emoji);font-size:calc(var(--u)*2.6);cursor:pointer}
+.sctools{display:flex;flex-direction:column;gap:calc(var(--u)*.4)}
+.sctools button{width:calc(var(--u)*4.4);height:calc(var(--u)*4.4);font-size:calc(var(--u)*2.1)!important;border-radius:50%;border:calc(var(--u)*.25) solid #e8dcc6;background:#fff;font-family:var(--emoji);font-size:calc(var(--u)*2.6);cursor:pointer}
 .sctools.off{opacity:.3;pointer-events:none}
 .sctray{flex:none;display:flex;gap:calc(var(--u)*.5);overflow-x:auto;padding:calc(var(--u)*.6) calc(var(--u)*.4);margin-top:calc(var(--u)*.6);background:#fff7e6;border-radius:calc(var(--u)*1.2);scrollbar-width:thin}
 .sctray button{position:relative;flex:none;width:calc(var(--u)*5.6);height:calc(var(--u)*5.6);border:0;border-radius:calc(var(--u)*1);background:#fff;box-shadow:0 calc(var(--u)*.2) 0 #e8dcc6;cursor:pointer}
@@ -2987,7 +2993,70 @@ const sName=s=>SNAMES[STICKERS.indexOf(s)]||'Sticker';
 const RB7=['#e53935','#fb8c00','#fdd835','#43a047','#1e88e5','#3949ab','#8e24aa'];
 const RB_SVG='<svg class="rb7" viewBox="0 0 100 62" aria-hidden="true">'+RB7.map((c,i)=>{const r=44-i*5.2;return `<path d="M${(50-r).toFixed(1)} 56 A${r.toFixed(1)} ${r.toFixed(1)} 0 0 1 ${(50+r).toFixed(1)} 56" fill="none" stroke="${c}" stroke-width="5.4"/>`;}).join('')
   +'<g fill="#fff" stroke="#d5dee8" stroke-width="1.2"><circle cx="9" cy="55" r="6.5"/><circle cx="17" cy="57" r="5"/><circle cx="91" cy="55" r="6.5"/><circle cx="83" cy="57" r="5"/></g></svg>';
-const stk=s=>s==='🌈'?RB_SVG:s;
+/* animals with legs: the emoji for these are only faces, so they are shown with whole bodies.
+   Tiger, bunny and monkey have full-body emoji; the others are drawn here (same cartoon style, 4 legs and a tail). */
+const STK_SUB={'🐯':'🐅','🐰':'🐇','🐵':'🐒'};
+function beast(o){const fl=(x,c)=>`<rect x="${x}" y="58" width="10" height="28" rx="5" fill="${c}"/><ellipse cx="${x+5}" cy="85" rx="6.5" ry="3.6" fill="${o.foot}"/>`;
+  return `<svg viewBox="0 0 120 100" aria-hidden="true"><g stroke="${o.line}" stroke-width="1.6" stroke-linejoin="round">${o.tail||''}${fl(76,o.leg2)}${fl(88,o.leg2)}
+    <ellipse cx="68" cy="58" rx="32" ry="18" fill="${o.body}"/>${o.belly||''}${fl(44,o.leg)}${fl(58,o.leg)}${o.behind||''}${o.ears||''}
+    <circle cx="34" cy="40" r="20" fill="${o.head}"/>${o.face||''}</g></svg>`;}
+const EYES=(c='#222')=>`<circle cx="27" cy="37" r="2.7" fill="${c}" stroke="none"/><circle cx="41" cy="37" r="2.7" fill="${c}" stroke="none"/><circle cx="28" cy="36" r=".9" fill="#fff" stroke="none"/><circle cx="42" cy="36" r=".9" fill="#fff" stroke="none"/>`;
+const SMILE='<path d="M34 49 q-3 4 -6 2 M34 49 q3 4 6 2" fill="none" stroke-width="1.4"/>';
+const STK_SVG={
+ '🦁':beast({line:'#7a4a1e',body:'#f2b544',leg:'#f2b544',leg2:'#e3a43a',foot:'#d08a24',head:'#f6c453',
+   tail:'<path d="M98 54 Q114 42 108 26" fill="none" stroke-width="3"/><circle cx="108" cy="24" r="5.5" fill="#c8641e"/>',
+   behind:'<circle cx="34" cy="40" r="27" fill="#d9822b"/>'+Array.from({length:12},(_,i)=>{const a=i/12*Math.PI*2;return `<circle cx="${(34+Math.cos(a)*26).toFixed(1)}" cy="${(40+Math.sin(a)*26).toFixed(1)}" r="6" fill="#d9822b"/>`;}).join(''),
+   ears:'<circle cx="20" cy="24" r="6" fill="#f6c453"/><circle cx="48" cy="24" r="6" fill="#f6c453"/>',
+   face:'<ellipse cx="34" cy="48" rx="10" ry="7" fill="#fde7b0"/>'+EYES()+'<path d="M30 44 h8 l-4 4z" fill="#6b3a1e"/>'+SMILE}),
+ '🐼':beast({line:'#2b2b2b',body:'#ffffff',leg:'#2b2b2b',leg2:'#2b2b2b',foot:'#111',head:'#ffffff',
+   tail:'<circle cx="101" cy="52" r="4.5" fill="#2b2b2b"/>',belly:'<ellipse cx="52" cy="55" rx="12" ry="16" fill="#2b2b2b"/>',
+   ears:'<circle cx="19" cy="25" r="7" fill="#2b2b2b"/><circle cx="49" cy="25" r="7" fill="#2b2b2b"/>',
+   face:'<ellipse cx="26" cy="40" rx="5.5" ry="7.5" transform="rotate(25 26 40)" fill="#2b2b2b"/><ellipse cx="42" cy="40" rx="5.5" ry="7.5" transform="rotate(-25 42 40)" fill="#2b2b2b"/>'
+     +'<circle cx="27" cy="39" r="2" fill="#fff" stroke="none"/><circle cx="41" cy="39" r="2" fill="#fff" stroke="none"/><ellipse cx="34" cy="48" rx="3.5" ry="2.5" fill="#2b2b2b"/>'+SMILE}),
+ '🦊':beast({line:'#6b2f0c',body:'#f28c28',leg:'#f28c28',leg2:'#e07a1c',foot:'#3a2a22',head:'#f28c28',
+   tail:'<ellipse cx="106" cy="40" rx="9" ry="21" transform="rotate(32 106 40)" fill="#f28c28"/><ellipse cx="113" cy="25" rx="6" ry="7" transform="rotate(32 113 25)" fill="#fff"/>',
+   belly:'<ellipse cx="46" cy="58" rx="9" ry="11" fill="#fff"/>',
+   ears:'<path d="M15 32 L17 8 L31 22Z" fill="#f28c28"/><path d="M53 32 L51 8 L37 22Z" fill="#f28c28"/><path d="M17 8 L18 17 L23 14Z" fill="#3a2a22"/><path d="M51 8 L50 17 L45 14Z" fill="#3a2a22"/>',
+   face:'<path d="M17 43 Q34 64 51 43 Q43 51 34 51 Q25 51 17 43Z" fill="#fff"/>'+EYES()+'<circle cx="34" cy="50" r="3" fill="#2b1a0e"/>'}),
+ '🐨':beast({line:'#4a4f55',body:'#a7b0b8',leg:'#a7b0b8',leg2:'#959ea6',foot:'#6b737a',head:'#a7b0b8',
+   belly:'<ellipse cx="64" cy="63" rx="18" ry="9" fill="#e3e7ea"/>',
+   ears:'<circle cx="15" cy="30" r="11" fill="#a7b0b8"/><circle cx="15" cy="30" r="6" fill="#f1f3f5"/><circle cx="53" cy="30" r="11" fill="#a7b0b8"/><circle cx="53" cy="30" r="6" fill="#f1f3f5"/>',
+   face:EYES()+'<ellipse cx="34" cy="46" rx="5" ry="7" fill="#3a3d42"/>'}),
+ '🐻':beast({line:'#4a2a12',body:'#8b5a2b',leg:'#8b5a2b',leg2:'#7a4d22',foot:'#5c3a1a',head:'#8b5a2b',
+   tail:'<circle cx="101" cy="50" r="4.5" fill="#8b5a2b"/>',
+   ears:'<circle cx="19" cy="24" r="7" fill="#8b5a2b"/><circle cx="19" cy="24" r="3.5" fill="#d2a679"/><circle cx="49" cy="24" r="7" fill="#8b5a2b"/><circle cx="49" cy="24" r="3.5" fill="#d2a679"/>',
+   face:'<ellipse cx="34" cy="48" rx="9" ry="7" fill="#d2a679"/>'+EYES()+'<ellipse cx="34" cy="45" rx="3.5" ry="2.5" fill="#2b1a0e"/>'+SMILE}),
+ '🦄':beast({line:'#9a86c8',body:'#ffffff',leg:'#ffffff',leg2:'#f1ecfb',foot:'#c9b8e8',head:'#ffffff',
+   tail:'<path d="M98 50 Q120 52 112 82 Q106 66 96 60Z" fill="#c89cf0"/><path d="M99 55 Q113 61 106 79 Q102 68 96 62Z" fill="#ff9ccf"/>',
+   behind:'<path d="M44 24 Q64 20 66 46 Q57 37 51 46 Q53 34 44 24Z" fill="#c89cf0"/>',
+   ears:'<path d="M42 24 L47 12 L51 27Z" fill="#fff"/>',
+   face:'<path d="M35 22 L41 1 L45 21Z" fill="#ffd54a"/><path d="M37 15 l6 -2 M38 9 l4 -1.5" stroke="#e0a800"/><path d="M24 22 Q31 13 40 19 Q33 22 29 29Z" fill="#ff9ccf"/>'
+     +'<ellipse cx="32" cy="50" rx="11" ry="8" fill="#ffe3ef"/><circle cx="28" cy="50" r="1.3" fill="#c77" stroke="none"/><circle cx="36" cy="50" r="1.3" fill="#c77" stroke="none"/>'
+     +'<path d="M24 38 q3 3 6 0 M38 38 q3 3 6 0" fill="none" stroke="#333" stroke-width="1.8"/>'})};
+/* the same pictures as images, for drawing stickers onto a canvas (Free Draw, saved scenes) */
+const STK_IMG={};for(const [s,v] of Object.entries(STK_SVG)){const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(v.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="240" height="200" '));STK_IMG[s]=im;}
+const stk=s=>s==='🌈'?RB_SVG:STK_SVG[s]?STK_SVG[s].replace('<svg ','<svg class="stksvg" '):STK_SUB[s]||s;
+/* draw one sticker on a canvas at (x,y), size px, turned r degrees, flipped if f */
+function drawSticker(g,s,x,y,px,r,f){g.save();g.translate(x,y);if(r)g.rotate(r*Math.PI/180);if(f)g.scale(-1,1);
+  if(s==='🌈')drawRainbow(g,0,0,px*1.15);
+  else if(STK_IMG[s]&&STK_IMG[s].complete)g.drawImage(STK_IMG[s],-px*.6,-px*.5,px*1.2,px);
+  else{g.font=`${px}px ${getComputedStyle(document.body).getPropertyValue('--emoji')||'sans-serif'}`;g.textAlign='center';g.textBaseline='middle';g.fillText(STK_SUB[s]||s,0,0);}
+  g.restore();}
+/* two-finger gestures: one finger drags, two fingers pinch (size) and twist (turn).
+   o.down(e,fingers) returns the thing to drag (or null), o.cur() the selected thing for pinching,
+   o.grab/o.move position it, o.apply shows it, o.end runs when all fingers are up. */
+function gestures(box,o){const P=new Map();let drag=null,pinch=null;box._gp=P;
+  box.addEventListener('pointerdown',e=>{const n=P.size,it=o.down?o.down(e,n):null;P.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(n===0){drag=it?{it,...o.grab(it,e)}:null;pinch=null;if(drag)try{box.setPointerCapture(e.pointerId);}catch(err){}}
+    else if(n===1){const c=o.cur&&o.cur();if(c){const [a,b]=[...P.values()];pinch={it:c,d0:Math.hypot(b.x-a.x,b.y-a.y)||1,a0:Math.atan2(b.y-a.y,b.x-a.x),z0:c.z,r0:c.r||0};drag=null;
+      for(const id of P.keys())try{box.setPointerCapture(id);}catch(err){}}}});
+  box.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(pinch&&P.size>=2){e.preventDefault();const [a,b]=[...P.values()],d=Math.hypot(b.x-a.x,b.y-a.y),an=Math.atan2(b.y-a.y,b.x-a.x);
+      pinch.it.z=Math.max(2,Math.min(30,pinch.z0*d/pinch.d0));pinch.it.r=Math.round(pinch.r0+(an-pinch.a0)*180/Math.PI);pinch.moved=true;o.apply(pinch.it);}
+    else if(drag){e.preventDefault();o.move(drag,e);drag.moved=true;o.apply(drag.it);}});
+  const up=e=>{if(!P.has(e.pointerId))return;P.delete(e.pointerId);if(P.size<2)pinch=null;if(P.size===0){drag=null;if(o.end)o.end();}};
+  box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);}
+const stageU=()=>parseFloat(getComputedStyle($('#stage')).getPropertyValue('--u'))||10;
 function drawRainbow(g,x,y,size){const u=size/100,bx=x-50*u,by=y-31*u;g.save();g.lineWidth=5.4*u;g.lineCap='butt';
   RB7.forEach((c,i)=>{const r=(44-i*5.2)*u;g.strokeStyle=c;g.beginPath();g.arc(bx+50*u,by+56*u,r,Math.PI,0);g.stroke();});
   g.fillStyle='#fff';g.strokeStyle='#d5dee8';g.lineWidth=1.2*u;for(const [cx,cy,r] of [[9,55,6.5],[17,57,5],[91,55,6.5],[83,57,5]]){g.beginPath();g.arc(bx+cx*u,by+cy*u,r*u,0,7);g.fill();g.stroke();}g.restore();}
@@ -3322,7 +3391,7 @@ function openArt(from){
 function closeArt(){artFull(false);$('#artPanel').hidden=true;try{speechSynthesis.cancel();}catch(e){}if(ART.from==='map'&&PARENT.hunt)showMap(mapWorld);else{stage.classList.remove('onmap');showStart();}}
 function artSay(t){lspeak(t,'amelia');}
 function artFull(on){ART.full=!!on;$('#artPanel').classList.toggle('full',ART.full);stage.classList.toggle('artfull',ART.full);}
-function artMenu(){ART.view='menu';artFull(false);
+function artMenu(){artCommitFloat();ART.float=null;ART.view='menu';artFull(false);
   const tiles=[['scene','🖼️','Sticker Scenes','Make a picture with your stickers'],['free','🖌️','Free Draw','Paint anything you like!'],['cbn','🔢','Colour by Number','Work out the sums to colour the picture'],['trace','✍️','Trace and Write','Trace numbers, letters and words'],
     ['challenge','💡','Draw Challenge','Draw what the challenge says'],['gallery','🖼️','My Gallery','See your saved pictures']];
   $('#artcard').innerHTML=`<div class="mhead"><button class="marrow" data-aclose aria-label="Back">◀</button><div class="mtitle"><i>🎨</i><b>Art Studio</b><span>Draw, paint and learn</span></div><span class="mspacer"></span></div>
@@ -3348,10 +3417,11 @@ function artCanvasView(title,top,doneLabel){
   if(keep){const k=Math.min(ART.cv.width/keep.width,ART.cv.height/keep.height),dw=keep.width*k,dh=keep.height*k;
     ART.ctx.save();ART.ctx.setTransform(1,0,0,1,0,0);ART.ctx.drawImage(keep,(ART.cv.width-dw)/2,(ART.cv.height-dh)/2,dw,dh);ART.ctx.restore();}
   ART.keep=false;
+  artBindFloat();
   ART.cv.addEventListener('pointerdown',artDown);ART.cv.addEventListener('pointermove',artMove);ART.cv.addEventListener('pointerup',artUp);ART.cv.addEventListener('pointercancel',artUp);
 }
 function artRefresh(){ /* re-render the toolbars but keep the drawing and the guide */
-  const old=ART.cv,oldGuide=ART.guide,u=ART.undo;ART.keep=true;
+  artCommitFloat();const old=ART.cv,oldGuide=ART.guide,u=ART.undo;ART.keep=true;
   const t=ART.task;artCanvasView(ART.vtitle,ART.vtop,ART.vdone);ART.undo=ART.resized?[]:u; // old undo steps don't fit a resized canvas
   if(oldGuide){const g=ART.guide.getContext('2d');g.save();g.setTransform(1,0,0,1,0,0);g.drawImage(oldGuide,0,0,ART.guide.width,ART.guide.height);g.restore();}
   ART.task=t;}
@@ -3371,9 +3441,29 @@ function artSeg(a,b){const c=ART.ctx,s=ART_SIZES[ART.size]*(ART.tool==='pencil'?
 function artDown(e){e.preventDefault();ac();try{ART.cv.setPointerCapture(e.pointerId);}catch(err){}const p=artPt(e);
   if(ART.tool!=='eraser'&&ART.tool!=='stamp'){ART.topBefore=topColours().join();useColour(ART.color);}
   if(ART.tool==='fill'){artPush();artFill(p);if(ART.mirror)artFill({x:ART.w-p.x,y:p.y});sfx.tap();return;}
-  if(ART.tool==='stamp'){artPush();const c=ART.ctx,sz=[34,60,100][ART.size];c.font=`${sz}px ${getComputedStyle(document.body).getPropertyValue('--emoji')||'sans-serif'}`;
-    c.textAlign='center';c.textBaseline='middle';const st=(x,y)=>{if(ART.stamp==='🌈')drawRainbow(c,x,y,sz*1.15);else c.fillText(ART.stamp,x,y);};st(p.x,p.y);if(ART.mirror)st(ART.w-p.x,p.y);sfx.ding();return;}
+  if(ART.tool==='stamp'){
+    const box=$('#artcard .acanvas');if(box&&box._gp&&box._gp.size>0)return; // a second finger: that's a pinch, not a new sticker
+    // the sticker floats on the page first: drag it, pinch it bigger or smaller, twist to turn; it sticks on the next tap or with ✓
+    artCommitFloat();const sz=[34,60,100][ART.size];
+    ART.float={s:ART.stamp,x:p.x/ART.w*100,y:p.y/ART.h*100,z:sz/stageU(),r:0,f:0};artFloatShow();sfx.tap();return;}
   artPush();ART.down=true;ART.last=p;artSeg(p,p);}
+/* the floating sticker in Free Draw (not on the drawing yet) */
+function artFloatShow(){const box=$('#artcard .acanvas');if(!box)return;let el=box.querySelector('.afloat'),bar=box.querySelector('.afbar');const F=ART.float;
+  if(!F){if(el)el.remove();if(bar)bar.remove();return;}
+  if(!el){el=document.createElement('span');el.className='afloat';box.appendChild(el);}
+  if(el.dataset.s!==F.s){el.innerHTML=stk(F.s);el.dataset.s=F.s;}
+  el.style.left=F.x+'%';el.style.top=F.y+'%';el.style.fontSize=`calc(var(--u)*${F.z})`;el.style.setProperty('--r',F.r+'deg');el.style.setProperty('--f',F.f?-1:1);
+  if(!bar){bar=document.createElement('div');bar.className='afbar';
+    bar.innerHTML='<button data-aft="big" aria-label="Bigger">➕</button><button data-aft="small" aria-label="Smaller">➖</button><button data-aft="rotl" aria-label="Turn left">↺</button><button data-aft="rotr" aria-label="Turn right">↻</button><button data-aft="flip" aria-label="Flip">↔️</button><button class="afok" data-aft="ok">✓ Stick it</button><button data-aft="no" aria-label="Take it away">✖</button>';box.appendChild(bar);}}
+function artCommitFloat(){const F=ART.float;if(!F||!ART.ctx)return;ART.float=null;artPush();
+  const x=F.x/100*ART.w,y=F.y/100*ART.h,px=F.z*stageU();drawSticker(ART.ctx,F.s,x,y,px,F.r,F.f);if(ART.mirror)drawSticker(ART.ctx,F.s,ART.w-x,y,px,-F.r,!F.f);
+  artFloatShow();sfx.ding();}
+function artBindFloat(){const box=$('#artcard .acanvas');if(!box)return;
+  const pct=e=>{const r=box.getBoundingClientRect();return [(e.clientX-r.left)/r.width*100,(e.clientY-r.top)/r.height*100];},cl=v=>Math.max(0,Math.min(100,v));
+  gestures(box,{down:(e,n)=>n===0&&ART.float&&(e.target.closest('.afloat')||e.target===ART.cv)?ART.float:null,
+    grab:(it,e)=>{const [x,y]=pct(e);return {dx:it.x-x,dy:it.y-y};},
+    move:(d,e)=>{const [x,y]=pct(e);d.it.x=cl(x+d.dx);d.it.y=cl(y+d.dy);},
+    cur:()=>ART.float,apply:()=>artFloatShow()});}
 function artMove(e){if(!ART.down)return;e.preventDefault();const p=artPt(e);artSeg(ART.last,p);ART.last=p;}
 function artUp(){ART.down=false;
   if(ART.topBefore!=null){if(topColours().join()!==ART.topBefore)artColoursRefresh();ART.topBefore=null;}} // "My colours" changed order: show it
@@ -3519,27 +3609,29 @@ function sceneRender(){
       <div class="atop"><button class="afull" data-scclear>📄 New page</button><button class="adone" data-scsave>💾 Save</button></div></div>
     <div class="scbgs">${SCENES.map(([k,i,n,need])=>{const lock=uniq<need;return `<button class="${k===SC.bg?'on':''}${lock?' lock':''}" data-scbg="${k}" aria-label="${n}"><i>${lock?'🔒':i}</i><small>${lock?need+' ⭐':n}</small></button>`;}).join('')}</div>
     <div class="scmain"><div class="scbox" id="scbox"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice">${sc[4]}</svg>
-        ${SC.items.map((it,k)=>`<span class="scit${k===SC.sel?' sel':''}" data-sci="${k}" style="left:${it.x}%;top:${it.y}%;font-size:calc(var(--u)*${it.z});--f:${it.f?-1:1};z-index:${k+1}">${stk(it.s)}</span>`).join('')}</div>
-      <div class="sctools${sel?'':' off'}"><button data-sct="big" aria-label="Bigger">➕</button><button data-sct="small" aria-label="Smaller">➖</button><button data-sct="flip" aria-label="Flip">↔️</button><button data-sct="front" aria-label="Bring to front">⬆️</button><button data-sct="del" aria-label="Take off">🗑️</button></div></div>
+        ${SC.items.map((it,k)=>`<span class="scit${k===SC.sel?' sel':''}" data-sci="${k}" style="left:${it.x}%;top:${it.y}%;font-size:calc(var(--u)*${it.z});--f:${it.f?-1:1};--r:${it.r||0}deg;z-index:${k+1}">${stk(it.s)}</span>`).join('')}</div>
+      <div class="sctools${sel?'':' off'}"><button data-sct="big" aria-label="Bigger">➕</button><button data-sct="small" aria-label="Smaller">➖</button><button data-sct="rotl" aria-label="Turn left">↺</button><button data-sct="rotr" aria-label="Turn right">↻</button><button data-sct="flip" aria-label="Flip">↔️</button><button data-sct="front" aria-label="Bring to front">⬆️</button><button data-sct="del" aria-label="Take off">✖</button></div></div>
     <div class="sctray">${mine.length?byColour(mine).map(([k,n,c,list])=>`<span class="sccol" style="background:${c}" title="${n}"></span>`+list.map(s=>{const left=scOwned(s)-scUsed(s);return `<button class="${left?'':'none'}" data-scadd="${s}" aria-label="${esc(sName(s))}"><i>${stk(s)}</i><b>${left}</b></button>`;}).join('')).join('')
       :'<p class="recnote">No stickers yet! Win some in the learning games or the treasure hunt.</p>'}</div>`;
-  const box=$('#scbox');box.addEventListener('pointerdown',sceneDown);box.addEventListener('pointermove',sceneMove);box.addEventListener('pointerup',sceneUp);box.addEventListener('pointercancel',sceneUp);}
+  const box=$('#scbox'),pct=(e,r)=>[(e.clientX-r.left)/r.width*100,(e.clientY-r.top)/r.height*100],cl=v=>Math.max(0,Math.min(100,v));
+  // one finger drags a sticker; two fingers (anywhere) make the selected sticker bigger/smaller and turn it
+  gestures(box,{
+    down:(e,n)=>{if(n>0){SC.tapOff=false;return null;}const el=e.target.closest('[data-sci]');
+      if(!el){SC.tapOff=true;return null;}e.preventDefault();ac();SC.tapOff=false;SC.sel=+el.dataset.sci;sceneMark();return SC.items[SC.sel];},
+    grab:(it,e)=>{const [x,y]=pct(e,box.getBoundingClientRect());return {dx:it.x-x,dy:it.y-y};},
+    move:(d,e)=>{const [x,y]=pct(e,box.getBoundingClientRect());d.it.x=cl(x+d.dx);d.it.y=cl(y+d.dy);},
+    cur:()=>SC.items[SC.sel],
+    apply:it=>{const el=box.querySelector(`[data-sci="${SC.items.indexOf(it)}"]`);if(!el)return;el.style.left=it.x+'%';el.style.top=it.y+'%';el.style.fontSize=`calc(var(--u)*${it.z})`;el.style.setProperty('--r',(it.r||0)+'deg');},
+    end:()=>{if(SC.tapOff){SC.sel=-1;sceneMark();}SC.tapOff=false;scSave();}});}
 function sceneMark(){const box=$('#scbox');box.querySelectorAll('.scit').forEach(x=>x.classList.toggle('sel',+x.dataset.sci===SC.sel));
   const tl=$('#artcard .sctools');if(tl)tl.classList.toggle('off',SC.sel<0);}
-function sceneDown(e){const it=e.target.closest('[data-sci]');
-  if(!it){SC.sel=-1;sceneMark();return;}
-  e.preventDefault();ac();const k=+it.dataset.sci;SC.sel=k;sceneMark();
-  SC.drag={k,id:e.pointerId,el:it};try{$('#scbox').setPointerCapture(e.pointerId);}catch(err){}}
-function sceneMove(e){const d=SC.drag;if(!d||d.id!==e.pointerId)return;e.preventDefault();const r=$('#scbox').getBoundingClientRect(),it=SC.items[d.k];
-  it.x=Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100));it.y=Math.max(0,Math.min(100,(e.clientY-r.top)/r.height*100));d.el.style.left=it.x+'%';d.el.style.top=it.y+'%';d.moved=true;}
-function sceneUp(e){const d=SC.drag;if(!d)return;SC.drag=null;if(d.moved)scSave();}
 async function sceneSnapshot(){const sc=SCENES.find(x=>x[0]===SC.bg)||SCENES[0],W=960,H=600;
   const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100" width="${W}" height="${H}" preserveAspectRatio="xMidYMid slice">${sc[4]}</svg>`;
   const img=new Image();await new Promise(res=>{img.onload=res;img.onerror=res;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);});
   const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,W,H);try{g.drawImage(img,0,0,W,H);}catch(e){}
   const box=$('#scbox').getBoundingClientRect(),u=parseFloat(getComputedStyle($('#stage')).getPropertyValue('--u'))||box.width/100,emoji=getComputedStyle(document.body).getPropertyValue('--emoji')||'sans-serif';
   g.textAlign='center';g.textBaseline='middle';
-  for(const it of SC.items){const px=it.z*u/box.width*W;g.save();g.translate(it.x/100*W,it.y/100*H);if(it.f)g.scale(-1,1);g.font=`${px}px ${emoji}`;if(it.s==='🌈')drawRainbow(g,0,0,px*1.15);else g.fillText(it.s,0,0);g.restore();}
+  for(const it of SC.items)drawSticker(g,it.s,it.x/100*W,it.y/100*H,it.z*u/box.width*W,it.r||0,it.f);
   return c.toDataURL('image/jpeg',.88);}
 /* scene buttons */
 $('#artcard').addEventListener('click',async e=>{if(ART.view!=='scene')return;const t=e.target;
@@ -3551,7 +3643,8 @@ $('#artcard').addEventListener('click',async e=>{if(ART.view!=='scene')return;co
     if(SC.items.length>=60){sfx.nope();artSay('Your picture is full!');return;}
     sfx.ding();SC.items.push({s,x:35+Math.random()*30,y:35+Math.random()*30,z:7,f:0});SC.sel=SC.items.length-1;scSave();sceneRender();lspeak(sName(s),'amelia');return;}
   const tl=t.closest('[data-sct]');if(tl&&SC.sel>=0){const it=SC.items[SC.sel],k=tl.dataset.sct;sfx.tap();
-    if(k==='big')it.z=Math.min(22,it.z+1.5);else if(k==='small')it.z=Math.max(3,it.z-1.5);else if(k==='flip')it.f=it.f?0:1;
+    if(k==='big')it.z=Math.min(30,it.z+1.5);else if(k==='small')it.z=Math.max(2,it.z-1.5);else if(k==='flip')it.f=it.f?0:1;
+    else if(k==='rotl')it.r=(it.r||0)-15;else if(k==='rotr')it.r=(it.r||0)+15;
     else if(k==='front'){SC.items.splice(SC.sel,1);SC.items.push(it);SC.sel=SC.items.length-1;}
     else if(k==='del'){SC.items.splice(SC.sel,1);SC.sel=-1;}
     scSave();sceneRender();return;}
@@ -3579,16 +3672,20 @@ $('#artcard').addEventListener('click',async e=>{
   const gc=t.closest('[data-agcols]');if(gc){sfx.tap();try{localStorage.setItem('atf-galcols',gc.dataset.agcols);}catch(err){}
     const g=$('#artcard .agal');if(g)g.style.setProperty('--cols',gc.dataset.agcols);$('#artcard').querySelectorAll('[data-agcols]').forEach(b=>b.classList.toggle('on',b===gc));return;}
   if(t.closest('[data-aset]')){$('#snd').click();return;}
-  if(t.closest('[data-aopen]')){sfx.tap();artOpenPicker();return;}
+  if(t.closest('[data-aopen]')){sfx.tap();artCommitFloat();artOpenPicker();return;}
+  const ft=t.closest('[data-aft]');if(ft&&ART.float){const F=ART.float,k=ft.dataset.aft;
+    if(k==='ok'){artCommitFloat();return;}if(k==='no'){ART.float=null;artFloatShow();sfx.tap();return;}
+    sfx.tap();if(k==='big')F.z=Math.min(30,F.z*1.2);else if(k==='small')F.z=Math.max(2,F.z/1.2);else if(k==='rotl')F.r-=15;else if(k==='rotr')F.r+=15;else if(k==='flip')F.f=F.f?0:1;
+    artFloatShow();return;}
   if(t.closest('[data-apickclose]')){sfx.tap();const b=$('#artcard .apick');if(b)b.remove();return;}
   const ld=t.closest('[data-aload]');if(ld){const p=(ART.pickPics||[]).find(x=>x.id===+ld.dataset.aload);const b=$('#artcard .apick');if(b)b.remove();if(p)artLoadPic(p.img);return;}
   const dw=t.closest('[data-adrawon]');if(dw){const p=(ART.pics||[]).find(x=>x.id===+dw.dataset.adrawon);sfx.found();artFree();if(p)setTimeout(()=>artLoadPic(p.img),50);return;}
   if(t.closest('[data-afull]')){sfx.tap();artFull(!ART.full);try{localStorage.setItem('atf-artfull',ART.full?'1':'0');}catch(err){}artRefresh();artSay(ART.full?'Big drawing space!':'Back to the normal window.');return;}
-  if(t.closest('[data-aundo]')){const u=ART.undo.pop();if(u){ART.ctx.putImageData(u,0,0);sfx.tap();}return;}
-  if(t.closest('[data-aclear]')){artPush();ART.ctx.clearRect(0,0,ART.w,ART.h);sfx.tap();
+  if(t.closest('[data-aundo]')){if(ART.float){ART.float=null;artFloatShow();sfx.tap();return;}const u=ART.undo.pop();if(u){ART.ctx.putImageData(u,0,0);sfx.tap();}return;}
+  if(t.closest('[data-aclear]')){ART.float=null;artFloatShow();artPush();ART.ctx.clearRect(0,0,ART.w,ART.h);sfx.tap();
     if(ART.task&&ART.task.type==='free')artSay('A new page! Your saved pictures are safe in your gallery.');return;}
   if(t.closest('[data-asay]')){if(ART.task)artSay(ART.task.text||'');return;}
-  if(t.closest('[data-adone]')){const k=ART.task&&ART.task.type;
+  if(t.closest('[data-adone]')){artCommitFloat();const k=ART.task&&ART.task.type;
     if(k==='free'){await artSave(artSnapshot(),'My drawing');sfx.found();artSay('Saved to your gallery!');const b=t.closest('[data-adone]');b.textContent='✓ Saved!';setTimeout(()=>{b.textContent='💾 Save';},1500);return;}
     if(k!=='free'&&!ART.undo.length){artSay(k==='trace'?'Trace over the dotted shape with your finger first.':'Draw your picture first, then tap I\'m finished.');return;}
     if(k==='challenge'){await artSave(artSnapshot(),ART.task.text);const p=mp('challenge');p.rounds++;saveM();artReward(3,'Fantastic drawing!','challenge');return;}
@@ -3675,7 +3772,7 @@ function renderStickers(pop){const owned=MPROG._stickers,cnt=s=>owned.filter(x=>
     <div class="sbpage" style="background:${bg}"><h2>${icon} ${name} <small>${have} of 12</small></h2>
       <div class="sbgrid">${list.map((s,k)=>{const c=cnt(s);return `<button class="sbslot ${c?'got':'no'}${pop===k?' pop':''}" data-sbst="${k}" style="--r:${((k*37)%7)-3}deg"><span>${stk(s)}</span>${c>1?`<b>×${c}</b>`:''}</button>`;}).join('')}</div>
       ${have===12?'<div class="sbdone">🎉 Page complete!</div>':''}</div>
-    ${(MPROG._log||[]).length?`<div class="sblog"><b>Latest:</b>${MPROG._log.slice(-5).reverse().map(x=>`<span><i>${x.s}</i>${esc(sName(x.s))} · ${esc(x.g)}</span>`).join('')}</div>`:''}`;}
+    ${(MPROG._log||[]).length?`<div class="sblog"><b>Latest:</b>${MPROG._log.slice(-5).reverse().map(x=>`<span><i>${stk(x.s)}</i>${esc(sName(x.s))} · ${esc(x.g)}</span>`).join('')}</div>`:''}`;}
 document.addEventListener('click',e=>{
   const o=e.target.closest('[data-sbook]');if(o){ac();sfx.found();openStickers(o.dataset.sbook===''?null:+o.dataset.sbook);return;}
   if(!e.target.closest('#sbcard'))return;
