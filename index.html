@@ -3429,8 +3429,15 @@ function artPt(e){const r=ART.cv.getBoundingClientRect();return {x:(e.clientX-r.
 function artPush(){try{ART.undo.push(ART.ctx.getImageData(0,0,ART.cv.width,ART.cv.height));if(ART.undo.length>12)ART.undo.shift();}catch(e){}}
 function artSeg(a,b){const c=ART.ctx,s=ART_SIZES[ART.size]*(ART.tool==='pencil'?.45:ART.tool==='eraser'?1.6:1);
   const pts=ART.mirror?[[a,b],[{x:ART.w-a.x,y:a.y},{x:ART.w-b.x,y:b.y}]]:[[a,b]];
-  /* rainbow colour: the shade moves round the rainbow as the line gets longer */
-  const col=ART.color==='rainbow'?(ART.hue=((ART.hue||0)+Math.hypot(b.x-a.x,b.y-a.y)*1.1)%360,`hsl(${ART.hue},88%,54%)`):ART.color;
+  /* rainbow colour: 7 bands side by side (red ... violet) that follow the finger, like a real rainbow */
+  if(ART.color==='rainbow'&&ART.tool!=='eraser'){const L=Math.hypot(b.x-a.x,b.y-a.y);if(L<.5)return;
+    let nx=-(b.y-a.y)/L,ny=(b.x-a.x)/L;const o=ART.rbN; // smooth the direction a little so the bands don't wobble
+    if(o&&ART.down){nx=o[0]*.6+nx*.4;ny=o[1]*.6+ny*.4;const k=Math.hypot(nx,ny)||1;nx/=k;ny/=k;}ART.rbN=[nx,ny];
+    const band=Math.max(2,s*.55);c.globalCompositeOperation='source-over';c.lineCap='round';c.lineJoin='round';c.lineWidth=band*1.15;
+    for(const [p,q] of pts){const mx=p===a?nx:-nx; // the mirror copy is flipped left-right
+      RB7.forEach((colr,i)=>{const off=(i-3)*band;c.strokeStyle=colr;c.beginPath();c.moveTo(p.x+mx*off,p.y+ny*off);c.lineTo(q.x+mx*off,q.y+ny*off);c.stroke();});}
+    return;}
+  const col=ART.color;
   c.globalCompositeOperation=ART.tool==='eraser'?'destination-out':'source-over';
   for(const [p,q] of pts){
     if(ART.tool==='crayon'){const d=Math.hypot(q.x-p.x,q.y-p.y),n=Math.max(1,Math.ceil(d/2));c.fillStyle=col;
@@ -3446,7 +3453,7 @@ function artDown(e){e.preventDefault();ac();try{ART.cv.setPointerCapture(e.point
     // the sticker floats on the page first: drag it, pinch it bigger or smaller, twist to turn; it sticks on the next tap or with ✓
     artCommitFloat();const sz=[34,60,100][ART.size];
     ART.float={s:ART.stamp,x:p.x/ART.w*100,y:p.y/ART.h*100,z:sz/stageU(),r:0,f:0};artFloatShow();sfx.tap();return;}
-  artPush();ART.down=true;ART.last=p;artSeg(p,p);}
+  artPush();ART.rbN=null;ART.down=true;ART.last=p;artSeg(p,p);}
 /* the floating sticker in Free Draw (not on the drawing yet) */
 function artFloatShow(){const box=$('#artcard .acanvas');if(!box)return;let el=box.querySelector('.afloat'),bar=box.querySelector('.afbar');const F=ART.float;
   if(!F){if(el)el.remove();if(bar)bar.remove();return;}
