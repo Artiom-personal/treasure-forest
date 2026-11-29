@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>[hidden]{display:none!important}img{max-width:100%}body{margin:0}</style>
-<title>Amelia's Treasure Forest</title>
+<title>Amelia's Adventures</title>
+<!-- Amelia's Adventures (was Amelia's Treasure Forest): app 1.7 only accepts online updates that contain the words Treasure Forest, so keep them in this page -->
+<meta name="description" content="Amelia's Adventures: the Treasure Forest hunt, learning games, art and stickers">
 <style>
 @font-face {
   font-family: 'Fredoka';
@@ -941,7 +943,7 @@ async function startRec(key){
     mr.onstop=()=>{stream.getTracks().forEach(t=>t.stop());const blob=new Blob(chunks,{type:mr.mimeType||'audio/webm'});
       if(blob.size>800)recSave(key,blob);RECORDER=null;renderRec();setTimeout(()=>{playClip(key);},150);if(state.started)setTimeout(musicPlay,2500);};
     mr.start();RECORDER={mr,key,t:setTimeout(stopRec,6000)};renderRec();
-  }catch(e){REC.err='The microphone is not allowed. On the tablet, allow the microphone when Android asks (or in Settings → Apps → Amelia\'s Treasure Forest → Permissions).';RECORDER=null;renderRec();}}
+  }catch(e){REC.err='The microphone is not allowed. On the tablet, allow the microphone when Android asks (or in Settings → Apps → Amelia\'s Adventures → Permissions).';RECORDER=null;renderRec();}}
 function stopRec(){if(RECORDER){clearTimeout(RECORDER.t);try{RECORDER.mr.stop();}catch(e){RECORDER=null;}}}
 function renderRec(){
   const who=w=>({amelia:'👧 Amelia',mum:'👩 Mum',dad:'👨 Dad'})[w];
@@ -2027,8 +2029,8 @@ function confetti(){
 function mini(who,cls,caption){const p=PEOPLE[who];
   return `<div class="member"><div class="mini pp ${cls}" style="height:calc(var(--u)*${p.H/18});width:calc(var(--u)*${p.Wd/18})"><div class="body">${p.svg}</div></div><b>${p.name}</b>${caption?`<span>${caption}</span>`:''}</div>`;}
 function showStart(){
-  card.innerHTML=`<h1><em>Amelia's</em>Treasure Forest</h1>
-  <p>Help Amelia, Mum and Dad find the hidden treasure!</p>
+  card.innerHTML=`<h1><em>Amelia's</em>Adventures</h1>
+  <p>${PARENT.hunt?'Help Amelia, Mum and Dad find the hidden treasure in the Treasure Forest!':'Play, learn, draw and collect stickers with Amelia, Mum and Dad!'}</p>
   <div class="family">${mini('dad','wave','Reaches high and lifts rocks')}${mini('mum','','Checks the water with her net')}${mini('amelia','hop','Fits in tiny places')}</div>
   <div class="startbtns">${PARENT.hunt?'<button class="big" id="play">Play</button>':''}${PARENT.dress?'<button class="big dress" id="dressgo">👗 Dress up</button>':''}<button class="big stick" data-sbook>📒 Stickers</button></div>
   <div class="startbtns learn"><span>Learn:</span><button class="big math" id="mathgo">🧮 Maths</button><button class="big eng" id="enggo">📚 English</button><button class="big sci" id="scigo">🔬 Science</button><button class="big art" id="artgo">🎨 Art</button></div>`;
