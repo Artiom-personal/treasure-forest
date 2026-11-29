@@ -541,6 +541,7 @@ button.mrep:active{background:#fff0f4}
 .pgate input{width:calc(var(--u)*9);font:700 calc(var(--u)*2.2)/1 var(--display);padding:.3em .4em;border-radius:.4em;border:2px solid #d8ccb6}
 .pgate .big{font-size:calc(var(--u)*1.8);padding:.4em 1em}
 .pgate span{font:700 calc(var(--u)*1.4)/1 var(--body);color:var(--berry)}
+.pgdone{font:700 calc(var(--u)*1.5)/1.3 var(--body);color:#2f6b3a;margin:0 0 calc(var(--u)*1)}
 .dstyle{font:700 calc(var(--u)*1.6)/1 var(--display);padding:.5em .9em;border-radius:999px;border:calc(var(--u)*.3) solid #e8dcc6;background:#fff;color:var(--ink);cursor:pointer}
 .dstyle.on{border-color:var(--berry);background:#fff0f4}
 .dopts{gap:calc(var(--u)*.75)!important}
@@ -973,20 +974,24 @@ $('#mcard').addEventListener('click',e=>{
 try{if(window.speechSynthesis)speechSynthesis.addEventListener('voiceschanged',()=>{if(!$('#mpanel').hidden&&MUS.view==='sound'&&!$('#mcard select'))renderSound();});}catch(e){}
 $('#mcard').addEventListener('click',e=>{
   const p=e.target.closest('[data-par]');
-  if(p){sfx.tap();Object.assign(PGATE,{ask:true,key:p.dataset.par,a:ri(6,9),b:ri(6,9),bad:false});renderSound();setTimeout(()=>{const i=$('#pgin');if(i)i.focus();},50);return;}
+  if(p){sfx.tap();Object.assign(PGATE,{ask:true,key:p.dataset.par,a:ri(6,9),b:ri(6,9),bad:false,msg:''});renderSound();setTimeout(()=>{const i=$('#pgin');if(i)i.focus();},50);return;}
   if(e.target.closest('[data-pok]')){const v=+(($('#pgin')||{}).value||-1);
-    if(v===PGATE.a*PGATE.b){PARENT[PGATE.key]=!PARENT[PGATE.key];saveParent();PGATE.ask=false;sfx.ding();}else{PGATE.bad=true;sfx.nope();}
+    if(v===PGATE.a*PGATE.b){PGATE.ask=false;sfx.ding();
+      if(PGATE.key==='prog:all'){PROG.all=!PROG.all;saveProg();}
+      else if(PGATE.key==='prog:reset'){PROG.done={};PROG.all=false;saveProg();PGATE.msg='Done: the treasure hunt starts again from level 1.';}
+      else{PARENT[PGATE.key]=!PARENT[PGATE.key];saveParent();}
+      if(!$('#mapPanel').hidden)renderMap();}
+    else{PGATE.bad=true;sfx.nope();}
     renderSound();return;}
+  if(e.target.closest('[data-pno]')){sfx.tap();PGATE.ask=false;renderSound();return;}
 });
 $('#mcard').addEventListener('click',e=>{if(!e.target.closest('[data-upd]'))return;sfx.tap();
   try{AndroidTTS.checkNow();}catch(err){}
   const p=$('#mcard .vinfo');if(p)p.textContent='Checking for updates…';
   setTimeout(()=>{if(!$('#mpanel').hidden&&MUS.view==='sound')renderSound();},6000);});
 $('#mcard').addEventListener('click',e=>{const b=e.target.closest('[data-prog]');if(!b)return;sfx.tap();
-  if(b.dataset.prog==='all'){PROG.all=!PROG.all;saveProg();}
-  else if(!state.confirmReset){state.confirmReset=true;setTimeout(()=>{state.confirmReset=false;if(!$('#mpanel').hidden&&MUS.view==='sound')renderSound();},4000);}
-  else{state.confirmReset=false;PROG.done={};PROG.all=false;saveProg();}
-  renderSound();if(!$('#mapPanel').hidden)renderMap();});
+  Object.assign(PGATE,{ask:true,key:'prog:'+b.dataset.prog,a:ri(6,9),b:ri(6,9),bad:false,msg:''});
+  renderSound();setTimeout(()=>{const i=$('#pgin');if(i){i.focus();i.scrollIntoView({block:'center'});}},50);});
 function renderSound(){
   const card=$('#mcard'),keep=card.scrollTop,vl=card.querySelector('.vlist'),vkeep=vl?vl.scrollTop:0;
   setTimeout(()=>{card.scrollTop=keep;const nl=card.querySelector('.vlist');if(nl)nl.scrollTop=vkeep;},0);
@@ -1000,10 +1005,11 @@ function renderSound(){
   <h2 class="sech">👪 Parent controls</h2>
   <div class="lvset"><button class="mopt${PARENT.hunt?' on':''}" data-par="hunt"><i>🗺️</i><span>Treasure hunt<small>${PARENT.hunt?'On':'Off: only maths shows'}</small></span></button>
     <button class="mopt${PARENT.dress?' on':''}" data-par="dress"><i>👗</i><span>Dress up<small>${PARENT.dress?'On':'Off: hidden'}</small></span></button></div>
-  ${PGATE.ask?`<div class="pgate"><b>Parents only: what is ${PGATE.a} × ${PGATE.b}?</b><input id="pgin" type="number" inputmode="numeric" aria-label="Answer"><button class="big alt" data-pok>OK</button>${PGATE.bad?'<span>Not quite. Try again.</span>':''}</div>`:''}
+  ${PGATE.ask&&!PGATE.key.startsWith('prog:')?pgateHTML():''}
   <h2 class="sech">Levels</h2><div class="lvset">
     <button class="mopt${PROG.all?' on':''}" data-prog="all"><i>🔓</i><span>Unlock all levels<small>${PROG.all?'On: every level is open':'Off: finish one to open the next'}</small></span></button>
-    <button class="mopt" data-prog="reset"><i>🔁</i><span>${state.confirmReset?'Tap again to start over':'Start over'}<small>Clears stars and progress</small></span></button></div>
+    <button class="mopt" data-prog="reset"><i>🔁</i><span>Start over<small>Clears treasure hunt stars and progress</small></span></button></div>
+  ${PGATE.ask&&PGATE.key.startsWith('prog:')?pgateHTML():''}${PGATE.msg&&!PGATE.ask?`<p class="pgdone">${PGATE.msg}</p>`:''}
   <p class="vinfo">${(()=>{try{return window.AndroidTTS&&AndroidTTS.info?esc(String(AndroidTTS.info())):'Website version';}catch(e){return 'Website version';}})()}
     ${window.AndroidTTS&&AndroidTTS.checkNow?' · <button class="mlink" data-upd>Check for updates</button>':''}</p>
   <button class="big" id="mdone">Done</button>`;
@@ -2744,7 +2750,9 @@ const stickerCount=()=>(MPROG._stickers||[]).length;
 /* parent controls: switch off the fun parts so only maths shows */
 const PARENT={hunt:true,dress:true};try{Object.assign(PARENT,JSON.parse(localStorage.getItem('atf-parent')||'{}'));}catch(e){}
 const saveParent=()=>{try{localStorage.setItem('atf-parent',JSON.stringify(PARENT));}catch(e){}};
-const PGATE={ask:false,key:'',a:0,b:0,bad:false};
+const PGATE={ask:false,key:'',a:0,b:0,bad:false,msg:''};
+const PGWHAT={hunt:'switch the treasure hunt',dress:'switch dress up','prog:all':'change level unlocking','prog:reset':'start the treasure hunt over'};
+function pgateHTML(){return `<div class="pgate"><b>Parents only: to ${PGWHAT[PGATE.key]||'change this'}, what is ${PGATE.a} × ${PGATE.b}?</b><input id="pgin" type="number" inputmode="numeric" aria-label="Answer"><button class="big alt" data-pok>OK</button><button class="big" data-pno>Cancel</button>${PGATE.bad?'<span>Not quite. Try again.</span>':''}</div>`;}
 function hatSVG(kind,kid){const hr=kid?29:24,top=(kid?48:46)-hr;
   if(kind==='crown')return `<path d="M${50-hr*.7} ${top+8} L${50-hr*.7} ${top-12} L${50-hr*.35} ${top} L50 ${top-17} L${50+hr*.35} ${top} L${50+hr*.7} ${top-12} L${50+hr*.7} ${top+8}Z" fill="#ffc93c" stroke="#d4a017" stroke-width="2" stroke-linejoin="round"/><circle cx="50" cy="${top+1}" r="3" fill="#e2456b"/><circle cx="${50-hr*.42}" cy="${top+3}" r="2.2" fill="#3fa0e0"/><circle cx="${50+hr*.42}" cy="${top+3}" r="2.2" fill="#4fc3a1"/>`;
   if(kind==='cap')return `<path d="M${50-hr-1} ${top+15} Q50 ${top-16} ${50+hr+1} ${top+15}Z" fill="#3fa0e0"/><path d="M${50+hr*.3} ${top+12} Q${50+hr+18} ${top+10} ${50+hr+20} ${top+17} Q${50+hr*.6} ${top+20} ${50+hr*.2} ${top+16}Z" fill="#2a7ab8"/><circle cx="50" cy="${top-1}" r="3" fill="#2a7ab8"/>`;
