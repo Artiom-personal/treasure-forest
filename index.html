@@ -252,7 +252,26 @@ button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
 #artPanel{z-index:1955;padding-top:calc(var(--u)*6)}
 .artcard{position:relative;width:94%;max-width:none;box-sizing:border-box;height:calc(var(--u)*55);max-height:none;display:flex;flex-direction:column;overflow:hidden;
   padding:calc(var(--u)*1.2) calc(var(--u)*1.6) calc(var(--u)*1.4)}
-.artmenu{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*1.4);margin-top:calc(var(--u)*2)}
+.artmenu{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*1.4);margin-top:calc(var(--u)*2)}
+/* sticker scenes */
+.scbgs{display:flex;gap:calc(var(--u)*.6);justify-content:center;margin-top:calc(var(--u)*.6);flex:none}
+.scbgs button{display:flex;align-items:center;gap:.3em;border:calc(var(--u)*.25) solid #e8dcc6;background:#fff;border-radius:999px;padding:.25em .7em;cursor:pointer;font:700 calc(var(--u)*1.25)/1 var(--display);color:var(--ink)}
+.scbgs button i{font-style:normal;font-family:var(--emoji);font-size:calc(var(--u)*2)}
+.scbgs button.on{border-color:var(--berry);background:#fff0f4}.scbgs button.lock{opacity:.55}
+.scmain{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*1.2);margin-top:calc(var(--u)*.8)}
+.scbox{position:relative;height:calc(var(--u)*31);aspect-ratio:16/10;border-radius:calc(var(--u)*1.4);overflow:hidden;touch-action:none;box-shadow:0 0 0 calc(var(--u)*.3) #e8dcc6}
+.scbox svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.scit{position:absolute;transform:translate(-50%,-50%) scaleX(var(--f,1));font-family:var(--emoji);line-height:1;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none}
+.scit.sel{outline:calc(var(--u)*.3) dashed var(--berry);outline-offset:calc(var(--u)*.2);border-radius:calc(var(--u)*.8)}
+.sctools{display:flex;flex-direction:column;gap:calc(var(--u)*.6)}
+.sctools button{width:calc(var(--u)*5.6);height:calc(var(--u)*5.6);border-radius:50%;border:calc(var(--u)*.25) solid #e8dcc6;background:#fff;font-family:var(--emoji);font-size:calc(var(--u)*2.6);cursor:pointer}
+.sctools.off{opacity:.3;pointer-events:none}
+.sctray{flex:none;display:flex;gap:calc(var(--u)*.5);overflow-x:auto;padding:calc(var(--u)*.6) calc(var(--u)*.4);margin-top:calc(var(--u)*.6);background:#fff7e6;border-radius:calc(var(--u)*1.2);scrollbar-width:thin}
+.sctray button{position:relative;flex:none;width:calc(var(--u)*5.6);height:calc(var(--u)*5.6);border:0;border-radius:calc(var(--u)*1);background:#fff;box-shadow:0 calc(var(--u)*.2) 0 #e8dcc6;cursor:pointer}
+.sctray button i{font-style:normal;font-family:var(--emoji);font-size:calc(var(--u)*3.6);line-height:1}
+.sctray button b{position:absolute;right:-.2em;top:-.2em;min-width:1.5em;height:1.5em;border-radius:999px;background:var(--berry);color:#fff;font:700 calc(var(--u)*1.1)/1.5em var(--body);text-align:center}
+.sctray button.none{opacity:.35}.sctray button.none b{background:#999}
+.sctray .recnote{margin:0 auto}
 .ahead{display:flex;align-items:center;gap:calc(var(--u)*1.2);flex:none}
 .ahead .marrow{width:calc(var(--u)*4.6);height:calc(var(--u)*4.6);font-size:calc(var(--u)*2)}
 .atitle{flex:1;font:700 calc(var(--u)*2.4)/1.1 var(--display);color:var(--moss);text-align:left}
@@ -343,6 +362,18 @@ button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
 .sbslot b{position:absolute;right:-.3em;top:-.4em;background:var(--berry);color:#fff;font:700 calc(var(--u)*1.3)/1 var(--body);padding:.3em .45em;border-radius:999px}
 .sbslot.pop span{animation:sbpop .6s cubic-bezier(.3,1.8,.5,1)}
 @keyframes sbpop{40%{transform:scale(1.4) rotate(-10deg)}}
+.sbacts{display:flex;gap:calc(var(--u)*.6)}
+.sbacts button{display:flex;align-items:center;gap:.35em;border:0;border-radius:999px;padding:.5em .9em;cursor:pointer;font:700 calc(var(--u)*1.45)/1 var(--display);color:#fff;background:#c2459a;box-shadow:0 .15em 0 #8f2e70}
+.sbacts button[data-sbswap]{background:#9a8f80;box-shadow:0 .15em 0 #6f6658}.sbacts button.ready{background:#2f9a6a;box-shadow:0 .15em 0 #1f7a4e;animation:sbglow 1.8s infinite}
+@keyframes sbglow{50%{box-shadow:0 .15em 0 #1f7a4e,0 0 0 .45em rgba(47,154,106,.28)}}
+.sbacts button b{background:#fff;color:var(--ink);border-radius:999px;min-width:1.5em;padding:.15em .35em}
+.swapinfo{flex:none;text-align:center;font:700 calc(var(--u)*1.8)/1.4 var(--display);color:#5a4a3e;margin:calc(var(--u)*1) 0}
+.swapinfo .big{font-size:calc(var(--u)*1.8);padding:.35em .9em;margin-left:.4em}
+.swapgrid{flex:1;min-height:0;overflow-y:auto;display:grid;grid-template-columns:repeat(8,1fr);gap:calc(var(--u)*.7);padding:calc(var(--u)*.4)}
+.swapgrid button{display:flex;flex-direction:column;align-items:center;gap:.2em;border:calc(var(--u)*.25) solid transparent;border-radius:calc(var(--u)*1.2);background:var(--pg,#fff);padding:calc(var(--u)*.6) .2em;cursor:pointer}
+.swapgrid button i{font-style:normal;font-family:var(--emoji);font-size:calc(var(--u)*3.6);line-height:1}
+.swapgrid button small{font:700 calc(var(--u)*1.05)/1.1 var(--body);color:#5a4a3e;text-align:center}
+.swapgrid button.on{border-color:var(--berry);background:#fff0f4}.swapgrid button.cant{opacity:.5}
 .sbdone{position:absolute;left:50%;bottom:calc(var(--u)*-.2);transform:translateX(-50%) rotate(-2deg);background:#e6a817;color:#fff;font:700 calc(var(--u)*1.7)/1 var(--display);padding:.45em 1.2em;border-radius:999px;white-space:nowrap;box-shadow:0 .15em 0 #b07f0c}
 .sbopen{font:700 calc(var(--u)*1.5)/1 var(--display);background:#fff6d6;color:var(--ink);border:calc(var(--u)*.25) solid #e6a817;border-radius:999px;padding:.4em .9em;cursor:pointer;letter-spacing:0;text-transform:none}
 .msticker .sbopen{margin-top:.2em}
@@ -2917,6 +2948,7 @@ const stickerPage=s=>SBOOK.findIndex(p=>p[3].includes(s));
 function giveSticker(from){const owned=MPROG._stickers,missing=p=>p[3].filter(s=>!owned.includes(s));
   const open=SBOOK.filter(p=>missing(p).length).sort((a,b)=>missing(a).length-missing(b).length);
   let st;if(!open.length)st=rnd(STICKERS);else if(Math.random()<.6)st=rnd(missing(open[0]));else st=rnd(missing(rnd(open)));
+  if(MPROG._won==null)MPROG._won=owned.length;MPROG._won++; // every sticker ever won (swaps don't lower it, so hats stay unlocked)
   owned.push(st);if(!MPROG._log)MPROG._log=[];MPROG._log.push({s:st,g:from||'',t:Date.now()});if(MPROG._log.length>40)MPROG._log.shift();
   saveM();return st;}
 /* the sticker card on every win screen: the sticker, its name, which page it belongs to and how full that page is */
@@ -3007,7 +3039,7 @@ function endMaths(){
   p.rounds++;p.right+=first;p.asked+=8;p.best=Math.max(p.best,stars);
   let lvl='';if(first>=7&&p.level<5){p.level++;lvl=`Level up! Next time: level ${p.level}.`;}else if(first<=3&&p.level>1){p.level--;lvl=`Next time will be a bit easier.`;}
   const owned=MPROG._stickers,st=giveSticker(MS.g.icon+' '+MS.g.name);
-  const unlocked=HATS.find(x=>x[3]===owned.length);if(unlocked)lvl+=` 🎁 You unlocked the ${unlocked[2]} in Dress Up!`;
+  const unlocked=HATS.find(x=>x[3]===stickerCount());if(unlocked)lvl+=` 🎁 You unlocked the ${unlocked[2]} in Dress Up!`;
   sfx.fanfare();confetti();
   $('#mathcard').innerHTML=`<div class="mend"><div class="mendtop">
     <div class="mendfam">${mini(MS.g.who,'cheer')}</div>
@@ -3073,7 +3105,7 @@ function patternSVG(p,x1,y1,x2,y2,top){if(!p||p==='plain')return '';const c=top=
 /* hats; the last four are rewards unlocked by collecting maths stickers */
 const HATS=[['none','✖️','No hat'],['crown','👑','Crown'],['cap','🧢','Cap'],['sunhat','👒','Sun hat'],['flowers','🌸','Flower crown'],['wizard','🧙','Wizard hat'],['bunny','🐰','Bunny ears'],
   ['tiara','💎','Tiara',3],['party','🥳','Party hat',5],['pirate','🏴‍☠️','Pirate hat',8],['unicorn','🦄','Unicorn horn',12]];
-const stickerCount=()=>(MPROG._stickers||[]).length;
+const stickerCount=()=>Math.max((MPROG._stickers||[]).length,MPROG._won||0);
 /* parent controls: switch off the fun parts so only maths shows */
 const PARENT={hunt:true,dress:true};try{Object.assign(PARENT,JSON.parse(localStorage.getItem('atf-parent')||'{}'));}catch(e){}
 const saveParent=()=>{try{localStorage.setItem('atf-parent',JSON.stringify(PARENT));}catch(e){}};
@@ -3199,7 +3231,7 @@ function openArt(from){
 function closeArt(){$('#artPanel').hidden=true;try{speechSynthesis.cancel();}catch(e){}if(ART.from==='map'&&PARENT.hunt)showMap(mapWorld);else{stage.classList.remove('onmap');showStart();}}
 function artSay(t){lspeak(t,'amelia');}
 function artMenu(){ART.view='menu';
-  const tiles=[['free','🖌️','Free Draw','Paint anything you like!'],['cbn','🔢','Colour by Number','Work out the sums to colour the picture'],['trace','✍️','Trace and Write','Trace numbers, letters and words'],
+  const tiles=[['scene','🖼️','Sticker Scenes','Make a picture with your stickers'],['free','🖌️','Free Draw','Paint anything you like!'],['cbn','🔢','Colour by Number','Work out the sums to colour the picture'],['trace','✍️','Trace and Write','Trace numbers, letters and words'],
     ['challenge','💡','Draw Challenge','Draw what the challenge says'],['gallery','🖼️','My Gallery','See your saved pictures']];
   $('#artcard').innerHTML=`<div class="mhead"><button class="marrow" data-aclose aria-label="Back">◀</button><div class="mtitle"><i>🎨</i><b>Art Studio</b><span>Draw, paint and learn</span></div><span class="mspacer"></span></div>
     <div class="artmenu">${tiles.map(([k,i,n,d])=>`<button class="mtile" data-amode="${k}"><i>${i}</i><b>${n}</b><small>${d}</small></button>`).join('')}<button class="mtile" data-sbook><i>📒</i><b>Sticker Book</b><small>See all your stickers</small></button></div>`;}
@@ -3268,7 +3300,7 @@ function artSnapshot(){const o=document.createElement('canvas');o.width=ART.cv.w
   t.getContext('2d').drawImage(o,0,0,t.width,t.height);return t.toDataURL('image/jpeg',.85);}
 function artReward(stars,msg,again){
   const owned=MPROG._stickers,st=giveSticker({cbn:'🔢 Colour by Number',trace:'✍️ Trace and Write',challenge:'💡 Draw Challenge'}[again]||'🎨 Art Studio');
-  const unlocked=HATS.find(x=>x[3]===owned.length);sfx.fanfare();confetti();
+  const unlocked=HATS.find(x=>x[3]===stickerCount());sfx.fanfare();confetti();
   const box=document.createElement('div');box.className='areward';
   box.innerHTML=`<div class="stars">${[1,2,3].map(k=>`<span class="${k<=stars?'':'off'}">⭐</span>`).join('')}</div><h1>${msg}</h1>
     ${stickerWinHTML(st)}${unlocked?`<p class="swhat">🎁 ${unlocked[2]} unlocked in Dress up!</p>`:''}
@@ -3347,12 +3379,85 @@ function artViewPic(id){const p=(ART.pics||[]).find(x=>x.id===id);if(!p)return;
   $('#artcard').innerHTML=`<div class="ahead"><button class="marrow" data-agal aria-label="Back to gallery">◀</button><b class="atitle">${esc(p.title||'My picture')}</b>
     <div class="atop"><button data-adelpic="${p.id}" aria-label="Delete">🗑️</button></div></div><div class="aview"><img src="${p.img}" alt=""></div>`;}
 
+/* ---------- sticker scenes: make a picture with the stickers she has won ----------
+   She can place each sticker as many times as she owns it, so spare copies are useful.
+   Extra backgrounds unlock as she collects more different stickers. */
+const SC_STARS=(()=>{let s='',r=7;for(let i=0;i<46;i++){r=(r*9301+49297)%233280;const x=r/233280*160;r=(r*9301+49297)%233280;const y=r/233280*100;s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${i%5?.5:.9}" fill="#fff" opacity="${i%3?.7:1}"/>`;}return s;})();
+const SCENES=[
+ ['garden','🌸','Garden',0,'<rect width="160" height="100" fill="#bfe6ff"/><circle cx="136" cy="18" r="10" fill="#ffd84a"/><ellipse cx="34" cy="20" rx="14" ry="5" fill="#fff"/><ellipse cx="88" cy="14" rx="11" ry="4" fill="#fff"/><path d="M0 60 Q40 50 80 58 T160 55 V100 H0Z" fill="#8fd17c"/><path d="M0 74 Q50 64 100 73 T160 70 V100 H0Z" fill="#5aa846"/>'],
+ ['beach','🏖️','Beach',0,'<rect width="160" height="100" fill="#9fdcff"/><circle cx="28" cy="18" r="10" fill="#ffd84a"/><ellipse cx="110" cy="16" rx="13" ry="4" fill="#fff"/><rect y="42" width="160" height="26" fill="#3aa6e0"/><path d="M0 46 q8 -3 16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0" stroke="#bfe9ff" stroke-width="1.4" fill="none"/><path d="M0 66 Q60 58 160 64 V100 H0Z" fill="#f3d9a0"/>'],
+ ['sea','🐠','Under the Sea',0,'<defs><linearGradient id="scsea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd3f5"/><stop offset="1" stop-color="#1f6fa8"/></linearGradient></defs><rect width="160" height="100" fill="url(#scsea)"/><path d="M0 86 Q40 78 80 86 T160 84 V100 H0Z" fill="#e9cf91"/><path d="M20 88 q-4 -10 0 -20 q4 -8 0 -16 M26 88 q4 -8 0 -16 M140 86 q-5 -12 0 -24 q4 -8 -1 -14" stroke="#3c9a4e" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="60" cy="30" r="2" fill="none" stroke="#fff" stroke-width=".6"/><circle cx="64" cy="22" r="1.4" fill="none" stroke="#fff" stroke-width=".6"/><circle cx="110" cy="40" r="2.4" fill="none" stroke="#fff" stroke-width=".6"/>'],
+ ['space','🚀','Space',0,'<rect width="160" height="100" fill="#141b3d"/>'+SC_STARS+'<circle cx="128" cy="24" r="12" fill="#e9c46a"/><ellipse cx="128" cy="24" rx="20" ry="4" fill="none" stroke="#f4a261" stroke-width="1.6"/><circle cx="26" cy="80" r="16" fill="#cfd6e6"/><circle cx="20" cy="76" r="3" fill="#b3bccf"/><circle cx="31" cy="86" r="2.4" fill="#b3bccf"/>'],
+ ['castle','🏰','Fairy Castle',25,'<defs><linearGradient id="sccas" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d5ff"/><stop offset="1" stop-color="#ffe9f3"/></linearGradient></defs><rect width="160" height="100" fill="url(#sccas)"/><path d="M0 70 Q40 60 80 68 T160 64 V100 H0Z" fill="#9ad38a"/><g fill="#f4b6d2" stroke="#d987ad" stroke-width=".8"><rect x="62" y="34" width="36" height="34"/><rect x="54" y="26" width="10" height="42"/><rect x="96" y="26" width="10" height="42"/><rect x="74" y="20" width="12" height="16"/></g><g fill="#a77bd6"><path d="M53 26 L59 14 L65 26Z"/><path d="M95 26 L101 14 L107 26Z"/><path d="M73 20 L80 6 L87 20Z"/></g><path d="M74 68 V56 Q80 50 86 56 V68Z" fill="#8a5a8f"/>'],
+ ['snow','⛄','Snowy Day',40,'<rect width="160" height="100" fill="#cfe8ff"/><path d="M0 50 L30 24 L52 44 L80 16 L112 46 L134 28 L160 50 V100 H0Z" fill="#eef6ff"/><path d="M0 66 Q50 56 100 66 T160 62 V100 H0Z" fill="#fff"/><g fill="#fff">'+[[12,10],[40,30],[70,8],[98,26],[124,12],[148,34],[22,44],[88,40]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.2"/>`).join('')+'</g>'],
+ ['rainbow','🌈','Rainbow Land',60,'<rect width="160" height="100" fill="#e6f6ff"/><g fill="none" stroke-width="5">'+['#e2456b','#f6a23b','#ffd84a','#5aa846','#3fa0e0','#8e5bd6'].map((c,i)=>`<path d="M${30+i*5} 74 A${50-i*5} ${50-i*5} 0 0 1 ${130-i*5} 74" stroke="${c}"/>`).join('')+'</g><path d="M0 72 Q50 64 100 72 T160 68 V100 H0Z" fill="#8fd17c"/>'],
+ ['party','🎉','Party Time',80,'<rect width="160" height="100" fill="#ffe3ec"/><path d="M0 6 Q40 18 80 6 T160 6" stroke="#b07a9a" stroke-width=".8" fill="none"/>'+Array.from({length:12},(_,i)=>`<path d="M${4+i*13} ${8+Math.sin(i)*2} l5 9 l5 -9Z" fill="${['#e2456b','#ffd84a','#3fa0e0','#5aa846'][i%4]}"/>`).join('')+'<rect y="76" width="160" height="24" fill="#f7c98b"/><path d="M0 76 H160" stroke="#d9a86a" stroke-width="1"/>']];
+const SC={bg:'garden',items:[],sel:-1};try{Object.assign(SC,JSON.parse(localStorage.getItem('atf-scene')||'{}'));SC.sel=-1;}catch(e){}
+const scSave=()=>{try{localStorage.setItem('atf-scene',JSON.stringify({bg:SC.bg,items:SC.items}));}catch(e){}};
+const scUniq=()=>new Set(MPROG._stickers).size;
+const scOwned=s=>MPROG._stickers.filter(x=>x===s).length;
+const scUsed=s=>SC.items.filter(x=>x.s===s).length;
+function sceneOpen(){ART.view='scene';
+  // a swap can leave fewer copies than are placed: take the extras off the picture
+  for(const s of new Set(SC.items.map(x=>x.s))){let extra=scUsed(s)-scOwned(s);for(let i=SC.items.length-1;i>=0&&extra>0;i--)if(SC.items[i].s===s){SC.items.splice(i,1);extra--;}}
+  const sc=SCENES.find(x=>x[0]===SC.bg&&scUniq()>=x[3])||SCENES[0];SC.bg=sc[0];sceneRender();
+  if(!MPROG._stickers.length)artSay('Win stickers in the learning games, then make a picture with them here!');
+  else artSay('Tap a sticker to put it in your picture. Drag it to move it.');}
+function sceneRender(){
+  const uniq=scUniq(),sc=SCENES.find(x=>x[0]===SC.bg)||SCENES[0],mine=STICKERS.filter(s=>scOwned(s)>0),sel=SC.items[SC.sel];
+  $('#artcard').innerHTML=`<div class="ahead"><button class="marrow" data-amenu aria-label="Back to Art Studio">◀</button><b class="atitle">🖼️ Sticker Scenes</b>
+      <div class="atop"><button data-scclear aria-label="Clear the picture">🗑️</button><button class="adone" data-scsave>💾 Save</button></div></div>
+    <div class="scbgs">${SCENES.map(([k,i,n,need])=>{const lock=uniq<need;return `<button class="${k===SC.bg?'on':''}${lock?' lock':''}" data-scbg="${k}" aria-label="${n}"><i>${lock?'🔒':i}</i><small>${lock?need+' ⭐':n}</small></button>`;}).join('')}</div>
+    <div class="scmain"><div class="scbox" id="scbox"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice">${sc[4]}</svg>
+        ${SC.items.map((it,k)=>`<span class="scit${k===SC.sel?' sel':''}" data-sci="${k}" style="left:${it.x}%;top:${it.y}%;font-size:calc(var(--u)*${it.z});--f:${it.f?-1:1};z-index:${k+1}">${it.s}</span>`).join('')}</div>
+      <div class="sctools${sel?'':' off'}"><button data-sct="big" aria-label="Bigger">➕</button><button data-sct="small" aria-label="Smaller">➖</button><button data-sct="flip" aria-label="Flip">↔️</button><button data-sct="front" aria-label="Bring to front">⬆️</button><button data-sct="del" aria-label="Take off">🗑️</button></div></div>
+    <div class="sctray">${mine.length?mine.map(s=>{const left=scOwned(s)-scUsed(s);return `<button class="${left?'':'none'}" data-scadd="${s}" aria-label="${esc(sName(s))}"><i>${s}</i><b>${left}</b></button>`;}).join('')
+      :'<p class="recnote">No stickers yet! Win some in the learning games or the treasure hunt.</p>'}</div>`;
+  const box=$('#scbox');box.addEventListener('pointerdown',sceneDown);box.addEventListener('pointermove',sceneMove);box.addEventListener('pointerup',sceneUp);box.addEventListener('pointercancel',sceneUp);}
+function sceneMark(){const box=$('#scbox');box.querySelectorAll('.scit').forEach(x=>x.classList.toggle('sel',+x.dataset.sci===SC.sel));
+  const tl=$('#artcard .sctools');if(tl)tl.classList.toggle('off',SC.sel<0);}
+function sceneDown(e){const it=e.target.closest('[data-sci]');
+  if(!it){SC.sel=-1;sceneMark();return;}
+  e.preventDefault();ac();const k=+it.dataset.sci;SC.sel=k;sceneMark();
+  SC.drag={k,id:e.pointerId,el:it};try{$('#scbox').setPointerCapture(e.pointerId);}catch(err){}}
+function sceneMove(e){const d=SC.drag;if(!d||d.id!==e.pointerId)return;e.preventDefault();const r=$('#scbox').getBoundingClientRect(),it=SC.items[d.k];
+  it.x=Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100));it.y=Math.max(0,Math.min(100,(e.clientY-r.top)/r.height*100));d.el.style.left=it.x+'%';d.el.style.top=it.y+'%';d.moved=true;}
+function sceneUp(e){const d=SC.drag;if(!d)return;SC.drag=null;if(d.moved)scSave();}
+async function sceneSnapshot(){const sc=SCENES.find(x=>x[0]===SC.bg)||SCENES[0],W=960,H=600;
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100" width="${W}" height="${H}" preserveAspectRatio="xMidYMid slice">${sc[4]}</svg>`;
+  const img=new Image();await new Promise(res=>{img.onload=res;img.onerror=res;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);});
+  const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,W,H);try{g.drawImage(img,0,0,W,H);}catch(e){}
+  const box=$('#scbox').getBoundingClientRect(),u=parseFloat(getComputedStyle($('#stage')).getPropertyValue('--u'))||box.width/100,emoji=getComputedStyle(document.body).getPropertyValue('--emoji')||'sans-serif';
+  g.textAlign='center';g.textBaseline='middle';
+  for(const it of SC.items){const px=it.z*u/box.width*W;g.save();g.translate(it.x/100*W,it.y/100*H);if(it.f)g.scale(-1,1);g.font=`${px}px ${emoji}`;g.fillText(it.s,0,0);g.restore();}
+  return c.toDataURL('image/jpeg',.88);}
+/* scene buttons */
+$('#artcard').addEventListener('click',async e=>{if(ART.view!=='scene')return;const t=e.target;
+  const bg=t.closest('[data-scbg]');if(bg){const sc=SCENES.find(x=>x[0]===bg.dataset.scbg);
+    if(scUniq()<sc[3]){sfx.nope();artSay(`Collect ${sc[3]} different stickers to unlock ${sc[2]}! You have ${scUniq()}.`);return;}
+    sfx.tap();SC.bg=sc[0];scSave();sceneRender();return;}
+  const ad=t.closest('[data-scadd]');if(ad){const s=ad.dataset.scadd;
+    if(scOwned(s)-scUsed(s)<=0){sfx.nope();artSay(`You have used all your ${sName(s).toLowerCase()} stickers. Win another one to use it again!`);return;}
+    if(SC.items.length>=60){sfx.nope();artSay('Your picture is full!');return;}
+    sfx.ding();SC.items.push({s,x:35+Math.random()*30,y:35+Math.random()*30,z:7,f:0});SC.sel=SC.items.length-1;scSave();sceneRender();lspeak(sName(s),'amelia');return;}
+  const tl=t.closest('[data-sct]');if(tl&&SC.sel>=0){const it=SC.items[SC.sel],k=tl.dataset.sct;sfx.tap();
+    if(k==='big')it.z=Math.min(22,it.z+1.5);else if(k==='small')it.z=Math.max(3,it.z-1.5);else if(k==='flip')it.f=it.f?0:1;
+    else if(k==='front'){SC.items.splice(SC.sel,1);SC.items.push(it);SC.sel=SC.items.length-1;}
+    else if(k==='del'){SC.items.splice(SC.sel,1);SC.sel=-1;}
+    scSave();sceneRender();return;}
+  if(t.closest('[data-scclear]')){if(!SC.items.length)return;if(!SC.sure){SC.sure=true;artSay('Tap the bin again to clear your picture.');setTimeout(()=>{SC.sure=false;},3000);return;}
+    SC.sure=false;SC.items=[];SC.sel=-1;scSave();sfx.tap();sceneRender();return;}
+  if(t.closest('[data-scsave]')){if(!SC.items.length){artSay('Put some stickers in your picture first!');return;}
+    const b=t.closest('[data-scsave]');b.textContent='…';await artSave(await sceneSnapshot(),'Sticker scene');sfx.fanfare();confetti();artSay('Beautiful! Your sticker picture is saved in your gallery.');
+    b.textContent='✓ Saved!';setTimeout(()=>{const x=$('#artcard [data-scsave]');if(x)x.textContent='💾 Save';},1600);return;}
+});
+
 /* ---------- art buttons ---------- */
 $('#artcard').addEventListener('click',async e=>{
   const t=e.target;
   if(t.closest('[data-aclose]')){sfx.tap();closeArt();return;}
   if(t.closest('[data-amenu]')){sfx.tap();artMenu();return;}
-  const m=t.closest('[data-amode]');if(m){ac();sfx.found();const k=m.dataset.amode;({free:artFree,cbn:artCBN,trace:artTrace,challenge:artChallenge,gallery:artGallery})[k]();return;}
+  const m=t.closest('[data-amode]');if(m){ac();sfx.found();const k=m.dataset.amode;({free:artFree,cbn:artCBN,trace:artTrace,challenge:artChallenge,gallery:artGallery,scene:sceneOpen})[k]();return;}
   const ag=t.closest('[data-aagain]');if(ag){sfx.tap();({free:artFree,cbn:artCBN,trace:artTrace,challenge:artChallenge})[ag.dataset.aagain]();return;}
   const tl=t.closest('[data-atool]');if(tl){sfx.tap();ART.tool=tl.dataset.atool;artRefresh();return;}
   const sz=t.closest('[data-asize]');if(sz){sfx.tap();ART.size=+sz.dataset.asize;artRefresh();return;}
@@ -3424,10 +3529,26 @@ function openStickers(page){
   if(page==null||page<0){const owned=MPROG._stickers,last=owned[owned.length-1];page=last?Math.max(0,stickerPage(last)):0;}
   SBK.page=page;renderStickers();$('#sbPanel').hidden=false;
   const n=new Set(MPROG._stickers).size;lspeak(n?`Your sticker book! You have ${n} different stickers.`:'Your sticker book! Play the learning games to win stickers.','amelia');}
+/* spare stickers = extra copies of ones she already has; 3 spares swap for any missing sticker */
+const SWAP_COST=3;
+const spareCount=()=>MPROG._stickers.length-new Set(MPROG._stickers).size;
+function sbHeadBtns(){const sp=spareCount();
+  return `<div class="sbacts"><button data-sbscene>🖼️ Make a picture</button><button data-sbswap class="${sp>=SWAP_COST?'ready':''}">🔄 Swap spares <b>${sp}</b></button></div>`;}
+function renderSwap(){const owned=MPROG._stickers,sp=spareCount(),missing=STICKERS.filter(s=>!owned.includes(s)),pick=SBK.pick;
+  $('#sbcard').innerHTML=`<div class="mhead"><button class="marrow" data-sbback aria-label="Back to the sticker book">◀</button>
+      <div class="mtitle"><i>🔄</i><b>Swap Shop</b><span>${sp} spare sticker${sp===1?'':'s'} · ${SWAP_COST} spares = 1 new sticker</span></div><span class="mspacer"></span></div>
+    <div class="swapinfo">${!missing.length?'🎉 You have every sticker! Amazing!'
+      :sp>=SWAP_COST?(pick?`Swap ${SWAP_COST} spares for the <b>${esc(sName(pick))}</b> ${pick}? <button class="big" data-swapyes>✅ Yes, swap!</button> <button class="big alt" data-swapno>No</button>`:'Choose a sticker you want! It costs 3 spare stickers.')
+      :`You need ${SWAP_COST} spare stickers to swap. Spares are extra copies (the ×2, ×3 ones). Keep winning games to get more!`}</div>
+    <div class="swapgrid">${missing.map(s=>`<button class="${sp>=SWAP_COST?'':'cant'}${pick===s?' on':''}" data-swappick="${s}" style="--pg:${SBOOK[stickerPage(s)][2]}"><i>${s}</i><small>${esc(sName(s))}</small></button>`).join('')}</div>`;}
+function doSwap(st){const owned=MPROG._stickers;if(MPROG._won==null)MPROG._won=owned.length; // remember how many she had won before spending any
+  for(let k=0;k<SWAP_COST;k++){const counts={};owned.forEach(x=>counts[x]=(counts[x]||0)+1);
+    const top=Object.keys(counts).filter(x=>counts[x]>1).sort((a,b)=>counts[b]-counts[a])[0];if(!top)return false;owned.splice(owned.lastIndexOf(top),1);}
+  owned.push(st);if(!MPROG._log)MPROG._log=[];MPROG._log.push({s:st,g:'🔄 Swap Shop',t:Date.now()});if(MPROG._log.length>40)MPROG._log.shift();saveM();return true;}
 function renderStickers(pop){const owned=MPROG._stickers,cnt=s=>owned.filter(x=>x===s).length,uniq=new Set(owned).size;
   const [icon,name,bg,list]=SBOOK[SBK.page],have=list.filter(s=>owned.includes(s)).length;
   $('#sbcard').innerHTML=`<div class="mhead"><button class="marrow" data-sbclose aria-label="Close">◀</button>
-      <div class="mtitle"><i>📒</i><b>My Sticker Book</b><span>${uniq} of ${STICKERS.length} different · ${owned.length} won</span></div><span class="mspacer"></span></div>
+      <div class="mtitle"><i>📒</i><b>My Sticker Book</b><span>${uniq} of ${STICKERS.length} different · ${owned.length} stickers</span></div>${sbHeadBtns()}</div>
     <div class="sbtabs">${SBOOK.map((p,k)=>{const h=p[3].filter(s=>owned.includes(s)).length;return `<button class="${k===SBK.page?'on':''}${h===12?' full':''}" data-sbpage="${k}" aria-label="${p[1]}"><i>${p[0]}</i><small>${h===12?'⭐':h+'/12'}</small></button>`;}).join('')}</div>
     <div class="sbpage" style="background:${bg}"><h2>${icon} ${name} <small>${have} of 12</small></h2>
       <div class="sbgrid">${list.map((s,k)=>{const c=cnt(s);return `<button class="sbslot ${c?'got':'no'}${pop===k?' pop':''}" data-sbst="${k}" style="--r:${((k*37)%7)-3}deg"><span>${s}</span>${c>1?`<b>×${c}</b>`:''}</button>`;}).join('')}</div>
@@ -3437,6 +3558,18 @@ document.addEventListener('click',e=>{
   const o=e.target.closest('[data-sbook]');if(o){ac();sfx.found();openStickers(o.dataset.sbook===''?null:+o.dataset.sbook);return;}
   if(!e.target.closest('#sbcard'))return;
   if(e.target.closest('[data-sbclose]')){sfx.tap();$('#sbPanel').hidden=true;try{speechSynthesis.cancel();}catch(err){}return;}
+  if(e.target.closest('[data-sbscene]')){ac();sfx.found();$('#sbPanel').hidden=true;
+    if($('#artPanel').hidden)openArt(PARENT.hunt&&state.started?'map':'start');if(!state.started){state.started=true;musicPlay();mapWorld=firstOpenWorld();}sceneOpen();return;}
+  if(e.target.closest('[data-sbswap]')){sfx.found();SBK.pick=null;renderSwap();const sp=spareCount();
+    lspeak(sp>=SWAP_COST?`You have ${sp} spare stickers. Swap 3 spares for any sticker you want!`:`You have ${sp} spare stickers. You need 3 to swap.`,'amelia');return;}
+  if(e.target.closest('[data-sbback]')){sfx.tap();SBK.pick=null;renderStickers();return;}
+  const sw=e.target.closest('[data-swappick]');if(sw){const s=sw.dataset.swappick;
+    if(spareCount()<SWAP_COST){sfx.nope();lspeak(`You need 3 spare stickers to get the ${sName(s).toLowerCase()}.`,'amelia');return;}
+    sfx.tap();SBK.pick=s;renderSwap();lspeak(`The ${sName(s).toLowerCase()}! Tap yes to swap.`,'amelia');return;}
+  if(e.target.closest('[data-swapno]')){sfx.tap();SBK.pick=null;renderSwap();return;}
+  if(e.target.closest('[data-swapyes]')){const s=SBK.pick;SBK.pick=null;if(!s||spareCount()<SWAP_COST)return renderSwap();
+    if(doSwap(s)){sfx.fanfare();confetti();SBK.page=stickerPage(s);renderStickers(SBOOK[SBK.page][3].indexOf(s));
+      lspeak(`Hooray! You swapped for the ${sName(s).toLowerCase()} sticker!`,'amelia');}return;}
   const p=e.target.closest('[data-sbpage]');if(p){sfx.tap();SBK.page=+p.dataset.sbpage;renderStickers();const P=SBOOK[SBK.page],h=P[3].filter(s=>MPROG._stickers.includes(s)).length;
     lspeak(h===12?`${P[1]}. You finished this page!`:`${P[1]}. You have ${h} of 12.`,'amelia');return;}
   const s=e.target.closest('[data-sbst]');if(s){const k=+s.dataset.sbst;if(s.classList.contains('got')){sfx.ding();renderStickers(k);const st=SBOOK[SBK.page][3][k],c=MPROG._stickers.filter(x=>x===st).length;lspeak(sName(st)+(c>1?`. You have ${c} of these!`:''),'amelia');}else{sfx.tap();lspeak('A mystery sticker! Play a game to win it.','amelia');}}
