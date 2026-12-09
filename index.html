@@ -264,8 +264,33 @@ button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
 /* eye games: a plain white full-screen page (needed for red-green glasses) */
 #eyePanel{position:fixed;inset:0;z-index:3200;background:#fff;display:flex;flex-direction:column;color:var(--ink);font-family:var(--body)}
 #eyePanel[hidden]{display:none}
+/* singing studio: same full-screen page as the eye games */
+#singPanel{position:fixed;inset:0;z-index:3200;background:#fff;display:flex;flex-direction:column;color:var(--ink);font-family:var(--body)}
+#singPanel[hidden]{display:none}
+#singcv{flex:1;width:100%;min-height:0;display:block;touch-action:none}
+.big.sing{background:#7b3fc4;box-shadow:0 .18em 0 #552a8a}
+.big.help{background:#d84315;box-shadow:0 .18em 0 #9f2f0d}
+.mbtn.t-help{background:linear-gradient(#ff8a65,#d84315);font-size:calc(var(--u)*2.3);min-width:calc(var(--u)*13);padding:0 .7em}
+.mbtn.t-help small{display:block;font-size:calc(var(--u)*1.5);opacity:.95;line-height:1.15;margin-top:.15em}
+.slyr{flex:none;text-align:center;font:700 calc(var(--u)*3)/1.3 var(--display);padding:calc(var(--u)*.4) calc(var(--u)*2)}
+.slyr span,.kara span{border-radius:.3em;padding:0 .1em;transition:background .1s}.slyr span.on,.kara span.on{background:#ffe082;color:#7b3fc4}
+.sbtns{flex:none;display:flex;gap:calc(var(--u)*1);justify-content:center;align-items:center;min-height:calc(var(--u)*6);padding-bottom:calc(var(--u)*1)}
+.sbtns .big{font-size:calc(var(--u)*2);padding:.45em 1.1em}
+.kara{text-align:center;max-width:calc(var(--u)*90)}.kara .kcur{font:700 calc(var(--u)*5)/1.3 var(--display)}.kara .knext{font:700 calc(var(--u)*2.6)/1.3 var(--display);color:#aaa;margin-top:calc(var(--u)*1.5)}
+.kara.small .kcur{font-size:calc(var(--u)*3.2)}.kara.small .knext{font-size:calc(var(--u)*1.8)}
+.srec{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*1.6);margin:calc(var(--u)*1.4) 0}
+.srec b{font:700 calc(var(--u)*2.4)/1 var(--display);min-width:calc(var(--u)*14)}
+.srecb{width:calc(var(--u)*11);height:calc(var(--u)*11);border-radius:50%;border:calc(var(--u)*.5) solid #f3c2cf;background:#fff;font-size:calc(var(--u)*5);cursor:pointer}
+.srecb.on{animation:pulse 1s infinite;border-color:#e2456b}
+.slist div{display:flex;align-items:center;gap:calc(var(--u)*1);padding:calc(var(--u)*.6) 0;border-bottom:calc(var(--u)*.15) solid #f2eee6}
+.slist b{flex:1;font:700 calc(var(--u)*1.8)/1.2 var(--display)}.slist small{font:700 calc(var(--u)*1.3)/1 var(--body);color:#7a6a5c}.slist p{font:700 calc(var(--u)*1.6)/1 var(--body);color:#7a6a5c}
+.swarm{display:flex;align-items:center;gap:calc(var(--u)*3)}
+.smeter{width:calc(var(--u)*3);height:calc(var(--u)*13);border-radius:999px;background:#f3eefa;display:flex;align-items:flex-end;overflow:hidden}
+.smeter i{display:block;width:100%;height:5%;border-radius:999px;transition:height .08s}
+.snote{text-align:center;font:700 calc(var(--u)*1.4)/1.3 var(--body);color:#7a6a5c}
+@keyframes pulse{50%{transform:scale(1.06)}}
 .big.eyes{background:#4b6bd6;box-shadow:0 .18em 0 #2f4aa8}
-.startbtns:not(.learn){gap:calc(var(--u)*1.2)}.startbtns:not(.learn) .big{font-size:calc(var(--u)*2.2);padding:.5em .85em}
+.startbtns:not(.learn){gap:calc(var(--u)*1)}.startbtns:not(.learn) .big{font-size:calc(var(--u)*2);padding:.5em .75em}
 .eyetop{flex:none;display:flex;align-items:center;gap:calc(var(--u)*1.2);padding:calc(var(--u)*.7) calc(var(--u)*1.2);border-bottom:calc(var(--u)*.2) solid #eee}
 .eyetop .marrow{width:calc(var(--u)*5);height:calc(var(--u)*5);flex:none}
 .eyett{font:700 calc(var(--u)*2.2)/1 var(--display);white-space:nowrap}
@@ -541,8 +566,8 @@ button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
 .mbtn.t-his small{display:block;font-size:calc(var(--u)*1.55);opacity:.95;line-height:1.15;margin-top:.15em}
 .mbtn .be{display:block;font-style:normal;font-family:var(--emoji);font-size:calc(var(--u)*3.6);line-height:1}
 /* five subjects: keep the start screen's Learn row and the hub tabs on one line */
-.startbtns.learn{gap:calc(var(--u)*.9)}
-.startbtns.learn .big{font-size:calc(var(--u)*1.9);padding:.45em .6em}
+.startbtns.learn{gap:calc(var(--u)*.7)}
+.startbtns.learn .big{font-size:calc(var(--u)*1.7);padding:.45em .55em}
 .subtabs{flex-wrap:wrap}.subtabs button{font-size:calc(var(--u)*1.6);padding:.42em .8em}
 .mbtn.t-geo{background:linear-gradient(#5fd3e0,#1f9fb0);font-size:calc(var(--u)*2.5);min-width:calc(var(--u)*13);padding:0 .7em}
 .mbtn.t-geo small{display:block;font-size:.6em;opacity:.9}
@@ -916,6 +941,7 @@ button.mlink{background:none;border:0;padding:0;font:inherit;color:var(--berry);
   <div id="artPanel" class="overlay" hidden><div class="card artcard" id="artcard"></div></div>
   <div id="sbPanel" class="overlay" hidden><div class="card sbcard" id="sbcard"></div></div>
   <div id="eyePanel" hidden></div>
+  <div id="singPanel" hidden></div>
   <div id="homePanel" class="overlay" hidden><div class="card homecard" id="homecard"></div></div>
   <div id="mpanel" class="overlay" hidden><div class="card" id="mcard"></div></div>
   <input type="file" id="mfile" accept="audio/*" multiple>
@@ -2199,8 +2225,8 @@ function showStart(){
   card.innerHTML=`<h1><em>Amelia's</em>Adventures</h1>
   <p>${PARENT.hunt?'Help Amelia, Mum and Dad find the hidden treasure in the Treasure Forest!':'Play, learn, draw and collect stickers with Amelia, Mum and Dad!'}</p>
   <div class="family">${mini('dad','wave','Reaches high and lifts rocks')}${mini('mum','','Checks the water with her net')}${mini('amelia','hop','Fits in tiny places')}</div>
-  <div class="startbtns">${PARENT.hunt?'<button class="big" id="play">Play</button>':''}${PARENT.dress?'<button class="big dress" id="dressgo">👗 Dress up</button>':''}<button class="big stick" data-sbook>📒 Stickers</button><button class="big art" id="artgo">🎨 Art</button><button class="big eyes" id="eyego">👀 Eyes</button></div>
-  <div class="startbtns learn"><span>Learn:</span><button class="big math" id="mathgo">🧮 Maths</button><button class="big eng" id="enggo">📚 English</button><button class="big sci" id="scigo">🔬 Science</button><button class="big geo" id="geogo">🌍 Geography</button><button class="big his" id="hisgo">🏛️ History</button></div>`;
+  <div class="startbtns">${PARENT.hunt?'<button class="big" id="play">Play</button>':''}${PARENT.dress?'<button class="big dress" id="dressgo">👗 Dress up</button>':''}<button class="big stick" data-sbook>📒 Stickers</button><button class="big art" id="artgo">🎨 Art</button><button class="big eyes" id="eyego">👀 Eyes</button><button class="big sing" id="singgo">🎤 Sing</button></div>
+  <div class="startbtns learn"><span>Learn:</span><button class="big math" id="mathgo">🧮 Maths</button><button class="big eng" id="enggo">📚 English</button><button class="big sci" id="scigo">🔬 Science</button><button class="big geo" id="geogo">🌍 Geography</button><button class="big his" id="hisgo">🏛️ History</button><button class="big help" id="helpgo">🚒 Helpers</button></div>`;
   panel.hidden=false;
   if($('#play'))$('#play').onclick=()=>{ac();sfx.found();state.started=true;musicPlay();showMap(firstOpenWorld());};
   $('#mathgo').onclick=()=>{ac();sfx.found();state.started=true;musicPlay();mapWorld=firstOpenWorld();openMaths('maths');};
@@ -2208,8 +2234,10 @@ function showStart(){
   $('#scigo').onclick=()=>{ac();sfx.found();state.started=true;musicPlay();mapWorld=firstOpenWorld();openMaths('science');};
   $('#geogo').onclick=()=>{ac();sfx.found();state.started=true;musicPlay();mapWorld=firstOpenWorld();openMaths('geography');};
   $('#hisgo').onclick=()=>{ac();sfx.found();state.started=true;musicPlay();mapWorld=firstOpenWorld();openMaths('history');};
+  $('#helpgo').onclick=()=>{ac();sfx.found();state.started=true;musicPlay();mapWorld=firstOpenWorld();openMaths('helpers');};
   $('#artgo').onclick=()=>{ac();sfx.found();state.started=true;musicPlay();mapWorld=firstOpenWorld();openArt('start');};
   $('#eyego').onclick=()=>{ac();sfx.found();state.started=true;musicPlay();mapWorld=firstOpenWorld();openEyes();};
+  $('#singgo').onclick=()=>{ac();sfx.found();state.started=true;mapWorld=firstOpenWorld();openSing();};
   if($('#dressgo'))$('#dressgo').onclick=()=>{ac();sfx.found();if(!state.started){state.started=true;musicPlay();}openDress('start');};
 }
 function showDone(){
@@ -3020,9 +3048,121 @@ Object.assign(START_LEVEL,{thennow:1,fire:1,people:1,events:1,toys:1,timeline:1,
 Object.assign(SSTRIPS,{thennow:['linear-gradient(#fff3d6,#ffd98a)','🕯💡🐎🚗🪀🎮📜📖'],fire:['linear-gradient(#ffe3d6,#ffc49a)','🔥🍞🏠🪣🔥🧱👑🔥'],
   people:['linear-gradient(#efe6ff,#d6c4ff)','🏮🌙🚀💡🩺🚌🗳👑'],events:['linear-gradient(#e6f4ff,#c4e4ff)','🎆🌺🌙🎆🌺🌙🎆🌺'],
   toys:['linear-gradient(#ffe3ec,#ffd0e0)','🧸🪀🔵🪁🧸🪀🔵🪁'],timeline:['linear-gradient(#fff6c8,#ffe27a)','⏳📅🔎📜⏳📅🔎📜']});
-const SUBJECTS={maths:['🧮','Maths',()=>MGAMES],english:['📚','English',()=>EGAMES],science:['🔬','Science',()=>SGAMES],geography:['🌍','Geography',()=>GGAMES],history:['🏛️','History',()=>HGAMES]};
-const GAME=id=>MGAMES[id]||EGAMES[id]||SGAMES[id]||GGAMES[id]||HGAMES[id];
-const subjOf=id=>EGAMES[id]?'english':SGAMES[id]?'science':GGAMES[id]?'geography':HGAMES[id]?'history':'maths';
+/* ---- People Who Help Us: firefighters, medical, police, armed forces, 999 (UK) ---- */
+const WB={
+ fire:[['📞','What number do you call in the UK if there is a fire?','999',['123','555'],1,'Call 999 and ask for the fire service.'],
+  ['🚒','What do firefighters drive?','a fire engine',['an ice cream van','a tractor'],1,'Fire engines carry water, hoses and ladders.'],
+  ['💦','What do firefighters spray on most fires?','water',['orange juice','glitter'],1,'Their hoses spray lots of water.'],
+  ['⛑️','Firefighters wear a strong … to protect their head.','helmet',['party hat','crown'],1,'Helmets keep their heads safe from falling things.'],
+  ['🔥','If you see a fire, what should you do?','tell a grown-up and get out',['hide under the bed','try to put it out yourself'],1,'Get out, stay out and call 999.'],
+  ['🔊','What beeps loudly to warn us about smoke?','a smoke alarm',['a doorbell','a microwave'],1,'Smoke alarms beep to wake us up if there is smoke.'],
+  ['🚪','In a fire, once you are outside you should…','stay out',['go back for your toys','go back for your pet'],2,'Get out, stay out! Never go back in. Tell the firefighters about pets.'],
+  ['🧎','Smoke rises up. If there is smoke, you should…','crawl low on the floor',['stand on a chair','climb up high'],2,'The cleaner air is near the floor.'],
+  ['🤚','Before opening a door in a fire, a grown-up checks it with the…','back of the hand',['tongue','nose'],2,'If the door is hot, do not open it. Fire may be behind it.'],
+  ['🔋','How often should grown-ups test the smoke alarm?','once a month',['once every 10 years','never'],2,'Press the test button once a month.'],
+  ['🪔','Matches and lighters are…','only for grown-ups',['toys','fun to play with'],2,'If you find matches or a lighter, give them to a grown-up.'],
+  ['🏢','Firefighters wait for calls at the…','fire station',['bus stop','castle'],2,'They are ready to go day and night.'],
+  ['👕','If your clothes catch fire, you should…','stop, drop and roll',['run fast','jump up and down'],3,'Stop, drop to the ground, cover your face with your hands and roll.'],
+  ['🗺️','A fire escape plan shows…','how to get out of your home',['where the toys are','the way to school'],3,'Make a plan with your family and choose a meeting place outside.'],
+  ['🪜','Why do fire engines have long ladders?','to reach people high up',['to pick apples','to wash windows'],3,'Ladders help rescue people from high windows.'],
+  ['🌊','As well as fires, firefighters rescue people from…','floods and car crashes',['bad dreams','boring days'],3,'Firefighters help in lots of different emergencies.'],
+  ['😷','Firefighters carry air on their backs so they don\'t breathe in…','smoke',['flowers','biscuits'],3,'Smoke is very dangerous to breathe.']],
+ medic:[['🚑','What takes very poorly people to hospital fast?','an ambulance',['a fire engine','a bus'],1,'Ambulances have flashing lights and sirens.'],
+  ['🩺','A doctor listens to your heart with a…','stethoscope',['telescope','trumpet'],1,'A stethoscope makes your heartbeat sound louder.'],
+  ['🏥','Where do very poorly people go to get better?','hospital',['library','supermarket'],1,'Doctors and nurses work in hospitals.'],
+  ['🩹','If you cut your knee a little, a grown-up can put on a…','plaster',['sticker','sock'],1,'A plaster keeps a small cut clean.'],
+  ['🧼','How can you stop germs spreading?','wash your hands with soap',['lick your fingers','sneeze on friends'],1,'Wash with soap and water for about 20 seconds.'],
+  ['🦷','Who looks after your teeth?','a dentist',['a vet','a pilot'],1,'Visit the dentist and brush twice a day.'],
+  ['🧑‍⚕️','People who drive ambulances and help at emergencies are…','paramedics',['pirates','postal workers'],2,'Paramedics look after you on the way to hospital.'],
+  ['🌡️','A thermometer checks if you have a…','high temperature',['toothache','haircut'],2,'A high temperature is called a fever.'],
+  ['💊','You should only take medicine…','when a grown-up gives it to you',['whenever you like','because it looks like sweets'],2,'The wrong medicine can make you ill.'],
+  ['🤧','When you sneeze, use a…','tissue',['your friend\'s sleeve','your hands then touch the toys'],2,'Catch it in a tissue, put it in the bin, then wash your hands.'],
+  ['🐶','A doctor for animals is a…','vet',['dentist','chef'],2,'Vets look after pets and farm animals.'],
+  ['💊','Who gives out medicine at the chemist?','a pharmacist',['a firefighter','a farmer'],2,'Pharmacists know all about medicines.'],
+  ['🔥','If you burn your finger, hold it under…','cool running water',['butter','a hot tap'],3,'Cool a burn under cool running water for 20 minutes and tell a grown-up.'],
+  ['👃','If you have a nosebleed, you should…','lean forward and pinch the soft part of your nose',['lie flat','tip your head right back'],3,'Lean forward, pinch the soft part and breathe through your mouth.'],
+  ['🦴','A picture that shows the bones inside you is an…','X-ray',['email','map'],3,'X-rays show if a bone is broken.'],
+  ['💪','A broken arm is kept still with a hard…','cast',['balloon','scarf'],3,'A cast helps the bone mend straight.'],
+  ['💓','Your heart pumps … around your body.','blood',['air','juice'],3,'Your heart is a strong muscle.'],
+  ['🚁','What can fly very poorly people to hospital from far away?','an air ambulance',['a hot air balloon','a rocket'],3,'Air ambulances are helicopters that can land in fields.']],
+ police:[['🚓','In the UK, police cars have flashing … lights.','blue',['pink','purple'],1,'Police cars, fire engines and ambulances all flash blue lights.'],
+  ['🛒','If you are lost in a shop, who can you ask for help?','someone who works there',['nobody','a person outside in a car'],1,'Stay where you are and ask someone who works there, or a police officer.'],
+  ['🚦','Before crossing the road you should…','stop, look and listen',['run across','close your eyes'],1,'Stop at the kerb, look both ways and listen for traffic.'],
+  ['🚶','At a crossing, wait for the…','green man',['red man','blue man'],1,'Cross when the green man shows and the road is clear.'],
+  ['🐕','Police dogs are great at…','sniffing out hidden things',['flying','painting'],1,'Dogs have amazing noses!'],
+  ['👮','Police officers help to keep us…','safe',['hungry','sleepy'],1,'They help when people are in danger or something is stolen.'],
+  ['🏠','Why is it good to know your address?','so helpers can find you',['to sing it','it is not useful'],2,'Learn your address and a grown-up\'s phone number.'],
+  ['🦓','A crossing with black and white stripes is a…','zebra crossing',['lion crossing','panda path'],2,'Cars should stop for people waiting at a zebra crossing.'],
+  ['🛑','The people who help children cross the road near school hold a…','lollipop stop sign',['fishing rod','umbrella'],2,'They are called school crossing patrols, or lollipop ladies and men!'],
+  ['🚲','When you ride a bike you should wear a…','helmet',['crown','swimming cap'],2,'A helmet protects your head.'],
+  ['🍬','If someone you don\'t know offers you sweets or a lift, you should…','say no and tell a grown-up you trust',['go with them','keep it a secret'],2,'Never go anywhere with someone you don\'t know.'],
+  ['🐴','Some police officers ride…','horses',['camels','dinosaurs'],2,'Mounted police ride horses in busy crowds.'],
+  ['📻','Police officers talk to each other with a…','radio',['tin can phone','trumpet'],3,'Radios help them call for help quickly.'],
+  ['🔍','Police can find out who touched something from their…','fingerprints',['shoelaces','hair clips'],3,'Everyone\'s fingerprints are different!'],
+  ['🚗','In the car, children should sit in a…','car seat with a seatbelt',['the boot','a grown-up\'s lap'],3,'Seatbelts and car seats keep you safe.'],
+  ['🅿️','Don\'t cross the road between…','parked cars',['clouds','flowers'],3,'Parked cars hide you from drivers.'],
+  ['🔦','When walking in the dark, wear something…','bright or shiny',['all black','invisible'],3,'Bright and reflective clothes help drivers see you.']],
+ army:[['🪖','People in the Army are called…','soldiers',['sailors','astronauts'],1,'Soldiers work in the Army.'],
+  ['⚓','People in the Royal Navy work on…','ships',['trains','ponies'],1,'The Navy sails ships and submarines.'],
+  ['✈️','The RAF (Royal Air Force) flies…','planes and helicopters',['kites','balloons'],1,'RAF pilots fly planes and helicopters.'],
+  ['🌿','Army uniforms are green and brown so soldiers can…','blend in with the countryside',['be seen from space','look like flowers'],1,'This is called camouflage.'],
+  ['🌊','When there are big floods, soldiers can help by…','filling sandbags and rescuing people',['going swimming','having a party'],1,'The armed forces help in emergencies at home too.'],
+  ['🦎','Blending in with what is around you is called…','camouflage',['decorating','dancing'],2,'Chameleons and soldiers both use camouflage!'],
+  ['🎒','Soldiers carry their things in a big…','rucksack',['suitcase with wheels','lunchbox'],2,'They carry food, water and a sleeping bag.'],
+  ['🫡','Soldiers greet officers with a…','salute',['high five','wink'],2,'A salute is a sign of respect.'],
+  ['🌉','Army engineers can quickly build…','bridges',['cakes','sandcastles'],2,'Engineers build bridges, roads and camps.'],
+  ['🎺','Military bands play music at…','parades and ceremonies',['bedtime','the dentist'],2,'Like the Changing of the Guard at Buckingham Palace.'],
+  ['🚢','A Navy ship that can go under the sea is a…','submarine',['sailing boat','pedalo'],2,'Submarines can stay under water for weeks.'],
+  ['💂','The guards at Buckingham Palace wear tall fluffy hats called…','bearskins',['beanies','helmets'],2,'They make the guards look very tall and grand.'],
+  ['🌺','On Remembrance Day we remember people who…','died in wars',['won races','built houses'],3,'We wear poppies and stay silent for two minutes.'],
+  ['🧭','Soldiers find their way with a map and a…','compass',['spoon','clock'],3,'A compass shows which way is north.'],
+  ['🩹','Army medics are trained to…','help people who are hurt',['cook pancakes','paint pictures'],3,'The Army has medics, cooks, drivers, engineers and musicians.'],
+  ['🤝','The Army, the Royal Navy and the RAF together are called the…','armed forces',['Royal Mail','post office'],3,'They help keep the country safe.'],
+  ['🏕️','Soldiers sleeping outdoors might sleep in a…','tent',['castle','treehouse'],3,'They learn how to live outdoors.']]
+};
+/* 999: which service? [emoji, what happened, service, level, why] */
+const W999=[['🔥','A house is on fire.','fire',1,'Fire needs the fire service.'],['🤕','Someone fell and is badly hurt and can\'t get up.','amb',1,'An ambulance brings paramedics.'],
+  ['🦹','A burglar is breaking into a house.','police',1,'The police stop crimes.'],['😮‍💨','Grandpa suddenly can\'t breathe properly.','amb',1,'Trouble breathing is an emergency: ambulance.'],
+  ['💨','Thick smoke is coming out of a window.','fire',1,'Smoke means fire: fire service.'],['🌲','A fire is spreading through a wood.','fire',2,'The fire service puts out big outdoor fires too.'],
+  ['🧒','A little child is lost and nobody can find them.','police',2,'The police help find missing people.'],['😵','Someone has fainted and won\'t wake up.','amb',2,'Call an ambulance quickly.'],
+  ['⛵','A boat is sinking out at sea.','coast',2,'At the seaside, ask for the coastguard.'],['🐕','Your dog has a sore paw.','no',2,'Not 999. Phone the vet.'],
+  ['🎈','You lost your balloon.','no',2,'Not an emergency. 999 is only for real emergencies.'],['🧗','A person is stuck on a cliff by the sea.','coast',3,'The coastguard rescues people at the coast.'],
+  ['🏊','Someone is in trouble swimming in the sea.','coast',3,'Ask for the coastguard. At a beach, tell the lifeguard too.'],['🍝','You are hungry and dinner is late.','no',3,'Not an emergency!'],
+  ['📺','The TV won\'t turn on.','no',3,'Not an emergency. Ask a grown-up.'],['🥜','Someone\'s face is swelling up after eating nuts.','amb',3,'A bad allergy is an emergency: ambulance.'],
+  ['🚨','Someone is being hurt by another person.','police',3,'The police keep people safe.']];
+const W999L={fire:'🚒 Fire',amb:'🚑 Ambulance',police:'🚓 Police',coast:'🛟 Coastguard',no:'🙅 Not 999'};
+/* Who uses this? [emoji, thing, helper, level] */
+const WKIT=[['🧯','a fire extinguisher','firefighter',1],['🚒','a fire engine','firefighter',1],['🩺','a stethoscope','doctor',1],['🚓','a police car','police officer',1],
+  ['🪥','a toothbrush and mirror','dentist',1],['🩹','plasters and bandages','nurse',1],['🐶','a poorly puppy','vet',1],['📮','a bag of letters','postal worker',1],
+  ['🪖','a camouflage helmet','soldier',2],['⚓','an anchor and a ship','sailor',2],['🛩️','a jet plane','pilot',2],['🛟','a rescue ring','lifeguard',2],
+  ['🚑','an ambulance','paramedic',2],['🐕‍🦺','a sniffer dog','police officer',2],['🪜','a very tall ladder','firefighter',2],['🛑','a lollipop STOP sign','school crossing patrol',2],
+  ['🌡️','a thermometer','nurse',3],['🧭','a map and compass in the woods','soldier',3],['🔍','fingerprint powder','police officer',3],['🚁','an air ambulance','paramedic',3],['💊','medicines on shelves','pharmacist',3]];
+const WHO_E={firefighter:'🧑‍🚒',doctor:'👩‍⚕️','police officer':'👮',dentist:'🦷',nurse:'🧑‍⚕️',vet:'🐾','postal worker':'📬',soldier:'💂',sailor:'🚢',pilot:'🧑‍✈️',lifeguard:'🏖️',paramedic:'🧑‍⚕️','school crossing patrol':'🦺',pharmacist:'🏪'};
+const WGAMES={
+ wfire:{name:'Fire Station',icon:'🚒',topic:'Firefighters and fire safety',who:'dad',theme:'wfire',btn:'help',intro:"Firefighters are brave helpers! Let's learn how they help, and how to stay safe from fire.",make(L){return bankQ(L,WB.fire);}},
+ wmedic:{name:'Doctors and Nurses',icon:'🚑',topic:'Hospitals, ambulances and first aid',who:'mum',theme:'wmedic',btn:'help',intro:"Doctors, nurses and paramedics help us get better. Let's find out how!",make(L){return bankQ(L,WB.medic);}},
+ wpolice:{name:'Police Patrol',icon:'🚓',topic:'Police, road safety and being lost',who:'dad',theme:'wpolice',btn:'help',intro:"Police officers help keep everyone safe. Let's learn some safety rules too!",make(L){return bankQ(L,WB.police);}},
+ warmy:{name:'Army, Navy and RAF',icon:'🪖',topic:'The armed forces and how they help',who:'amelia',theme:'warmy',btn:'help',intro:"Soldiers, sailors and pilots help keep the country safe, and help in floods and storms!",make(L){return bankQ(L,WB.army);}},
+ w999:{name:'Call 999',icon:'☎️',topic:'Emergencies: which service do you need?',who:'mum',theme:'w999',btn:'help',
+  intro:"In an emergency, call 999. They will ask: which service do you need? Fire, ambulance, police or coastguard?",
+  make(L){const pool=W999.filter(x=>x[3]<=L),[e,t,a,,why]=freshPick(pool.length?pool:W999,x=>x[1]),opts=L<=1?['fire','amb','police']:['fire','amb','police','coast','no'];
+    return {cls:'eng sciq',show:`<div class="sci"><span class="semoji">${e}</span><div class="sq">${esc(t)}<br><small>Which service do you need?</small></div></div>`,say:`${t} Which service do you need?`,
+      ans:a,opts:L<=1?shuffle(opts):opts,labels:W999L,hint:`<p class="hsmall">${esc(why)}</p>`,hintSay:why};}},
+ wkit:{name:'Who Uses This?',icon:'🧰',topic:'Match helpers to their things',who:'amelia',theme:'wkit',btn:'help',intro:"Every helper has special things for their job. Who uses this?",
+  make(L){const pool=WKIT.filter(x=>x[3]<=L),[e,t,a]=freshPick(pool.length?pool:WKIT,x=>x[1]),others=shuffle([...new Set(WKIT.map(x=>x[2]))].filter(h=>h!==a)).slice(0,L>=3?3:2),labels={};
+    for(const h of [a,...others])labels[h]=`<i class="be">${WHO_E[h]||'🙂'}</i><small>${h}</small>`;
+    return {cls:'eng sciq',show:`<div class="sci"><span class="semoji big">${e}</span><div class="sq">Who uses ${esc(t)}?</div></div>`,say:`Who uses ${t}?`,ans:a,opts:shuffle([a,...others]),labels,
+      hint:`<p class="hsmall">A ${esc(a)} uses ${esc(t)}.</p>`,hintSay:`A ${a} uses ${t}.`};}},
+ wmixed:{name:'Mixed Challenge',icon:'🌟',topic:'A bit of everything',who:'mum',theme:'mixed',btn:'help',intro:"A helpers mixed challenge! You can do it!",
+  make(){const ids=Object.keys(WGAMES).filter(k=>k!=='wmixed'),id=rnd(ids);return WGAMES[id].make(mp(id).level);}}
+};
+Object.assign(START_LEVEL,{wfire:1,wmedic:1,wpolice:1,warmy:1,w999:1,wkit:1,wmixed:1});
+Object.assign(SSTRIPS,{wfire:['linear-gradient(#ffe3d6,#ffc49a)','🚒🔥🧯🪜🚒💦⛑️🔥'],wmedic:['linear-gradient(#e6f4ff,#c4e4ff)','🚑🩺🏥🩹💊🦷🌡️🚑'],
+  wpolice:['linear-gradient(#e3e9ff,#c4d0ff)','🚓👮🚦🦓🐕🐴📻🚓'],warmy:['linear-gradient(#e7efd9,#c9d8a8)','🪖⚓✈️🚢🎺🌉🧭💂'],
+  w999:['linear-gradient(#ffe3e3,#ffc4c4)','☎️🚒🚑🚓🛟☎️🚒🚑'],wkit:['linear-gradient(#fff3d6,#ffd98a)','🧯🩺🚓🪥🛟📮⚓🪜']});
+const SUBJECTS={maths:['🧮','Maths',()=>MGAMES],english:['📚','English',()=>EGAMES],science:['🔬','Science',()=>SGAMES],geography:['🌍','Geography',()=>GGAMES],history:['🏛️','History',()=>HGAMES],helpers:['🚒','Helpers',()=>WGAMES]};
+const GAME=id=>MGAMES[id]||EGAMES[id]||SGAMES[id]||GGAMES[id]||HGAMES[id]||WGAMES[id];
+const subjOf=id=>EGAMES[id]?'english':SGAMES[id]?'science':GGAMES[id]?'geography':HGAMES[id]?'history':WGAMES[id]?'helpers':'maths';
 const STRIPS={block:['linear-gradient(#d8f0ff,#a8d8ff)','🧱🧱🧱🧱🧱🧱🧱🧱'],coin:['linear-gradient(#fff3d6,#ffd98a)','🍎🍌🥕🧀🍞🥛🍓🥚'],clock:['linear-gradient(#ffe3ec,#ffd0e0)','🌅🥣🎒🏫🍎⚽🛁🌙'],
   slice:['linear-gradient(#e3f7d6,#bfe8a8)','🧺🍓🥪🧃🍰🍇🧁🍌'],gem:['linear-gradient(#efe6ff,#d6c4ff)','🔷🔶🟣🟢🔺⭐💗🟦'],mixed:['linear-gradient(#fff6c8,#ffe27a)','🌟🌟🌟🌟🌟🌟🌟🌟']};
 /* sticker book: 8 themed pages of 12 (the first 24 stickers are spread through them, so nothing she has is lost) */
@@ -3247,7 +3387,7 @@ $('#mathcard').addEventListener('click',e=>{
 function reportText(){
   const d=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
   let t=`📝 Amelia's learning report, ${d}\n`;const played=[];
-  for(const [title,SET] of [['🧮 MATHS',MGAMES],['📚 ENGLISH',EGAMES],['🔬 SCIENCE',SGAMES],['🌍 GEOGRAPHY',GGAMES],['🏛️ HISTORY',HGAMES]]){t+=`\n${title}`;
+  for(const [title,SET] of [['🧮 MATHS',MGAMES],['📚 ENGLISH',EGAMES],['🔬 SCIENCE',SGAMES],['🌍 GEOGRAPHY',GGAMES],['🏛️ HISTORY',HGAMES],['🚒 HELPERS',WGAMES]]){t+=`\n${title}`;
     for(const [id,g] of Object.entries(SET)){const p=mp(id),pc=p.asked?Math.round(p.right/p.asked*100):0;
       if(p.asked)played.push([g.name,pc]);
       t+=`\n${g.icon} ${g.name} (${g.topic}): `+(p.asked?`level ${p.level} of 5, ${pc}% right first time, ${p.rounds} round${p.rounds===1?'':'s'}`:'not played yet');}t+='\n';}
@@ -3255,7 +3395,7 @@ function reportText(){
   t+=`\n\n🌟 Stickers collected: ${MPROG._stickers.length}\n🗺️ Treasure hunt: ${LEVELS.filter(L=>PROG.done[L.id]).length} of ${LEVELS.length} levels finished`;
   return t;}
 function waLink(){return (window.AndroidTTS?'whatsapp://send?text=':'https://wa.me/?text=')+encodeURIComponent(reportText());}
-function mathsReport(){return [MGAMES,EGAMES,SGAMES,GGAMES,HGAMES].map(SET=>Object.entries(SET)).flat().map(([id,g])=>{const p=mp(id),pc=p.asked?Math.round(p.right/p.asked*100):0;
+function mathsReport(){return [MGAMES,EGAMES,SGAMES,GGAMES,HGAMES,WGAMES].map(SET=>Object.entries(SET)).flat().map(([id,g])=>{const p=mp(id),pc=p.asked?Math.round(p.right/p.asked*100):0;
   return `<button class="mrep" data-pgame="${id}" aria-label="Play ${esc(g.name)}"><span>${g.icon} ${g.name}</span><b>Level ${p.level}</b><em>${p.asked?pc+'% right first time':'not played yet'}</em><em>${p.rounds} round${p.rounds===1?'':'s'} <i class="mrplay">▶ Play</i></em></button>`;}).join('');}
 /* tap a game in the Settings progress list to start it */
 $('#mcard').addEventListener('click',e=>{const r=e.target.closest('[data-pgame]');if(!r)return;ac();sfx.found();
@@ -4112,12 +4252,231 @@ $('#eyePanel').addEventListener('click',e=>{const t=e.target;
   if(a==='restnext'){clearTimeout(ES.restT);ES.rest.i++;eyeRender();return;}
 });
 
+/* ---------- 🎤 Singing Studio: practise singing with the microphone ----------
+   The game listens to Amelia's voice and works out which note she is singing (autocorrelation pitch detection).
+   Nothing leaves the tablet: the microphone is only analysed here, and songs she keeps are saved in IndexedDB 'atf-sing'.
+   All the songs are traditional nursery rhymes (public domain). */
+const SG={view:'menu',an:null,stream:null,buf:null,raf:0,st:null,err:'',hist:[],osc:[],tmo:0,rec:null,tune:'',lvl:0,frame:null};
+const midiF=m=>440*Math.pow(2,(m-69)/12);
+const NOTE_N=['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'];
+const fold=(m,t)=>m+12*Math.round((t-m)/12); /* the same note an octave up or down still counts */
+const SONGS=[
+ ['twinkle','⭐','Twinkle Twinkle Little Star',100,0,['Twin-:60 kle:60 twin-:67 kle:67 lit-:69 tle:69 star,:67:2','How:65 I:65 won-:64 der:64 what:62 you:62 are.:60:2','Up:67 a-:67 bove:65 the:65 world:64 so:64 high,:62:2','Like:67 a:67 dia-:65 mond:65 in:64 the:64 sky.:62:2','Twin-:60 kle:60 twin-:67 kle:67 lit-:69 tle:69 star,:67:2','How:65 I:65 won-:64 der:64 what:62 you:62 are.:60:2']],
+ ['baa','🐑','Baa Baa Black Sheep',100,0,['Baa,:60 baa,:60 black:67 sheep,:67 have:69:.5 you:69:.5 a-:69:.5 ny:69:.5 wool?:67:2','Yes:65 sir,:65 yes:64 sir,:64 three:62 bags:62 full!:60:2','One:67 for:67:.5 the:67:.5 mas-:65 ter,:65 one:64 for:64:.5 the:64:.5 dame,:62:2','And:67:.5 one:67:.5 for:67:.5 the:67:.5 lit-:65:.5 tle:65:.5 boy:65 who:64:.5 lives:64:.5 down:64:.5 the:64:.5 lane.:62:2']],
+ ['row','🚣','Row, Row, Row Your Boat',110,0,['Row,:60:1.5 row,:60:1.5 row:60 your:62:.5 boat:64:1.5','Gent-:64 ly:62:.5 down:64 the:65:.5 stream.:67:3','Mer-:72:.5 ri-:72:.5 ly,:72:.5 mer-:67:.5 ri-:67:.5 ly,:67:.5 mer-:64:.5 ri-:64:.5 ly,:64:.5 mer-:60:.5 ri-:60:.5 ly,:60:.5','Life:67 is:65:.5 but:64 a:62:.5 dream.:60:3']],
+ ['mary','🐏','Mary Had a Little Lamb',100,2,['Ma-:64 ry:62 had:60 a:62 lit-:64 tle:64 lamb,:64:2','lit-:62 tle:62 lamb,:62:2 lit-:64 tle:67 lamb,:67:2','Ma-:64 ry:62 had:60 a:62 lit-:64 tle:64 lamb,:64 its:64','fleece:62 was:62 white:64 as:62 snow.:60:3']],
+ ['buns','🥯','Hot Cross Buns',100,4,['Hot:64 cross:62 buns!:60:2','Hot:64 cross:62 buns!:60:2','One:60:.5 a:60:.5 pen-:60:.5 ny,:60:.5 two:62:.5 a:62:.5 pen-:62:.5 ny,:62:.5','Hot:64 cross:62 buns!:60:2']],
+ ['sleep','🔔','Are You Sleeping?',100,2,['Are:60 you:62 sleep-:64 ing,:60 are:60 you:62 sleep-:64 ing,:60','Bro-:64 ther:65 John?:67:2 Bro-:64 ther:65 John?:67:2','Morn-:67:.5 ing:69:.5 bells:67:.5 are:65:.5 ring-:64 ing,:60 morn-:67:.5 ing:69:.5 bells:67:.5 are:65:.5 ring-:64 ing,:60','Ding,:60 dang,:55 dong,:60:2 ding,:60 dang,:55 dong.:60:2']]
+].map(([id,icon,name,bpm,tr,lines])=>({id,icon,name,bpm,lines:lines.map(l=>l.split(' ').map(tk=>{const [s,m,b]=tk.split(':');return {s,m:+m+tr,b:b?+b:1};}))}));
+const SGAMESX=[['note','🎯','Match the Note','Hear a note, then sing it back'],['bird','🐦','Singing Bird','Sing high to fly up, low to fly down'],['slide','🎢','Voice Slide','Slide your voice along the wave'],
+  ['songs','🎶','Learn a Song','Listen, then sing it line by line'],['along','🎤','Sing-along','Sing a whole song with the tune'],['rec','🎙️','Record Me','Record your singing and listen back'],['warm','🌬️','Warm-ups','Get your voice ready to sing']];
+
+async function singMic(){if(SG.an)return true;
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){SG.err='The microphone can\'t be used here. It works in the tablet app.';return false;}
+  try{const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:false,autoGainControl:true}}),a=ac(),an=a.createAnalyser();an.fftSize=2048;
+    a.createMediaStreamSource(s).connect(an);SG.stream=s;SG.an=an;SG.buf=new Float32Array(an.fftSize);SG.err='';return true;}
+  catch(e){SG.err='The microphone is switched off. A grown-up can allow it when the tablet asks.';return false;}}
+function singMicOff(){if(SG.stream)SG.stream.getTracks().forEach(t=>t.stop());SG.stream=null;SG.an=null;}
+/* the note she is singing, as a MIDI number with fractions (0 = quiet or unclear). McLeod-style normalised autocorrelation. */
+function singPitchRaw(){const an=SG.an,b=SG.buf;if(!an)return 0;an.getFloatTimeDomainData(b);const L=b.length,N=1024;let e=0;for(let i=0;i<L;i++)e+=b[i]*b[i];
+  const rms=Math.sqrt(e/L);SG.lvl=SG.lvl*.7+rms*.3;if(rms<.01)return 0;
+  const sr=AC.sampleRate,lo=Math.floor(sr/1000),hi=Math.min(L-N-2,Math.floor(sr/85)),P=new Float32Array(L+1);for(let i=0;i<L;i++)P[i+1]=P[i]+b[i]*b[i];
+  const r=new Float32Array(hi+2);let best=0;
+  for(let l=lo-1;l<=hi+1;l++){let s=0;for(let i=0;i<N;i++)s+=b[i]*b[i+l];const m=P[N]+P[l+N]-P[l];r[l]=m>0?2*s/m:0;if(l>=lo&&l<=hi&&r[l]>best)best=r[l];}
+  if(best<.6)return 0;
+  for(let l=lo;l<=hi;l++)if(r[l]>=.9*best&&r[l]>=r[l-1]&&r[l]>=r[l+1]){const d=r[l-1]-2*r[l]+r[l+1],sh=d?(r[l-1]-r[l+1])/(2*d):0,f=sr/(l+sh);return 69+12*Math.log2(f/440);}
+  return 0;}
+function singPitch(){const m=singPitchRaw(),h=SG.hist;if(!m){h.length=0;return 0;}h.push(m);if(h.length>3)h.shift();if(h.length<2)return 0;const s=h.slice().sort((a,b)=>a-b);return s[Math.floor(s.length/2)];}
+/* a soft piano-ish note; it plays even when sound effects are quiet, so she can always hear the tune */
+function singNote(m,t0,d,v){const a=ac();if(!a)return;const t=a.currentTime+(t0||0),o=a.createOscillator(),g=a.createGain(),vol=(v||.2)*Math.max(.4,state.vol.fx||0);
+  o.type='triangle';o.frequency.setValueAtTime(midiF(m),t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(vol*.55,t+.25);
+  g.gain.setValueAtTime(vol*.55,t+Math.max(.26,d-.08));g.gain.exponentialRampToValueAtTime(.0001,t+Math.max(.3,d));o.connect(g).connect(a.destination);o.start(t);o.stop(t+Math.max(.3,d)+.05);SG.osc.push(o);}
+function singTick(t0,hi){const a=ac();if(!a)return;const t=a.currentTime+t0,o=a.createOscillator(),g=a.createGain();o.frequency.value=hi?1760:1320;g.gain.setValueAtTime(.12*Math.max(.4,state.vol.fx||0),t);g.gain.exponentialRampToValueAtTime(.0001,t+.06);o.connect(g).connect(a.destination);o.start(t);o.stop(t+.08);SG.osc.push(o);}
+function singHush(){for(const o of SG.osc)try{o.stop();}catch(e){}SG.osc=[];}
+const singSay=t=>lspeak(t,'amelia');
+function singInst(t){const e=$('#singinst');if(e)e.textContent=t;}
+
+function openSing(){
+  if(window.__applyPendingUpdate&&window.__applyPendingUpdate())return;
+  lensClose();cancelIntro();clearTimeout(state.idle);clearBubbles();clearCall();state.locked=true;state.busy=false;
+  chest.hidden=true;dim.hidden=true;panel.hidden=true;for(const id of ['#mapPanel','#mathPanel','#dressPanel','#artPanel','#eyePanel'])$(id).hidden=true;stage.classList.add('onmap');
+  musicStop();SG.view='menu';singRender();$('#singPanel').hidden=false;singSay('Singing studio! What shall we sing today?');}
+function singStop(off){cancelAnimationFrame(SG.raf);SG.raf=0;SG.st=null;SG.frame=null;singHush();clearTimeout(SG.tmo);
+  if(SG.rec&&SG.rec.state==='recording')try{SG.rec.stop();}catch(e){}if(off)singMicOff();}
+function closeSing(){singStop(1);$('#singPanel').hidden=true;try{speechSynthesis.cancel();}catch(e){}stage.classList.remove('onmap');showStart();musicPlay();}
+function singTop(back,title,mid,right){return `<div class="eyetop"><button class="marrow" data-sg="${back}" aria-label="Back">◀</button><b class="eyett">${title}</b><span class="eyeinst" id="singinst">${mid||''}</span>${right||''}</div>`;}
+/* a full-screen canvas game view; returns its state */
+function singCanvasView(title,inst,extra){const P=$('#singPanel');P.innerHTML=singTop('menu',title,inst,'<span class="eyechip sc" id="singscore"></span>')+`<canvas id="singcv"></canvas>${extra||''}`;
+  const st={t:0,score:0,m:0,pts:[]};SG.st=st;eyeSize($('#singcv'),st);return st;}
+function singLoop(){const st=SG.st;if(!st||$('#singPanel').hidden)return;const now=ac().currentTime,dt=Math.max(0,Math.min(.1,now-(st.last||now)));st.last=now;st.t+=dt;
+  st.m=singPitch();if(SG.frame)SG.frame(st,dt,now);SG.raf=requestAnimationFrame(singLoop);}
+function singGo(frame){SG.frame=frame;cancelAnimationFrame(SG.raf);SG.raf=requestAnimationFrame(singLoop);}
+const singY=(st,m)=>st.H*.9-(m-st.lo)/(st.hi-st.lo)*st.H*.8;
+function singScore(t){const e=$('#singscore');if(e)e.textContent=t;}
+function singNoMic(){$('#singPanel').innerHTML=singTop('menu','🎤 Microphone','')+`<div class="eyebig"><i>🎙️</i><h2>I can't hear you yet</h2><p>${esc(SG.err||'The microphone is not working.')}</p><button class="big" data-sg="menu">OK</button></div>`;}
+async function singNeedMic(){if(await singMic())return true;singNoMic();return false;}
+/* the little voice line: where her voice is now (dot), the last few seconds behind it */
+function singTrail(st,now,x0,tgt,col){const g=st.g;if(st.m)st.pts.push([now,fold(st.m,tgt)]);else st.pts.push([now,0]);while(st.pts.length&&now-st.pts[0][0]>4)st.pts.shift();
+  g.lineWidth=st.u*.7;g.lineCap='round';g.strokeStyle=col||'#8e5bd6';g.beginPath();let pen=false;
+  for(const [t,m] of st.pts){if(!m){pen=false;continue;}const x=x0-(now-t)*st.W*.18,y=singY(st,m);if(pen)g.lineTo(x,y);else{g.moveTo(x,y);pen=true;}}g.stroke();}
+function singGrid(st){const g=st.g;g.strokeStyle='#f1ecf8';g.lineWidth=1;for(let m=Math.ceil(st.lo);m<=st.hi;m++){const y=singY(st,m);g.beginPath();g.moveTo(0,y);g.lineTo(st.W,y);g.stroke();}
+  g.fillStyle='#b9a9d6';g.font=`700 ${st.u*1.6}px sans-serif`;g.textAlign='left';g.fillText('⬆ high',st.u,st.H*.08);g.fillText('⬇ low',st.u,st.H*.97);}
+
+/* 🎯 Match the Note: hear a note, then hold it for one second */
+const NOTE_POOL=[67,64,69,62,65,71,72,60];
+async function singNoteGame(){if(!await singNeedMic())return;const st=singCanvasView('🎯 Match the Note','Get ready…');st.goal=8;st.hold=0;st.phase='wait';
+  singScore(`🎯 0 of ${st.goal}`);singSay('Listen to the note, then sing it back. Hold it until the circle fills up!');singNoteNext(st,3.5);singGo(singNoteFrame);}
+function singNoteNext(st,delay){st.phase='wait';st.hold=0;clearTimeout(SG.tmo);const pool=NOTE_POOL.slice(0,Math.min(NOTE_POOL.length,3+st.score));let t;do{t=rnd(pool);}while(t===st.target&&pool.length>1);
+  st.target=t;st.lo=t-7;st.hi=t+7;
+  SG.tmo=setTimeout(()=>{if(SG.st!==st)return;st.phase='listen';singInst(`Listen… 🎵 ${NOTE_N[t%12]}`);singNote(t,0,1.4,.24);
+    SG.tmo=setTimeout(()=>{if(SG.st!==st)return;st.phase='sing';st.t0=ac().currentTime;singInst('Your turn! Sing “laaa” 🎤');},1700);},delay*1000);}
+function singNoteFrame(st,dt,now){const g=st.g,u=st.u,t=st.target;g.clearRect(0,0,st.W,st.H);if(t==null)return;singGrid(st);
+  const ty=singY(st,t),bh=Math.abs(singY(st,t-.6)-singY(st,t+.6)),x0=st.W*.72;
+  g.fillStyle=st.phase==='listen'?'#ffd54f':'#fff1b8';g.fillRect(0,ty-bh/2,st.W,bh);g.fillStyle='#e6a817';g.font=`700 ${u*2.4}px sans-serif`;g.textAlign='left';g.fillText('🎵 '+NOTE_N[t%12],u*2,ty-bh/2-u*.6);
+  const m=st.m?fold(st.m,t):0,ok=m&&Math.abs(m-t)<=.6;
+  if(st.phase==='sing'){if(ok)st.hold+=dt;
+    if(st.hold>=1){st.phase='done';st.score++;sfx.found();singSay(rnd(PRAISE.amelia));singScore(`🎯 ${st.score} of ${st.goal}`);singInst('Yes! 🎉');
+      if(st.score>=st.goal)SG.tmo=setTimeout(()=>{if(SG.st===st)singWin('🎯 Match the Note','note');},1300);else singNoteNext(st,2);}
+    else if(now-st.t0>9){st.phase='done';singInst('Good try! Here is another one.');singSay('Good try!');singNoteNext(st,2);}}
+  singTrail(st,now,x0,t,ok?'#43a047':'#8e5bd6');
+  if(m){const y=singY(st,m);g.fillStyle=ok?'#43a047':'#8e5bd6';g.beginPath();g.arc(x0,y,u*1.6,0,7);g.fill();
+    if(!ok&&st.phase==='sing'){g.font=`700 ${u*2}px sans-serif`;g.textAlign='left';g.fillText(m<t?'⬆ a bit higher':'⬇ a bit lower',x0+u*2.5,y+u*.7);}}
+  const cx=st.W*.92,cy=st.H*.5,R=u*5;g.lineWidth=u*1.2;g.strokeStyle='#eee';g.beginPath();g.arc(cx,cy,R,0,7);g.stroke();
+  g.strokeStyle='#43a047';g.beginPath();g.arc(cx,cy,R,-Math.PI/2,-Math.PI/2+Math.min(1,st.hold)*Math.PI*2);g.stroke();
+  g.font=`${u*3.4}px sans-serif`;g.textAlign='center';g.fillText(st.phase==='listen'?'👂':'🎤',cx,cy+u*1.2);}
+
+/* 🐦 Singing Bird: her voice is the bird's height */
+async function singBirdGame(){if(!await singNeedMic())return;const st=singCanvasView('🐦 Singing Bird','Sing high to fly up, low to fly down!');st.goal=10;st.lo=55;st.hi=79;st.by=st.H*.85;st.stars=[];st.next=2.5;
+  singScore(`⭐ 0 of ${st.goal}`);singSay('Sing high to fly up and low to fly down. Catch the stars!');singGo(singBirdFrame);}
+function singBirdFrame(st,dt){const g=st.g,u=st.u,bx=st.W*.25;g.clearRect(0,0,st.W,st.H);singGrid(st);
+  const ty=st.m?singY(st,Math.max(st.lo,Math.min(st.hi,st.m))):st.H*.86;st.by+=(ty-st.by)*Math.min(1,dt*(st.m?7:1.5));
+  st.next-=dt;if(st.next<=0&&st.stars.length<3){st.stars.push({x:st.W+u*5,y:singY(st,59+Math.random()*13)});st.next=2.4;}
+  for(const s of st.stars){s.x-=u*15*dt;if(!s.got&&Math.abs(s.x-bx)<u*5&&Math.abs(s.y-st.by)<u*6){s.got=1;st.score++;sfx.found();singScore(`⭐ ${st.score} of ${st.goal}`);
+    if(st.score>=st.goal){SG.frame=null;SG.tmo=setTimeout(()=>singWin('🐦 Singing Bird','bird'),600);}}}
+  st.stars=st.stars.filter(s=>!s.got&&s.x>-u*5);
+  g.fillStyle='#c5e1a5';g.fillRect(0,st.H*.92,st.W,st.H*.08);
+  for(const s of st.stars)ESH.star(g,s.x,s.y,u*6,'#fdd835');ESH.bird(g,bx,st.by,u*9,'#1e88e5',st.t*(st.m?14:4));}
+
+/* 🎢 Voice Slide: follow a ball sliding up and down a wave (a singing siren) */
+async function singSlideGame(){if(!await singNeedMic())return;const st=singCanvasView('🎢 Voice Slide','Slide your voice with the ball: wooo!');st.goal=15;st.lo=56;st.hi=78;
+  singScore(`🎢 0 of ${st.goal} seconds`);singSay('Slide your voice up and down with the ball, like a siren! Woooo!');singGo(singSlideFrame);}
+function singSlideFrame(st,dt,now){const g=st.g,u=st.u,x0=st.W*.3,T=t=>66+5*Math.sin(t*.7)+1.5*Math.sin(t*1.9),tm=T(st.t);g.clearRect(0,0,st.W,st.H);singGrid(st);
+  g.strokeStyle='#90caf9';g.lineWidth=u*2.2;g.lineCap='round';g.beginPath();for(let x=0;x<=st.W;x+=6){const y=singY(st,T(st.t+(x-x0)/(st.W*.18)));x?g.lineTo(x,y):g.moveTo(x,y);}g.stroke();
+  const m=st.m?fold(st.m,tm):0,ok=m&&Math.abs(m-tm)<=1;if(ok&&st.score<st.goal){const w=Math.floor(st.score);st.score=Math.min(st.goal,st.score+dt);if(Math.floor(st.score)>w){singScore(`🎢 ${Math.floor(st.score)} of ${st.goal} seconds`);if(Math.floor(st.score)%5===0)sfx.ding();}
+    if(st.score>=st.goal){SG.frame=null;SG.tmo=setTimeout(()=>singWin('🎢 Voice Slide','slide'),500);}}
+  singTrail(st,now,x0,tm,ok?'#43a047':'#8e5bd6');eyeBall(g,x0,singY(st,tm),u*3.2,'#e2456b',st.t*3);
+  if(m){g.fillStyle=ok?'#43a047':'#8e5bd6';g.beginPath();g.arc(x0,singY(st,m),u*1.4,0,7);g.fill();}}
+
+/* 🎶 Learn a Song: each line is "listen", then "your turn" with a 3-2-1 count-in */
+function singSongList(mode){SG.view='list';SG.mode=mode;$('#singPanel').innerHTML=singTop('menu',mode==='along'?'🎤 Sing-along':'🎶 Learn a Song','Pick a song!')+
+  `<div class="eyescroll"><div class="eyegrid">${SONGS.map(S=>`<button class="mtile" data-song="${S.id}"><i>${S.icon}</i><b>${S.name}</b><small>${S.lines.length} lines</small></button>`).join('')}</div></div>`;}
+async function singLesson(id){if(!await singNeedMic())return;const S=SONGS.find(s=>s.id===id),st=singCanvasView(`${S.icon} ${S.name}`,'','<div class="slyr" id="slyr"></div><div class="sbtns" id="sbtns"></div>');
+  st.S=S;st.li=0;st.res=[];singLineStart(st);singGo(singLineFrame);}
+function singLineStart(st){const L=st.S.lines[st.li];let b=0;st.notes=L.map(n=>{const o={...n,a:b,z:b+n.b,hit:0,cnt:0};b+=n.b;return o;});st.B=b;st.spb=60/st.S.bpm;
+  const ms=L.map(n=>n.m);st.lo=Math.min(...ms)-3;st.hi=Math.max(...ms)+3;st.sp=[];st.cur=-2;singScore(`Line ${st.li+1} of ${st.S.lines.length}`);
+  $('#slyr').innerHTML=st.notes.map((n,i)=>`<span data-i="${i}">${esc(n.s.replace(/-$/,''))}</span>${n.s.endsWith('-')?'':' '}`).join('');singListen(st);}
+function singListen(st){singHush();st.phase='listen';st.t0=ac().currentTime+.4;for(const n of st.notes)singNote(n.m,.4+n.a*st.spb,n.b*st.spb*.92);singInst('👂 Listen…');$('#sbtns').innerHTML='';}
+function singCount(st){st.phase='count';const now=ac().currentTime;st.t1=now;st.t0=now+3*st.spb;singInst('Get ready to sing…');
+  for(let k=0;k<3;k++)singTick(k*st.spb,k===2);singNote(st.notes[0].m,0,st.spb*.9,.16);for(const n of st.notes){n.hit=0;n.cnt=0;}st.sp=[];}
+function singLineFrame(st,dt,now){const g=st.g,u=st.u,pad=u*4,X=b=>pad+b/st.B*(st.W-2*pad);g.clearRect(0,0,st.W,st.H);singGrid(st);
+  const beat=(now-st.t0)/st.spb,cur=st.notes.findIndex(n=>beat>=n.a&&beat<n.z);
+  if(st.phase==='listen'&&beat>st.B+.4)singCount(st);
+  if(st.phase==='count'&&now>=st.t0){st.phase='sing';singInst('🎤 Your turn!');}
+  if(st.phase==='sing'){if(cur>=0){const n=st.notes[cur],q=(beat-n.a)/n.b;if(q>.15&&q<.85){n.cnt++;if(st.m&&Math.abs(fold(st.m,n.m)-n.m)<=1)n.hit++;}}
+    st.sp.push([beat,st.m?fold(st.m,cur>=0?st.notes[cur].m:st.notes[st.notes.length-1].m):0]);if(beat>st.B+.3)singLineDone(st);}
+  for(const n of st.notes){const y=singY(st,n.m),h=Math.max(u*1.6,Math.abs(singY(st,n.m+.5)-singY(st,n.m-.5))),sc=n.cnt?n.hit/n.cnt:-1;
+    g.fillStyle=st.phase==='done'?(sc>=.5?'#81c784':'#ffb74d'):'#ce93d8';g.beginPath();if(g.roundRect)g.roundRect(X(n.a)+2,y-h/2,X(n.z)-X(n.a)-4,h,h/2);else g.rect(X(n.a)+2,y-h/2,X(n.z)-X(n.a)-4,h);g.fill();
+    g.fillStyle='#4a3a5c';g.font=`700 ${u*1.5}px sans-serif`;g.textAlign='center';g.fillText(n.s.replace(/-$/,''),(X(n.a)+X(n.z))/2,y+h/2+u*1.8);}
+  g.strokeStyle='#8e5bd6';g.lineWidth=u*.6;g.lineCap='round';g.beginPath();let pen=false;for(const [b,m] of st.sp){if(!m){pen=false;continue;}const x=X(b),y=singY(st,m);if(pen)g.lineTo(x,y);else{g.moveTo(x,y);pen=true;}}g.stroke();
+  if(st.phase!=='done'&&beat>=-.5){g.strokeStyle=st.phase==='sing'?'#e2456b':'#ffb300';g.lineWidth=u*.35;g.beginPath();g.moveTo(X(Math.max(0,beat)),st.H*.04);g.lineTo(X(Math.max(0,beat)),st.H*.96);g.stroke();}
+  if(st.phase==='count'){const n=3-Math.floor((now-st.t1)/st.spb);g.fillStyle='#e2456b';g.font=`700 ${u*9}px sans-serif`;g.textAlign='center';g.fillText(String(Math.max(1,n)),st.W/2,st.H*.6);}
+  const ci=st.phase==='listen'||st.phase==='sing'?cur:-1;if(ci!==st.cur){st.cur=ci;document.querySelectorAll('#slyr span').forEach(s=>s.classList.toggle('on',+s.dataset.i===ci));}}
+function singLineDone(st){st.phase='done';const sc=st.notes.reduce((s,n)=>s+(n.cnt?n.hit/n.cnt:0),0)/st.notes.length,stars=sc>=.6?3:sc>=.35?2:1;st.res[st.li]=stars;
+  const last=st.li>=st.S.lines.length-1;singInst('⭐'.repeat(stars)+(stars===3?' Amazing!':stars===2?' Lovely singing!':' Good try!'));sfx[stars>=2?'found':'ding']();
+  singSay(stars===3?'Amazing singing!':stars===2?'Lovely! Well done.':'Good try! Have another go, or carry on.');
+  $('#sbtns').innerHTML=`<button class="eyeopt" data-sg="lagain">🔁 Sing it again</button><button class="eyeopt" data-sg="llisten">🔊 Listen again</button><button class="big" data-sg="lnext">${last?'🏁 Finish':'Next line ▶'}</button>`;}
+
+/* 🎤 Sing-along: the whole song with the tune and the words lighting up (no marking) */
+function singKaraoke(S,onEnd){singHush();const spb=60/S.bpm,a=ac(),t0=a.currentTime+.6,seq=[];let b=0;
+  S.lines.forEach((L,li)=>{L.forEach((n,ni)=>{seq.push({li,ni,a:b,z:b+n.b});singNote(n.m,.6+b*spb,n.b*spb*.92,.2);b+=n.b;});b+=1;});
+  const st={S,seq,spb,t0,end:t0+b*spb,li:-1,ni:-1,onEnd};return st;}
+function singKaraokeFrame(k){const now=ac().currentTime,beat=(now-k.t0)/k.spb,c=k.seq.find(s=>beat>=s.a&&beat<s.z);
+  if(c&&c.li!==k.li){k.li=c.li;const L=k.S.lines[c.li],N=k.S.lines[c.li+1];
+    $('#slyr2').innerHTML=`<div class="kcur">${L.map((n,i)=>`<span data-i="${i}">${esc(n.s.replace(/-$/,''))}</span>${n.s.endsWith('-')?'':' '}`).join('')}</div>${N?`<div class="knext">${esc(N.map(n=>n.s.endsWith('-')?n.s.slice(0,-1):n.s+' ').join(''))}</div>`:''}`;}
+  const ni=c?c.ni:-1;if(ni!==k.ni){k.ni=ni;document.querySelectorAll('#slyr2 .kcur span').forEach(s=>s.classList.toggle('on',+s.dataset.i===ni));}
+  if(now>k.end+.5&&!k.done){k.done=true;k.onEnd&&k.onEnd();}}
+function singAlong(id){const S=SONGS.find(s=>s.id===id),P=$('#singPanel');P.innerHTML=singTop('menu',`${S.icon} ${S.name}`,'Sing along! 🎤')+`<div class="eyebig"><div class="kara" id="slyr2"></div></div>`;
+  const st={t:0};SG.st=st;st.k=singKaraoke(S,()=>{SG.frame=null;singWin('🎤 '+S.name,'along');});singGo(()=>singKaraokeFrame(st.k));}
+
+/* 🎙️ Record Me: record her singing (optionally over a tune), listen back, keep the ones she likes */
+const SINGDB={db:null};
+function singDB(){return new Promise(res=>{if(SINGDB.db)return res(SINGDB.db);try{const r=indexedDB.open('atf-sing',1);r.onupgradeneeded=()=>r.result.createObjectStore('songs',{keyPath:'id',autoIncrement:true});
+  r.onsuccess=()=>{SINGDB.db=r.result;res(r.result);};r.onerror=()=>res(null);}catch(e){res(null);}});}
+async function singSaved(){const db=await singDB();if(!db)return [];return new Promise(res=>{try{const r=db.transaction('songs','readonly').objectStore('songs').getAll();r.onsuccess=()=>res(r.result||[]);r.onerror=()=>res([]);}catch(e){res([]);}});}
+async function singRec(){if(!await singNeedMic())return;SG.view='rec';const P=$('#singPanel'),list=await singSaved(),R=SG.recState||(SG.recState={});
+  P.innerHTML=singTop('menu','🎙️ Record Me',R.on?'Recording… 🔴':'Sing your song!')+`<div class="eyescroll"><div class="eyepick"><b>Tune:</b><button class="eyeopt${SG.tune?'':' on'}" data-tune="">🙊 No tune</button>${SONGS.map(S=>`<button class="eyeopt${SG.tune===S.id?' on':''}" data-tune="${S.id}">${S.icon} ${S.name}</button>`).join('')}</div>
+    <div class="srec"><button class="srecb${R.on?' on':''}" data-sg="${R.on?'rstop':'rgo'}">${R.on?'⏹':'🔴'}</button><b id="srect">${R.on?'0:00':R.url?'Your recording':'Tap to record'}</b>
+    ${R.url&&!R.on?`<button class="big alt" data-sg="rplay">▶️ Listen</button><button class="big" data-sg="rkeep">💾 Keep it</button>`:''}</div><div class="kara small" id="slyr2"></div>
+    <h3 class="sech">My songs</h3><div class="slist">${list.length?list.slice().reverse().map(s=>`<div><b>🎵 ${esc(s.title)}</b><small>${new Date(s.date).toLocaleDateString()}</small><button class="eyeopt" data-sgplay="${s.id}">▶️</button><button class="eyeopt" data-sgdel="${s.id}">${SG.delAsk===s.id?'Sure? 🗑️':'🗑️'}</button></div>`).join(''):'<p>No songs kept yet.</p>'}</div></div>`;}
+function singRecStart(){const R=SG.recState,types=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg'],type=window.MediaRecorder?types.find(t=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t)):null;
+  if(!window.MediaRecorder||!SG.stream){SG.err='This device can\'t record here.';singNoMic();return;}
+  let mr;try{mr=type?new MediaRecorder(SG.stream,{mimeType:type}):new MediaRecorder(SG.stream);}catch(e){SG.err='This device can\'t record here.';singNoMic();return;}
+  const chunks=[];mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data);};
+  mr.onstop=()=>{R.on=false;R.blob=new Blob(chunks,{type:mr.mimeType||type||'audio/webm'});if(R.url)URL.revokeObjectURL(R.url);R.url=URL.createObjectURL(R.blob);singStop();singRec();};
+  SG.rec=mr;R.on=true;R.t0=Date.now();mr.start();singRec().then(()=>{const st={t:0};SG.st=st;const S=SONGS.find(s=>s.id===SG.tune);
+    if(S)st.k=singKaraoke(S,()=>{SG.tmo=setTimeout(()=>{if(SG.rec&&SG.rec.state==='recording')SG.rec.stop();},1200);});
+    singGo(()=>{const s=Math.floor((Date.now()-R.t0)/1000),e=$('#srect');if(e)e.textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;if(st.k)singKaraokeFrame(st.k);if(s>=120&&SG.rec.state==='recording')SG.rec.stop();});});}
+let SAUD=null;
+function singPlayBlob(b){try{if(SAUD){SAUD.pause();URL.revokeObjectURL(SAUD.src);}SAUD=new Audio(URL.createObjectURL(b));SAUD.play();}catch(e){}}
+
+/* 🌬️ Warm-ups: breathing, humming, lip trills, a siren and a big smile */
+const SWARM=[['🌬️','Big breaths','Breathe in slowly through your nose… and out, like blowing out birthday candles. Do it 3 times.',15],['🐝','Buzzy bee','Close your lips and hum: mmmmm. Can you feel your lips tickle?',10],
+  ['🐴','Horse lips','Blow through floppy lips: brrrrr! Like a horse.',8],['🚒','Fire engine siren','Slide your voice from low to high and back down: wooooOOOooo!',12],['😁','Stretchy face','Open your mouth wide like a lion, then smile big. Do it 5 times.',10]];
+async function singWarm(i){await singMic();SG.view='warm';singStop();if(i>=SWARM.length){singWin('🌬️ Warm-ups','warm');return;}const [ic,nm,tx,sec]=SWARM[i];
+  $('#singPanel').innerHTML=singTop('menu','🌬️ Warm-ups',`Step ${i+1} of ${SWARM.length}`)+`<div class="eyebig"><i>${ic}</i><h2>${nm}</h2><p>${tx}</p>
+    <div class="swarm"><div class="eyering" id="singring" style="--p:0"><b id="singsec">${sec}</b></div>${SG.an?'<div class="smeter"><i id="smeter"></i></div>':''}</div><button class="big alt" data-sg="wnext" data-i="${i+1}">Next ▶</button></div>`;
+  singSay(nm+'. '+tx);const st={t:0,i};SG.st=st;
+  singGo((s,dt)=>{s.t+=0;const left=Math.max(0,sec-Math.floor(st.t)),r=$('#singring'),e=$('#singsec');if(e&&+e.textContent!==left){e.textContent=left;if(!left)sfx.ding();}if(r)r.style.setProperty('--p',Math.min(100,st.t/sec*100));
+    const mt=$('#smeter');if(mt){const h=st.m?Math.max(5,Math.min(100,(st.m-52)/30*100)):Math.min(30,SG.lvl*600);mt.style.height=h+'%';mt.style.background=st.m?'#8e5bd6':'#ce93d8';}
+    if(st.t>sec+1.5&&!st.adv){st.adv=1;SG.tmo=setTimeout(()=>{if(SG.st===st)singWarm(i+1);},400);}});}
+
+function singWin(title,again){singStop();const st=giveSticker(title);sfx.fanfare();const d=document.createElement('div');d.className='eyewin';SG.again=again;
+  d.innerHTML=`<div class="card"><h1><em>Super singing!</em>${title}</h1>${stickerWinHTML(st)}<div class="eyerow c"><button class="big alt" data-sg="again">🔁 Again</button><button class="big" data-sg="menu">🎤 Singing</button></div></div>`;
+  $('#singPanel').appendChild(d);singSay('Super singing! '+stickerWinSay(st));}
+function singRender(){singStop();const P=$('#singPanel');SG.view='menu';
+  P.innerHTML=singTop('close','🎤 Singing Studio','Practise singing! 🎶')+`<div class="eyescroll"><div class="eyegrid">${SGAMESX.map(([k,i,n,d])=>`<button class="mtile" data-sgame="${k}"><i>${i}</i><b>${n}</b><small>${d}</small></button>`).join('')}</div>
+    <p class="snote">🎙️ The games listen to your voice with the microphone. Nothing is sent anywhere: it all stays on this tablet.</p></div>`;}
+function singStart(k){singStop();ac();
+  ({note:singNoteGame,bird:singBirdGame,slide:singSlideGame,songs:()=>singSongList('songs'),along:()=>singSongList('along'),rec:singRec,warm:()=>singWarm(0)})[k]();}
+$('#singPanel').addEventListener('click',async e=>{const t=e.target;
+  if(t.closest('[data-sbook]')){closeSing();return;}
+  const gm=t.closest('[data-sgame]');if(gm){sfx.found();singStart(gm.dataset.sgame);return;}
+  const so=t.closest('[data-song]');if(so){sfx.found();singStop();if(SG.mode==='along')singAlong(so.dataset.song);else singLesson(so.dataset.song);return;}
+  const tu=t.closest('[data-tune]');if(tu){sfx.tap();SG.tune=tu.dataset.tune;const S=SONGS.find(s=>s.id===SG.tune);singRec();if(S)singSay(S.name);return;}
+  const pl=t.closest('[data-sgplay]');if(pl){sfx.tap();const s=(await singSaved()).find(x=>x.id===+pl.dataset.sgplay);if(s)singPlayBlob(s.blob);return;}
+  const dl=t.closest('[data-sgdel]');if(dl){sfx.tap();const id=+dl.dataset.sgdel;if(SG.delAsk!==id){SG.delAsk=id;singRec();return;}SG.delAsk=null;const db=await singDB();if(db)try{db.transaction('songs','readwrite').objectStore('songs').delete(id);}catch(err){}setTimeout(singRec,150);return;}
+  const b=t.closest('[data-sg]');if(!b)return;const a=b.dataset.sg;sfx.tap();const st=SG.st;
+  if(a==='close'){closeSing();return;}
+  if(a==='menu'){singRender();return;}
+  if(a==='again'){singStart(SG.again==='along'?'along':SG.again==='warm'?'warm':SG.again);return;}
+  if(a==='lagain'&&st){singCount(st);$('#sbtns').innerHTML='';return;}
+  if(a==='llisten'&&st){st.sp=[];for(const n of st.notes){n.hit=0;n.cnt=0;}singListen(st);return;}
+  if(a==='lnext'&&st){if(st.li>=st.S.lines.length-1){const av=st.res.reduce((s,x)=>s+x,0)/st.res.length;singWin(`${st.S.icon} ${st.S.name}`,'songs');singInst('⭐'.repeat(Math.round(av)));}else{st.li++;singLineStart(st);}return;}
+  if(a==='rgo'){singRecStart();return;}
+  if(a==='rstop'){if(SG.rec&&SG.rec.state==='recording')SG.rec.stop();return;}
+  if(a==='rplay'){const R=SG.recState;if(R&&R.blob)singPlayBlob(R.blob);return;}
+  if(a==='rkeep'){const R=SG.recState;if(!R||!R.blob)return;const db=await singDB(),n=(await singSaved()).length+1,S=SONGS.find(s=>s.id===SG.tune);
+    if(db)try{db.transaction('songs','readwrite').objectStore('songs').add({blob:R.blob,title:(S?S.name:'My song')+' '+n,date:Date.now()});}catch(err){}
+    URL.revokeObjectURL(R.url);SG.recState={};sfx.found();singSay('Saved! You can listen to it any time.');setTimeout(singRec,200);return;}
+  if(a==='wnext'){clearTimeout(SG.tmo);singWarm(+b.dataset.i);return;}
+});
+
 /* ---------- home menu: every part of the game, one tap away ---------- */
-function whereNow(){if(!$('#eyePanel').hidden)return 'eyes';if(!$('#artPanel').hidden)return 'art';if(!$('#dressPanel').hidden)return 'dress';
+function whereNow(){if(!$('#singPanel').hidden)return 'sing';if(!$('#eyePanel').hidden)return 'eyes';if(!$('#artPanel').hidden)return 'art';if(!$('#dressPanel').hidden)return 'dress';
   if(!$('#mathPanel').hidden)return MS.subject||'maths';if(!$('#mapPanel').hidden||state.started&&panel.hidden)return 'hunt';return 'start';}
 function openHome(){const here=whereNow(),T=[['start','🏠','Start','#6b8f3a']];
   if(PARENT.hunt)T.push(['hunt','🗺️','Treasure hunt','#3f8a4a']);
-  T.push(['maths','🧮','Maths','#2f8fcf'],['english','📚','English','#8e5bd6'],['science','🔬','Science','#e07a2e'],['geography','🌍','Geography','#1f9fb0'],['history','🏛️','History','#a0522d'],['art','🎨','Art Studio','#c2459a'],['eyes','👀','Eye games','#4b6bd6'],['stickers','📒','Stickers','#e6a817']);
+  T.push(['maths','🧮','Maths','#2f8fcf'],['english','📚','English','#8e5bd6'],['science','🔬','Science','#e07a2e'],['geography','🌍','Geography','#1f9fb0'],['history','🏛️','History','#a0522d'],['helpers','🚒','Helpers','#d84315'],['sing','🎤','Singing','#7b3fc4'],['art','🎨','Art Studio','#c2459a'],['eyes','👀','Eye games','#4b6bd6'],['stickers','📒','Stickers','#e6a817']);
   if(PARENT.dress)T.push(['dress','👗','Dress up','#e2456b']);
   $('#homecard').innerHTML=`<div class="mhead"><button class="marrow" data-homeclose aria-label="Close">✖</button><div class="mtitle"><i>🧭</i><b>Where shall we go?</b></div><span class="mspacer"></span></div>
     <div class="homegrid">${T.map(([k,i,n,c])=>`<button data-home="${k}" class="${k===here?'here':''}" style="background:${c}"><i>${i}</i>${n}</button>`).join('')}</div>`;
@@ -4126,7 +4485,7 @@ function goHome(k){
   if(window.__applyPendingUpdate&&window.__applyPendingUpdate())return;
   ac();if(!state.started){state.started=true;musicPlay();mapWorld=firstOpenWorld();}
   try{speechSynthesis.cancel();}catch(e){}
-  eyeStop();for(const id of ['#homePanel','#sbPanel','#artPanel','#mathPanel','#dressPanel','#eyePanel'])$(id).hidden=true;
+  eyeStop();singStop(1);for(const id of ['#homePanel','#sbPanel','#artPanel','#mathPanel','#dressPanel','#eyePanel','#singPanel'])$(id).hidden=true;
   $('#artPanel').classList.remove('full');stage.classList.remove('artfull');ART.full=false;
   if(k==='stickers'){openStickers();return;}
   lensClose();cancelIntro();clearTimeout(state.idle);clearBubbles();clearCall();state.locked=true;state.busy=false;
@@ -4135,6 +4494,7 @@ function goHome(k){
   if(k==='hunt'){showMap(mapWorld);return;}
   if(k==='art'){openArt(PARENT.hunt?'map':'start');return;}
   if(k==='eyes'){openEyes();return;}
+  if(k==='sing'){openSing();return;}
   if(k==='dress'){openDress(PARENT.hunt?'map':'start');return;}
   openMaths(k);}
 $('#homeb').onclick=e=>{e.stopPropagation();ac();sfx.tap();openHome();};
