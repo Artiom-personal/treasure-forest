@@ -5181,7 +5181,7 @@ const HF={
  sink:{n:'Kitchen sink',i:'🚰',p:20,h:.38,ar:1.1,a:'stand',d:'wash',t:4,e:'🫧',add:35,say:'Clean hands before we eat!'},
  table:{n:'Table',i:'🍽️',p:20,h:.31,ar:1.5,a:'behind',d:'food',t:7,e:'🍎',sl:[-.15,.15],say:'Yummy!'},
  chair:{n:'Chair',i:'🪑',p:10,h:.32,ar:.6,a:'sit',d:'sleep',t:5,add:25,say:'Time for a little rest.'},
- sofa:{n:'Sofa',i:'🛋️',p:30,h:.32,ar:1.9,a:'sit',d:'fun',t:8,sl:[-.14,.14],say:'So comfy!'},
+ sofa:{n:'Sofa',i:'🛋️',p:30,h:.32,ar:1.9,a:'sit',d:'fun',t:8,sl:[-.105,.105],say:'So comfy!'},
  tv:{n:'TV',i:'📺',p:30,h:.36,ar:1.3,a:'tv',d:'fun',t:8,e:'⭐',say:'My favourite show!'},
  piano:{n:'Piano',i:'🎹',p:40,h:.42,ar:1.1,a:'piano',d:'fun',t:7,e:'🎵',say:'Listen to my tune!'},
  music:{n:'Music player',i:'📻',p:25,h:.34,ar:.8,a:'music',d:'fun',t:3,e:'🎵',say:'Everybody dance!'},
@@ -5332,6 +5332,8 @@ function hzLoo(p,j){const T=j.told?[1.2,3,6]:[3];j.c=j.c||0;if(!j.fl&&j.c<T.leng
   if(!j.fl&&j.t>j.f.t-1.4){j.fl=1;if(j.told)hzFlush();for(let i=0;i<3;i++)HZ.fx.push({e:'💧',x:j.it.x+(i-1)*.08,y:j.it.y-.2,t:-i*.15});}}
 function hzLooTap(p){const j=p.job;if(j.fl)return;hzFart(p);j.taps=(j.taps||0)+1;j.t=Math.min(j.t,6.2);if(j.taps%3===0)j.sp=j.t+1;else hzTip('Toot! Tap again 💨');}
 /* how high each seated picture must go to rest on the seat */
+const HSEAT={sofa:.137,chair:.135,swing:.135,horse:.19},HKNEE={girl:.082,lily:.082,sam:.082,mum:.115,dad:.118,gran:.105};
+function hzSitUp(p,f){return (HSEAT[f]||.12)-(HKNEE[p.k]||.1);}
 function hzSeat(p){return HS.look&&HS.look[p.who]&&!p.guest&&!hzLookPic(p,4)?(p.k==='girl'?.06:.045):({girl:.07,mum:.015,dad:.03}[p.k]||.05);}
 function hzTune(n,gap){n.forEach((f,i)=>tone(f,.32,'triangle',.05,i*gap));}
 function hzGive(p,k,n,j){p.need[k]=Math.min(100,p.need[k]+n);if(j&&j.told){hzWishDone(p,j.o);HZ.fx.push({e:'❤️',x:p.x,y:p.y-p.h-.03,t:0});if(j.low){HS.coins++;HZ.fx.push({e:'🪙',x:p.x+.06,y:p.y-p.h-.03,t:0});sfx.ding();hzTop();hzSave();}}hzNeeds();}
@@ -5423,7 +5425,7 @@ function hzPerson(g,H,p){const n=hzPose(p),k='h'+p.k+n,j=p.job&&p.job.ph?p.job:n
  if(j){const it=j.it,f=j.f,a=f.a;x=it.x+(f.sl?f.sl[j.n]:0);const fh=f.h;
   if(a==='sleep'){y=it.y-f.lift-(j.n?.085:0);o.flip=it.flip;}
   else if(it.f==='toilet'){y=it.y+.012-hzSeat(p);if(j.ft>HZ.t){x+=Math.sin(HZ.t*45)*.005;y-=Math.abs(Math.sin(HZ.t*22))*.012;}}
-   else if(a==='sit'){y=it.y+.012-(f.up||0);if(f.up)x+=Math.sin(HZ.t*(f.rock?4:2.6))*.012;}
+   else if(a==='sit'){y=it.y-hzSitUp(p,it.f);if(it.f==='horse')x+=it.flip?-.03:.03;if(f.up)x+=Math.sin(HZ.t*(f.rock?4:2.6))*.012;}
   else if(a==='bath'){y=it.y-fh-.0+h/H-.13+Math.sin(HZ.t*2)*.004;clip=it.y-.05;}
   else if(a==='dine'){x=it.x+j.sx;y=it.y-.03;hzDinChair(g,H,p,x,y);y-=j.up;const q=(HZ.t-(j.bite||-9))/.9;if(q<1)y+=Math.sin(Math.PI*q)*.006;}
   else if(a==='behind')y=it.y-.03;
