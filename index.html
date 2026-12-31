@@ -293,6 +293,11 @@ button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
 .hzp span{position:absolute;inset:0;border-radius:50%;overflow:hidden;display:block}
 .hzp .rart{position:absolute;left:50%;top:6%;width:120%;height:auto;max-width:none;max-height:none;transform:translateX(-50%);margin:0}
 .hzp.on{border-color:var(--berry);background:#fff3c9}
+.hzp.hzd .rart{top:4%;width:92%}
+.hzdo button{flex:none;border:0;border-radius:calc(var(--u)*1.6);background:#fff;color:#5a4038;font:700 calc(var(--u)*1.9)/1.1 var(--display);padding:calc(var(--u)*.7) calc(var(--u)*1.3);box-shadow:0 calc(var(--u)*.3) 0 #e3cfa8;text-align:center}
+.hzdo button i{display:block;font:normal calc(var(--u)*2.8)/1.15 var(--emoji)}
+.pp.cwalk .body svg{visibility:hidden}.pp.cwalk .body{animation:none!important}
+.pp .cw{position:absolute;left:-40%;top:-12%;width:180%;height:124%;pointer-events:none}
 .hzp i{position:absolute;right:-.2em;bottom:-.25em;font:normal calc(var(--u)*2.3)/1 var(--emoji)}
 .hzneeds{flex:1;display:flex;gap:calc(var(--u)*1);justify-content:center;min-width:0}
 .hzn{display:flex;align-items:center;gap:calc(var(--u)*.4);font:700 calc(var(--u)*1.4)/1 var(--body)}
@@ -2090,8 +2095,14 @@ function makeChars(){
 function setPos(who,x,y,dur){const p=PEOPLE[who];p.x=x;p.y=y;const el=p.el;
   el.style.transition=dur?`left ${dur}s linear, top ${dur}s linear`:'none';
   el.style.left=x/W*100+'%';el.style.top=(y-p.H)/H*100+'%';el.style.zIndex=Math.round(y);}
+/* treasure hunt: while somebody walks, their own picture is drawn with stepping legs */
+const HUW={};
+function huntPic(w){let key;try{if(!fPainted(w))return null;key=w+wardKey(DRESS[w]);}catch(e){return null;}const c=HUW[w];if(c&&c.key===key)return c.i.complete&&c.i.naturalWidth?c.i:null;const vb=PEOPLE[w].vbH,i=new Image();i.vb=vb;i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(fPerson(w,1).replace(/viewBox="[^"]*"/,`xmlns="http://www.w3.org/2000/svg" width="450" height="${(vb+40)*3}" viewBox="-25 -40 150 ${vb+40}"`));HUW[w]={key,i,q:{h:1,cap:2.6}};return null;}
+function huntWalk(who,x0,y0,x1,y1,dur){const i=huntPic(who),p=PEOPLE[who],el=p.el;if(!i||!el.isConnected)return;const b=el.offsetWidth,h=el.offsetHeight;if(!b||!h)return;let c=el.querySelector('.cw');if(!c){c=document.createElement('canvas');c.className='cw';el.querySelector('.body').after(c);}
+  const r=Math.min(2,window.devicePixelRatio||1),q=HUW[who].q,left=x1<x0-8,t0=performance.now(),g=c.getContext('2d'),id=p.wid=(p.wid||0)+1;c.width=b*1.8*r;c.height=h*1.24*r;c.hidden=false;
+  const f=()=>{const n=performance.now(),k=Math.min(1,(n-t0)/dur/1000);if(p.wid!==id)return;if(k>=1||!el.classList.contains('walking')){el.classList.remove('cwalk');c.hidden=true;return;}const keep=HZ.t;HZ.t=n/1000;try{g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,b*2,h*2);const X=(x0+(x1-x0)*k)/p.H,Y=(y0+(y1-y0)*k)/p.H,u=h/i.vb;g.translate(b*.9-X*h,h*1.12-Y*h);hzLookWalk(g,h,q,i,X,Y,150*u,(i.vb+40)*u,u,left,0);el.classList.add('cwalk');}catch(e){}HZ.t=keep;requestAnimationFrame(f);};f();}
 async function walkTo(who,x,y){const p=PEOPLE[who];const d=Math.hypot(x-p.x,y-p.y);if(d<10)return;
-  const dur=Math.min(1.8,Math.max(.35,d/650));p.el.classList.add('walking');p.el.classList.toggle('fl',x<p.x-8);setPos(who,x,y,dur);await wait(dur*1000);p.el.classList.remove('walking');if(x===p.home[0])p.el.classList.remove('fl');}
+  const dur=Math.min(1.8,Math.max(.35,d/650));p.el.classList.add('walking');p.el.classList.toggle('fl',x<p.x-8);huntWalk(who,p.x,p.y,x,y,dur);setPos(who,x,y,dur);await wait(dur*1000);p.el.classList.remove('walking');if(x===p.home[0])p.el.classList.remove('fl');}
 function select(who){state.sel=who;for(const w in PEOPLE)PEOPLE[w].el.classList.toggle('sel',w===who);}
 function clearBubbles(){for(const w in PEOPLE){const p=PEOPLE[w];clearTimeout(p.bt);const b=p.el.querySelector('.bubble');if(b)b.remove();p.el.classList.remove('talking');}}
 function say(who,text,ms,clip){
@@ -3696,7 +3707,7 @@ function fPerson(w,one){const vb=PEOPLE[w].vbH,kid=w==='amelia',hat=(DRESS[w]||{
  return `<svg viewBox="0 0 100 ${vb}" aria-hidden="true">${(one===2?fSet(w).slice(1):one?fSet(w).slice(0,1):fSet(w)).map(([k,bx,hX,hY,r,mir,up],n)=>{const [iw,ih]=FSIZE[k],o=kid?29:24,oy=kid?48:46;
   return `<g class="${n?'pB':'pA'}"><g transform="translate(50 ${vb-2-up})${mir?' scale(-1 1)':''} scale(${z.toFixed(4)}) translate(${-bx} ${-ih})"><image href="${fPicture(w,k)}" width="${iw}" height="${ih}"/>${hat&&hat!=='none'?`<g transform="translate(${hX} ${hY})${mir?' scale(-1 1)':''} scale(${(r/o).toFixed(3)}) translate(-50 ${-oy})">${hatSVG(hat,kid)}</g>`:''}</g></g>`;}).join('')}</svg>`;}
 let fT=0;
-function applyLooks(){for(const w in PEOPLE){const p=PEOPLE[w];p.svg=fPainted(w)?fPerson(w):person(lookFor(w)).svg;const b=p.el&&p.el.querySelector('.body');if(b)b.innerHTML=p.svg;document.querySelectorAll(`[data-mw="${w}"]`).forEach(x=>x.innerHTML=p.svg);}}
+function applyLooks(){for(const w in PEOPLE){const p=PEOPLE[w];p.svg=fPainted(w)?fPerson(w):person(lookFor(w)).svg;const b=p.el&&p.el.querySelector('.body');if(b)b.innerHTML=p.svg;setTimeout(()=>huntPic(w),400);document.querySelectorAll(`[data-mw="${w}"]`).forEach(x=>x.innerHTML=p.svg);}}
 /* while a colour slider moves, repaint a few times a second, not on every step */
 function applyLooksSoon(){if(!fT)fT=setTimeout(()=>{fT=0;applyLooks();},90);}
 function current(w,k){const s=DRESS[w]||{},b=BASE_LOOKS[w];if(s[k])return s[k];
@@ -5248,7 +5259,7 @@ function openHouse(){if(window.__applyPendingUpdate&&window.__applyPendingUpdate
  lensClose();cancelIntro();clearTimeout(state.idle);clearBubbles();clearCall();state.locked=true;state.busy=false;
  chest.hidden=true;dim.hidden=true;panel.hidden=true;for(const id of ['#mapPanel','#mathPanel','#dressPanel','#artPanel','#eyePanel','#singPanel','#rescPanel'])$(id).hidden=true;stage.classList.add('onmap');
  const P=$('#housePanel');P.innerHTML=`<div class="eyetop"><button class="marrow" data-hz="close" aria-label="Back">◀</button><b class="eyett">🏠 Amelia's House</b><span class="eyeinst" id="hzinst"></span><button class="hztb sky" data-hz="night" id="hznight"></button><button class="hztb play" data-hz="play" id="hzplayb">🎈 Play</button><button class="hztb" data-hz="all" id="hzall">🏠 Whole house</button><button class="hztb" data-hz="deco" id="hzdeco">🎨 Decorate</button><span class="eyechip sc" id="hzcoin"></span></div><canvas id="hzcv"></canvas><div class="hzed" id="hzed" hidden><button class="hztb" data-hz="flip">↔ Turn</button><button class="hztb" data-hz="box">📦 Put away</button></div><div class="hzbar" id="hzbar"></div><div id="hzplay" hidden></div>`;
- P.hidden=false;HZ.live=1;HZ.th=null;HZ.over=0;HZ.kc=null;HZ.deco=0;HZ.pick=null;HZ.fx=[];HZ.bg={};HZ.dance=0;HZ.to=null;HZ.last=0;HZ.t=0;HZ.sel=0;HZ.follow=0;
+ P.hidden=false;HZ.live=1;HZ.th=null;HZ.over=0;HZ.kc=null;HZ.deco=0;HZ.pick=null;HZ.fx=[];HZ.bg={};HZ.dance=0;HZ.to=null;HZ.last=0;HZ.t=0;HZ.sel=0;HZ.dog=0;HZ.ball=null;HZ.follow=0;
  HZ.items=HS.items.filter(i=>HF[i.f]).map(i=>{const r=HROOMS.find(q=>q.id===i.r)||HROOMS[0];return{f:i.f,x:r.x+Math.min(i.x,r.w-.05),y:i.y-r.l,flip:!!i.flip,on:!!i.on,c:i.c||'',s:i.s|0,w:i.w||0};});
  const sv=HS.need||{},liv=HROOMS.find(r=>r.id==='liv')||HROOMS[0],kit=HROOMS.find(r=>r.id==='kit')||HROOMS[0];
  HZ.ppl=HPP.map((p,i)=>{const o=sv[p.k]||{},nd={};for(const[k]of HNEED)nd[k]=Math.max(60,Math.min(100,o[k]||80-i*6));return Object.assign({},p,{x:[liv.x+1,kit.x+.75,liv.x+1.3][i],y:[.95,.9,.92][i],need:nd,idle:-i*5,dir:1,job:null});});
@@ -5262,7 +5273,7 @@ function hzTop(){$('#housePanel').classList.toggle('thief',!!HZ.th);$('#hzcoin')
 const hzFace=v=>v>60?'😀':v>38?'🙂':'😕',hzCol=v=>v>60?'#4caf6a':v>38?'#f2b632':'#ef8354';
 function hzBar(){const B=$('#hzbar');
  if(HZ.th){B.innerHTML=`<div class="hzthb"><b>${[0,1,2].map(i=>i<HZ.th.n?'⭐':'☆').join('')}</b> Find the thief 3 times!</div><button class="hztb" data-hx="thstop">✖ Stop the game</button>`;return;}
- if(!HZ.deco){B.innerHTML=HZ.ppl.filter(p=>!p.guest).map((p,i)=>`<button class="hzp" data-hzp="${i}" aria-label="${p.n}"><span>${rPic('h'+p.k+'1',p.n)}</span><i></i></button>`).join('')+`<div class="hzneeds">${HNEED.map(([k,e,n])=>`<div class="hzn" data-n="${k}"><em>${e}</em><div><b></b></div><em class="f"></em></div>`).join('')}</div>`;hzNeeds();return;}
+ if(!HZ.deco){B.innerHTML=HZ.ppl.filter(p=>!p.guest).map((p,i)=>`<button class="hzp" data-hzp="${i}" aria-label="${p.n}"><span>${rPic('h'+p.k+'1',p.n)}</span><i></i></button>`).join('')+`<button class="hzp hzd${HZ.dog?' on':''}" data-hzdog aria-label="Puppy"><span>${rPic('puppy','🐶')}</span></button>`+(HZ.dog?`<div class="hzneeds hzdo">${[['fetch','⚽','Fetch'],['trick','⭐','Trick'],['bark','🐶','Woof'],['eat','🥣','Eat'],['nap','💤','Nap']].map(([k,i,n])=>`<button data-hzdo="${k}"><i>${i}</i>${n}</button>`).join('')}</div>`:'')+`<div class="hzneeds"${HZ.dog?' hidden':''}>${HNEED.map(([k,e,n])=>`<div class="hzn" data-n="${k}"><em>${e}</em><div><b></b></div><em class="f"></em></div>`).join('')}</div>`;hzNeeds();return;}
  const tabs=[['f','🛋️ Things'],['w','🖼️ Walls'],['l','🟫 Floors']],sc=B.querySelector('.hzshop'),left=sc?sc.scrollLeft:0;let h='';
  if(HZ.tab==='f')h=HFK.map(k=>{const f=HF[k],n=HS.box[k]|0;return `<button class="hzi ${n?'own':HS.coins<f.p?'dear':''}" data-hzf="${k}"><span class="pic">${rPic(hzK(k),f.i)}</span>${f.n}<small>${n?'📦 Yours'+(n>1?' ×'+n:''):'🪙 '+f.p}</small></button>`;}).join('');
  else{const L=HZ.tab==='w'?HWALL:HFLO,own=HZ.tab==='w'?HS.ow:HS.of,p=HZ.tab==='w'?8:8,start=HROOMS.map(r=>HZ.tab==='w'?r.wall:r.floor);h=L.map((o,i)=>{const mine=own.includes(i)||start.includes(i);return `<button class="hzi ${mine?'own':HS.coins<p?'dear':''}" data-hzs="${i}"><canvas width="180" height="116"></canvas>${o[0]}<small>${mine?'✔ Yours':'🪙 '+p}</small></button>`;}).join('');}
@@ -5270,7 +5281,7 @@ function hzBar(){const B=$('#hzbar');
  B.querySelector('.hzshop').scrollLeft=left;
  if(HZ.tab!=='f'){const L=HZ.tab==='w'?HWALL:HFLO;B.querySelectorAll('.hzi canvas').forEach((c,i)=>hzPat(c.getContext('2d'),180,116,L[i],420));}
 }
-function hzNeeds(){if(HZ.deco||HZ.th)return;const B=$('#hzbar'),p=HZ.ppl[HZ.sel];B.querySelectorAll('.hzp').forEach((b,i)=>{const q=HZ.ppl[i];b.classList.toggle('on',i===HZ.sel);b.querySelector('i').textContent=hzFace(Math.min(...HNEED.map(([k])=>q.need[k])));});
+function hzNeeds(){if(HZ.deco||HZ.th)return;const B=$('#hzbar'),p=HZ.ppl[HZ.sel];B.querySelectorAll('.hzp:not(.hzd)').forEach((b,i)=>{const q=HZ.ppl[i];b.classList.toggle('on',i===HZ.sel&&!HZ.dog);b.querySelector('i').textContent=hzFace(Math.min(...HNEED.map(([k])=>q.need[k])));});
  B.querySelectorAll('.hzn').forEach(d=>{const v=p.need[d.dataset.n],b=d.querySelector('b');b.style.width=v+'%';b.style.background=hzCol(v);d.querySelector('.f').textContent=hzFace(v);});}
 /* ---- people ---- */
 const hzUsers=(it,not)=>HZ.ppl.filter(p=>p!==not&&p.job&&p.job.it===it);
@@ -5333,31 +5344,71 @@ function hzStep(dt){HZ.t+=dt;const dn=HZ.t<HZ.dance;if(HZ.th)hzThStep(dt);if(Mat
  const g=(d.mode==='eat'||d.mode==='bed')&&HZ.items.includes(d.goal)?d.goal:null;d.mv=0;
  if(g){const gx=g.x+(d.mode==='eat'?-.1:0),gy=g.y+.003;if(d.x!==gx||d.y!==gy||d.cl!=null){if(!d.go||d.fx!==gx){d.fx=gx;d.fy=gy;d.go=1;if(d.cl==null)hzLeg(d);}hzWalk(d,.42,dt);d.mv=1;d.t=0;}
   else{if(d.mode==='eat')d.dir=1;if(d.t>(d.mode==='eat'?5:14)){if(d.mode==='eat'){d.food=100;HZ.fx.push({e:'❤️',x:d.x,y:d.y-.2,t:0});}d.mode='sit';d.t=0;}}}
- else if(d.go||d.cl!=null){d.mode='walk';d.mv=1;hzWalk(d,.42,dt);d.t=0;}
- else{d.mode='sit';if(d.t>9&&!HZ.deco){d.t=0;hzGo(d,d.x+(Math.random()-.5)*1.1,.88+Math.random()*.09-hzLv(d.y));}} for(const i of HZ.items)if(i.f==='tv'&&i.on&&HZ.t>(i.off||0))i.on=0;
+ else if(d.go||d.cl!=null){d.mode='walk';d.mv=1;if(HZ.ball&&!HZ.ball.held)HZ.ball.t+=dt;if(hzWalk(d,HZ.dog?.75:.42,dt)&&d.th){d.act=Object.assign({t:0},d.th);d.th=null;}d.t=0;}
+ else{d.mode='sit';hzDogStep(d,dt);if(d.t>9&&!HZ.deco&&!HZ.dog){d.t=0;hzGo(d,d.x+(Math.random()-.5)*1.1,.88+Math.random()*.09-hzLv(d.y));}} for(const i of HZ.items)if(i.f==='tv'&&i.on&&HZ.t>(i.off||0))i.on=0;
  HZ.fx=HZ.fx.filter(f=>(f.t+=dt)<1.8);
- const s=HZ.ppl[HZ.sel],mv=s.go||s.cl!=null;if(HZ.follow&&mv&&!HZ.all){const v=hzView(),l=hzLv(s.y+.3*(s.cl!=null?1:0)),t=HZ.to||{y:HZ.cy};if(t.y!==-l||s.x<HZ.cam+.3||s.x>HZ.cam+v-.3)HZ.to=hzCamAt(s.x,l);}
+ const s=HZ.dog&&!HZ.th?HZ.pet:HZ.ppl[HZ.sel],mv=s.go||s.cl!=null;if(HZ.follow&&mv&&!HZ.all){const v=hzView(),l=hzLv(s.y+.3*(s.cl!=null?1:0)),t=HZ.to||{y:HZ.cy};if(t.y!==-l||s.x<HZ.cam+.3||s.x>HZ.cam+v-.3)HZ.to=hzCamAt(s.x,l);}
  if(HZ.to){const c=HZ.to,k=Math.min(1,dt*5),e=Math.abs(c.S-HZ.S)/c.S+Math.abs(c.x-HZ.cam)+Math.abs(c.y-HZ.cy);HZ.S+=(c.S-HZ.S)*k;HZ.cam+=(c.x-HZ.cam)*k;HZ.cy+=(c.y-HZ.cy)*k;if(e<.006){HZ.S=c.S;HZ.cam=c.x;HZ.cy=c.y;HZ.to=null;}} if(Math.floor(HZ.t)>Math.floor(HZ.t-dt))hzNeeds();}
 /* ---- drawing ---- */
 /* the slide: up the ladder, sit, whoosh down, run round again. Gives [across, up, pose, facing left] */
 function hzSlide(t){t%=3.5;const w=Math.floor(HZ.t*6)%2?3:2,m=(a,b,k)=>[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k],A=[.2,0],B=[.32,.32],C=[.53,.35],D=[.7,.16],E=[.86,.04];
  if(t<.9)return[...m(A,B,t/.9),w,0];if(t<1.1)return[...m(B,C,(t-.9)/.2),w,0];if(t<1.5)return[...C,4,0];if(t<1.9)return[...m(C,D,(t-1.5)/.4),4,0];if(t<2.3)return[...m(D,E,(t-1.9)/.4),4,0];if(t<2.7)return[...E,4,0];return[...m([.86,-.03],[.2,-.03],(t-2.7)/.8),w,1];}
-function hzPose(p){const j=p.job;if(p.go||p.cl!=null)return Math.floor(HZ.t*5)%2?3:2;if(j&&j.ph&&j.it.f==='slide')return hzSlide(j.t)[2];if(j&&j.ph){const a=j.f.a;if(a==='sleep')return 5;if(a==='sit'||a==='bath')return 4;if(a==='read')return p.k==='girl'?6:1;if(a==='cook'&&p.k==='mum')return 6;if(a==='play'&&(p.k==='dad'||p.guest))return 6;return 1;}if(p.cheer>HZ.t)return 6;if(HZ.t<HZ.dance)return p.k==='dad'||p.guest?6:1;return 1;}
+function hzPose(p){const j=p.job;if(p.go||p.cl!=null)return Math.floor(HZ.t*5)%2?3:2;if(j&&j.ph&&j.it.f==='slide')return hzSlide(j.t)[2];if(j&&j.ph){const a=j.f.a;if(a==='sleep')return 5;if(a==='sit'||a==='bath')return 4;if(a==='read')return p.k==='girl'?6:1;if(a==='cook'&&p.k==='mum')return 6;if(a==='play'&&(p.k==='dad'||p.guest))return 6;return 1;}if(p.cheer>HZ.t)return p.k==='dad'||p.guest||HS.look&&HS.look[p.who]?6:1;if(HZ.t<HZ.dance)return p.k==='dad'||p.guest?6:1;return 1;}
 /* clothes from the house wardrobe: HS.look keeps what each person wears at home */
 const HLK=new Map();
 function hzLookPic(p,n){const w=p.who,o=!p.guest&&HS.look&&HS.look[w];if(!o||!PEOPLE[w])return null;const id=w+n+wardKey(o);let i=HLK.get(id);if(!i){const was=DRESS[w];DRESS[w]=o;let s='';try{const f=fSet(w);if(fPainted(w)&&f.every(q=>wHas(q[0])&&wHas(q[0]+'m')))s=fPerson(w,n);}catch(e){}if(was)DRESS[w]=was;else delete DRESS[w];if(!s)return null;
   const vb=PEOPLE[w].vbH;i=new Image();i.vb=vb;i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s.replace(/viewBox="[^"]*"/,`xmlns="http://www.w3.org/2000/svg" width="450" height="${(vb+40)*3}" viewBox="-25 -40 150 ${vb+40}"`));if(HLK.size>24)HLK.delete(HLK.keys().next().value);HLK.set(id,i);}
   return i.complete&&i.naturalWidth?i:null;}
 /* returns 1 when the chosen clothes were drawn; bath and bed keep their own pictures */
-function hzLookDraw(g,H,p,n,x,y,h,o){const a=p.job&&p.job.ph?p.job.f.a:'';if(n===5||a==='bath')return 0;if(a==='read'){n=4;h=p.h*H*.8;}if(a==='cook')n=1;const walk=n===2||n===3,i=hzLookPic(p,n===6?2:1);if(!i)return 0;const u=p.h*H/(i.vb-3),W=150*u,top=(i.vb+38)*u,N=i.naturalHeight/(i.vb+40),full=(i.vb-3)*u;
+function hzLookDraw(g,H,p,n,x,y,h,o){const a=p.job&&p.job.ph?p.job.f.a:'';if(n===5||a==='bath')return 0;if(a==='read'){n=4;h=p.h*H*.8;}if(a==='cook')n=1;const walk=n===2||n===3,i=n===6&&hzLookPic(p,2)||hzLookPic(p,1);if(!i)return 0;const u=p.h*H/(i.vb-3),W=150*u,top=(i.vb+38)*u,N=i.naturalHeight/(i.vb+40),full=(i.vb-3)*u;
+  if(walk){hzLookWalk(g,H,p,i,x,y,W,top,u,o.flip,!!p.job&&p.job.ph);return 1;}
   g.save();g.translate(x*H,y*H);g.rotate((o.rot||0)+(walk?(n===2?.045:-.045):0));if(o.flip)g.scale(-1,1);
   if(n===4){const kid=p.k==='girl',hip=kid?.7:.6,L=full*(kid?.15:.2),sy=(42-3+(i.vb-3)*hip)*N-N;g.drawImage(i,0,sy,i.naturalWidth,i.naturalHeight-sy,-W/2,-L,W,L+2*u*L/(full*(1-hip)));g.drawImage(i,0,0,i.naturalWidth,sy+1,-W/2,-L-sy/N*u,W,(sy+1)/N*u);}
   else g.drawImage(i,-W/2,-top,W,(i.vb+40)*u);g.restore();return 1;}
 /* a blanket tucked over somebody asleep */
 function hzQuilt(g,H,x,y,h,w,flip,f){const X=a=>(a-.5)*w,Y=b=>-h+b*h,pk=f==='bed';g.save();g.translate(x*H,y*H);if(flip)g.scale(-1,1);const s=()=>{g.beginPath();g.moveTo(X(.44),Y(.36));g.bezierCurveTo(X(.6),Y(.2),X(.85),Y(.24),X(1.02),Y(.34));g.quadraticCurveTo(X(1.09),Y(.62),X(1.03),Y(.98));g.bezierCurveTo(X(.8),Y(1.1),X(.6),Y(1.1),X(.4),Y(1.02));g.quadraticCurveTo(X(.37),Y(.66),X(.44),Y(.36));g.closePath();};
   s();g.fillStyle=pk?'#f0a3b1':'#6f9fd0';g.fill();g.save();g.clip();g.fillStyle=pk?'#fbd3da':'#c3daf0';g.beginPath();g.moveTo(X(.3),Y(.1));g.lineTo(X(.54),Y(.1));g.quadraticCurveTo(X(.47),Y(.66),X(.51),Y(1.2));g.lineTo(X(.3),Y(1.2));g.closePath();g.fill();g.strokeStyle=pk?'#d67f92':'#4f7fb3';g.lineWidth=H*.003;for(const a of [.68,.84]){g.beginPath();g.moveTo(X(a),Y(.42));g.quadraticCurveTo(X(a+.03),Y(.66),X(a-.01),Y(.9));g.stroke();}g.restore();s();g.strokeStyle='#5a4038';g.lineWidth=H*.004;g.stroke();g.restore();}
+/* real walking: the painted side picture gives head and body, hands and shoes; legs and arms are jointed. Numbers are pixels in the picture.
+   keep = part of the picture that stays, fix = [colour point, area] painted over old arms, edge = outlines to redraw, hip/s/lw = leg, foot = [area, ankle, heel, toe], arm = shoulder, lengths, widths, hand area, wrist, elbow */
+const HWK={
+ girl:{keep:[0,0,237,0,237,180,150,186,163,205,163,262,188,311,166,325,140,331,108,331,76,322,46,304,80,263,82,240,90,205,105,182,0,180],fix:[[130,245,86,214,98,196,124,198,122,218,94,248,84,262],[120,300,60,290,78,268,90,268,72,300]],edge:[[104,184,90,205,82,240,80,264],[80,264,48,304,76,321,108,330,140,330,166,324,187,310]],hip:[112,305],s:42,leg:[[156,340],30,27,25],foot:[[140,376,186,346,237,370,237,431,140,431],[166,364],[174,427],[231,396]],over:1,arm:{at:[106,206],l:[36,34],w:[34,30,26],c:[130,245],hand:[40,250,60,257,65,272,62,288,48,298,14,298,14,262],wr:[54,260],el:[66,226]}},
+ mum:{keep:[0,0,266,0,266,165,172,180,186,215,188,255,183,313,100,309,104,270,112,205,107,198,98,192,85,214,30,218,30,100,0,100],fix:[[125,270,146,188,170,186,186,228,187,300,160,303,136,255,136,200]],edge:[[113,203,104,270,101,308,140,313,182,311,188,255,186,218,172,182]],hip:[140,322],s:74,leg:[[178,390],66,46,37],cuff:[198,490],foot:[[180,500,218,492,266,488,266,544,180,544],[202,500],[193,540],[256,515]],arm:{at:[148,208],l:[52,48],w:[38,33,28],c:[125,270],hand:[212,286,232,278,266,280,266,336,206,336,204,306],wr:[214,297],el:[172,258]}},
+ dad:{keep:[0,0,236,0,236,160,145,168,152,200,158,250,155,300,62,296,64,262,68,225,85,180,92,155,0,150],fix:[[120,260,72,222,86,188,112,202,110,222,78,262,67,264]],edge:[[86,178,69,222,64,262,63,293,110,298,154,297,157,240,150,186]],hip:[110,306],s:60,leg:[[150,350],62,44,38],foot:[[147,436,192,408,236,402,236,470,147,470],[166,424],[166,463],[230,437]],arm:{at:[90,210],l:[43,40],w:[42,38,32],c:[120,260],hand:[20,280,58,288,56,324,2,324,2,290],wr:[38,284],el:[52,242]}},
+ lily:{keep:[0,0,214,0,214,150,186,198,170,186,152,178,150,205,150,238,174,288,174,303,38,303,43,280,70,238,68,212,62,196,0,205],edge:[[70,206,70,238],[150,206,150,238]],hip:[108,286],s:36,leg:[[145,312],26,23,20],foot:[[136,334,164,322,214,332,214,377,136,377],[151,330],[152,373],[192,359]],over:1,arm:{at:[73,192],l:[27,26],w:[27,24,20],c:[100,222],hand:[26,230,44,246,36,266,0,266,0,236],wr:[33,240],el:[52,212]}},
+ sam:{keep:[0,0,207,0,207,150,145,165,143,215,146,277,50,274,55,225,60,182,70,160,0,150],edge:[[62,180,55,225,52,272,98,277,145,275,143,215,143,182]],hip:[98,288],s:50,leg:[[118,345],32,27,22],short:[[105,300],58,46],foot:[[110,374,140,360,190,366,190,418,110,418],[127,370],[129,414],[180,390]],over:1,arm:{at:[68,186],l:[37,34],w:[23,21,18],c:[30,225],slv:[[90,240],36,31],hand:[6,250,38,262,36,294,0,294,0,256],wr:[21,254],el:[32,226]}},
+ gran:{keep:[0,0,198,0,198,165,125,170,142,200,142,280,146,300,156,345,156,362,28,362,30,340,42,280,46,240,62,185,75,160,0,160],fix:[[95,250,50,222,64,190,82,196,82,212,54,254,46,256]],edge:[[63,184,47,238,42,280],[142,200,143,280]],hip:[92,338],s:24,leg:[[128,366],24,22,20],foot:[[110,374,146,370,182,366,182,407,110,407],[131,374],[133,403],[174,391]],over:1,arm:{at:[68,204],l:[35,33],w:[36,31,26],c:[95,250],hand:[6,258,34,268,34,302,0,302,0,262],wr:[21,264],el:[36,228]}},
+ thief:{keep:[0,0,234,0,234,245,176,250,174,271,112,274,52,266,0,240],edge:[],hip:[112,284],s:56,leg:[[120,350],70,46,34],foot:[[60,376,86,382,114,396,114,428,46,428,46,388],[73,380],[62,421],[108,425]]}};
+const HWB={},HWR=a=>{const o=[];for(let i=0;i<a.length;i+=2)o.push([a[i],a[i+1]]);return o;};
+function hzRig(k){if(HWB[k]!==undefined)return HWB[k];const d=HWK[k];if(!d||!rHas('h'+k+'2'))return null;const im=RI['h'+k+'2'],W=im.naturalWidth,N=im.naturalHeight,mk=()=>{const c=document.createElement('canvas');c.width=W;c.height=N;return c;},path=(g,a)=>{g.beginPath();HWR(a).forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));};
+  let px;try{const c=mk(),g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);px=(x,y)=>g.getImageData(x,y,1,1).data;px(1,1);}catch(e){return HWB[k]=null;}
+  const col=(q,m)=>{const c=px(q[0],q[1]);m=m||1;return`rgb(${[0,1,2].map(i=>Math.round(c[i]*m)).join()})`;},cut=a=>{const c=mk(),g=c.getContext('2d');path(g,a);g.closePath();g.clip();g.drawImage(im,0,0);return c;};
+  const body=cut(d.keep),g=body.getContext('2d');g.restore();g.lineJoin=g.lineCap='round';for(const f of d.fix||[]){g.fillStyle=col(f);path(g,f.slice(2));g.closePath();g.fill();}
+  const b2=mk(),h=b2.getContext('2d');h.drawImage(body,0,0);h.lineJoin=h.lineCap='round';h.strokeStyle='#4a2c22';h.lineWidth=3.2;for(const l of d.edge){path(h,l);h.stroke();}
+  const R={d,W,N,body:b2,foot:cut(d.foot[0]),gy:N-3},[,A,E,T]=d.foot,sa=Math.atan2(T[1]-E[1],T[0]-E[0]),ro=q=>{const x=q[0]-A[0],y=q[1]-A[1],c=Math.cos(-sa),s=Math.sin(-sa);return[x*c-y*s,x*s+y*c];};
+  R.sa=sa;R.heel=ro(E);R.toe=ro(T);R.ah=(R.heel[1]+R.toe[1])/2;R.v=R.gy-d.hip[1]-R.ah;R.L=Math.hypot(R.v,d.s*.5)*.505;
+  const two=q=>[col(q),col(q,.84)];R.c={leg:two(d.leg[0]),cuff:d.cuff&&two(d.cuff),sh:d.short&&two(d.short[0])};if(d.arm){R.hand=cut(d.arm.hand);R.c.arm=two(d.arm.c);R.c.slv=d.arm.slv&&two(d.arm.slv[0]);}return HWB[k]=R;}
+/* a tapered limb through points, dark edge first */
+function hzLimb(g,P,w,c,flat){for(const e of [1.6,-1.4]){g.fillStyle=e>0?'#4a2c22':c;for(let i=0;i<P.length;i++){const r=w[i]/2+e;if(!flat){g.beginPath();g.arc(P[i][0],P[i][1],r,0,7);g.fill();}if(i){const a=P[i-1],b=P[i],q=w[i-1]/2+e,d=Math.hypot(b[0]-a[0],b[1]-a[1])||1,nx=-(b[1]-a[1])/d,ny=(b[0]-a[0])/d;g.beginPath();g.moveTo(a[0]+nx*q,a[1]+ny*q);g.lineTo(b[0]+nx*r,b[1]+ny*r);g.lineTo(b[0]-nx*r,b[1]-ny*r);g.lineTo(a[0]-nx*q,a[1]-ny*q);g.fill();}}}}
+/* one foot through one step: 60% on the ground moving back under the body, 40% swinging forward. Gives [across, up, tilt] */
+function hzFoot(u,s,lift){u=((u%1)+1)%1;const S=.6,ez=a=>a*a*(3-2*a);if(u<S){const a=u/S;return[s*(1-2*a),0,a<.18?-.3*(1-a/.18):a>.62?.62*ez((a-.62)/.38):0];}const a=(u-S)/(1-S);return[s*(2*ez(a)-1),lift*Math.sin(Math.PI*a),a<.75?.62-(.92)*ez(a/.75):-.3];}
+/* steps follow the distance really walked, so shoes do not slide on the floor */
+function hzGait(p,x,y,cyc,job){const dt=HZ.t-(p.wt||0);if(dt>.25||dt<0||p.wx==null){p.wa=0;if(dt>1||p.wu==null)p.wu=.05;}else{const d=Math.hypot(x-p.wx,y-p.wy);p.wu=(p.wu||0)+(job?dt*1.7:Math.min(d/cyc,dt*(p.cap||2.1)));p.wa=Math.min(1,(p.wa||0)+dt/.22);}p.wt=HZ.t;p.wx=x;p.wy=y;return p.wu;}
+function hzStride(g,H,p,k,x,y,left,job){const R=hzRig(k);if(!R)return 0;const d=R.d,i=RI['h'+k+'1'],z=(i&&i.naturalHeight?p.h/i.naturalHeight:p.h/R.N)*H,cyc=d.s*2/.6*z/H,u=hzGait(p,x,y,cyc,job),am=.25+.75*p.wa,s=d.s*am;
+  const pos=[0,.5].map(o=>hzFoot(u+o,s,R.v*.2*am)),ank=f=>{const T=f[2]>0?R.toe:R.heel,c=Math.cos(f[2]),q=Math.sin(f[2]);return[d.hip[0]+f[0]+T[0]-(T[0]*c-T[1]*q)-R.toe[0]*.25,R.gy-R.ah-f[1]+T[1]-(T[0]*q+T[1]*c)];},AK=pos.map(ank),hy=Math.max(d.hip[1],...AK.map((a,n)=>a[1]-Math.sqrt(Math.max(1,R.L*R.L*3.94-(a[0]-d.hip[0]-(n?3:-2))**2)))),lean=(k==='thief'?.05:.03)*p.wa;
+  const leg=n=>{const f=pos[n],hx=d.hip[0]+(n?3:-2);let [ax,ay]=AK[n],dx=ax-hx,dy=ay-hy,D=Math.hypot(dx,dy),L=R.L;if(D>L*1.995){const m=L*1.995/D;ax=hx+dx*m;ay=hy+dy*m;dx*=m;dy*=m;D=L*1.995;}const e=Math.sqrt(Math.max(0,L*L-D*D/4)),K=[hx+dx/2+dy/D*e,hy+dy/2-dx/D*e],w=d.leg.slice(1),sh=n?1:0;
+   const shoe=()=>{g.save();g.translate(ax,ay);g.rotate(f[2]-R.sa);g.drawImage(R.foot,-d.foot[1][0],-d.foot[1][1]);g.restore();},limb=()=>{hzLimb(g,[[hx,hy],K,[ax,ay]],w,R.c.leg[sh]);if(d.short){const q=.8;hzLimb(g,[[hx,hy],[hx+(K[0]-hx)*q,hy+(K[1]-hy)*q]],d.short.slice(1),R.c.sh[sh]);}if(d.cuff){const m=.8;hzLimb(g,[[K[0]+(ax-K[0])*m,K[1]+(ay-K[1])*m],[ax+(ax-K[0])*.08,ay+(ay-K[1])*.08]],[w[2]+4,w[2]+4],R.c.cuff[sh],1);}};if(d.over){limb();shoe();}else{shoe();limb();}};
+  const arm=n=>{const a=d.arm;if(!a)return;const q=pos[n?0:1][0]/d.s,th=q*.62+.06,b=.15+.32*Math.max(0,q),sx=a.at[0]+(n?22:0),sy=a.at[1]+(n?-2:0),E=[sx+Math.sin(th)*a.l[0],sy+Math.cos(th)*a.l[0]],W=[E[0]+Math.sin(th+b)*a.l[1],E[1]+Math.cos(th+b)*a.l[1]],sh=n?1:0,o=Math.atan2(a.wr[1]-a.el[1],a.wr[0]-a.el[0]),r=Math.atan2(W[1]-E[1],W[0]-E[0]);
+   g.save();g.translate(W[0],W[1]);g.rotate(r-o);g.drawImage(R.hand,-a.wr[0],-a.wr[1]);g.restore();hzLimb(g,[[sx,sy],E,W],a.w,R.c.arm[sh]);if(a.slv)hzLimb(g,[[sx,sy],[sx+(E[0]-sx)*.6,sy+(E[1]-sy)*.6]],a.slv.slice(1),R.c.slv[sh]);};
+  g.save();g.translate(x*H,y*H);g.scale(left?-z:z,z);g.translate(-R.W/2,-R.gy);const up=()=>{g.save();g.translate(d.hip[0],hy);g.rotate(lean+Math.sin(4*Math.PI*u)*.012);g.translate(-d.hip[0],-d.hip[1]);};
+  up();arm(1);g.restore();leg(1);leg(0);up();g.drawImage(R.body,0,0);arm(0);g.restore();g.restore();return 1;}
+/* people in chosen clothes face us: lift one leg, then the other, and rock a little */
+function hzSplit(i){if(i.sp!==undefined)return i.sp;const W=i.naturalWidth,N=i.naturalHeight,mk=()=>{const c=document.createElement('canvas');c.width=W;c.height=N;return c;};try{const c=mk(),g=c.getContext('2d',{willReadFrequently:true});g.drawImage(i,0,0);const D=g.getImageData(0,0,W,N),q=D.data,A=(x,y)=>q[(y*W+x)*4+3]>60;let top=N,mid=[],miss=0,ref=W/2;
+  for(let y=N-10;y>N*.5;y--){let L=-1,R=-1,best=0,bm=0,run=0;for(let x=W*.2|0;x<W*.8;x++)if(A(x,y)){if(L<0)L=x;R=x;}for(let x=L;x<=R&&L>=0;x++){if(!A(x,y))run++;else{if(run>best){best=run;bm=x-run/2;}run=0;}}if(best>2&&Math.abs(bm-ref)<W*.14){ref=ref*.8+bm*.2;mid[y]=bm;top=y;miss=0;}else if(++miss>(top===N?60:8))break;}
+  if(N-top<N*.12)return i.sp=null;const legs=[mk(),mk()],G=legs.map(c=>c.getContext('2d')),up=mk(),ug=up.getContext('2d');let m=ref;for(let y=top;y<N;y++){if(mid[y]!=null)m=mid[y];const x=Math.round(m);G[0].drawImage(c,0,y,x,1,0,y,x,1);G[1].drawImage(c,x,y,W-x,1,x,y,W-x,1);}ug.drawImage(c,0,0,W,top+2,0,0,W,top+2);return i.sp={legs,up,top};}catch(e){return i.sp=null;}}
+function hzLookWalk(g,H,p,i,x,y,W,top,u1,left,job){const S=hzSplit(i),h=(i.vb+40)*u1,u=hzGait(p,x,y,p.h*.75,job),s=Math.sin(2*Math.PI*u),a=p.wa||0,li=p.h*H*.07*a;g.save();g.translate(x*H,(y-Math.abs(s)*.006*a)*H);if(left)g.scale(-1,1);g.rotate(s*.035*a);
+  if(S){S.legs.forEach((c,n)=>{const q=Math.max(0,n?s:-s),k=n?1:-1;g.save();g.translate(k*q*-li*.25,-q*li);g.rotate(k*q*-.07);g.drawImage(c,-W/2,-top,W,h);g.restore();});g.drawImage(S.up,-W/2,-top,W,h);}else g.drawImage(i,-W/2,-top,W,h);g.restore();}
 function hzPerson(g,H,p){const n=hzPose(p),k='h'+p.k+n,j=p.job&&p.job.ph?p.job:null,i=RI[k],nh=rHas(k)?i.naturalHeight:p.sh,h=nh*p.h/p.sh*H;let x=p.x,y=p.y,o={flip:(n===2||n===3||n===6&&p.k==='dad')&&p.dir<0},clip=0;
- if(p.go)y-=Math.abs(Math.sin(HZ.t*10))*.006;
+ const wk=(n===2||n===3)&&hzRig(p.k);
  if(j){const it=j.it,f=j.f,a=f.a;x=it.x+(f.sl?f.sl[j.n]:0);const fh=f.h;
   if(a==='sleep'){y=it.y-f.lift-(j.n?.085:0);o.flip=it.flip;}
   else if(it.f==='toilet'){y=it.y+.012-hzSeat(p);if(j.ft>HZ.t){x+=Math.sin(HZ.t*45)*.005;y-=Math.abs(Math.sin(HZ.t*22))*.012;}}
@@ -5370,9 +5421,9 @@ function hzPerson(g,H,p){const n=hzPose(p),k='h'+p.k+n,j=p.job&&p.job.ph?p.job:n
  else if(HZ.t<HZ.dance&&!p.go){y-=Math.abs(Math.sin(HZ.t*5+p.h*9))*.03;o.rot=Math.sin(HZ.t*5+p.h*9)*.07;if(n===6)o.flip=Math.sin(HZ.t*2.5)>0;}
  p.dx=x;p.dy=y;p.dh=h/H;
  if(!j||!['bath','behind','sleep','sit'].includes(j.f.a)&&j.it.f!=='slide'){g.fillStyle='rgba(60,30,10,.18)';g.beginPath();g.ellipse(x*H,p.y*H,p.h*H*.24,H*.012,0,0,7);g.fill();}
- if(HZ.ppl[HZ.sel]===p&&!HZ.deco&&!j){g.strokeStyle='#ffcf3f';g.lineWidth=H*.008;g.beginPath();g.ellipse(x*H,p.y*H,p.h*H*.3,H*.018,0,0,7);g.stroke();}
+ if(HZ.ppl[HZ.sel]===p&&!HZ.deco&&!j&&!HZ.dog){g.strokeStyle='#ffcf3f';g.lineWidth=H*.008;g.beginPath();g.ellipse(x*H,p.y*H,p.h*H*.3,H*.018,0,0,7);g.stroke();}
  g.save();if(clip){g.beginPath();g.rect((x-.4)*H,(clip-1)*H,.8*H,H);g.clip();}
- if(!hzLookDraw(g,H,p,n,x,y,h,o)&&!rSp(g,k,x*H,y*H,h,o))rBox(g,(x-.05)*H,y*H-h,.1*H,h,H*.03,{girl:'#f5c542',mum:'#ef6a5a',dad:'#3b8a4a'}[p.k],H*.005);
+ if(!hzLookDraw(g,H,p,n,x,y,h,o)&&!(wk&&hzStride(g,H,p,p.k,x,y,o.flip,!!j))&&!rSp(g,k,x*H,y*H,h,o))rBox(g,(x-.05)*H,y*H-h,.1*H,h,H*.03,{girl:'#f5c542',mum:'#ef6a5a',dad:'#3b8a4a'}[p.k],H*.005);
  g.restore();
  if(n===5&&j){hzQuilt(g,H,x,y,h,rHas(k)?h*i.naturalWidth/i.naturalHeight:h*2,o.flip,j.it.f);rTxt(g,'z',x*H-(o.flip?-1:1)*H*.1,(y-.16-(HZ.t%2)*.03)*H,H*.05);rTxt(g,'z',x*H-(o.flip?-1:1)*H*.06,(y-.2-(HZ.t%2)*.03)*H,H*.035);}
  if(j&&j.f.a==='read'&&(p.k!=='girl'||HS.look&&HS.look[p.who]&&!p.guest))rEm(g,'📖',x*H,(y-p.h*(HS.look&&HS.look[p.who]?.27:.45))*H,H*.09);}
@@ -5401,7 +5452,7 @@ function hzDraw(){const st=HZ.st,g=st.g,H=HZ.S,v=st.W/H,vh=st.H/H;g.fillStyle=HS
  for(const it of HZ.items)if(vis(it.x)&&!it.gone)L.push([HF[it.f].flat?it.y-9:it.y,()=>{hzItem(g,H,it);if(it.f==='patch')hzPatchDraw(g,H,it);}]);
  if(HZ.th){const t=HZ.th;L.push([t.ph==='hide'?t.hid.y-.001:t.y+(t.cl!=null?1:0),()=>hzThDraw(g,H,t)]);if(t.pol)L.push([t.pol.y,()=>rSp(g,t.ph==='won'?'pol1':'pol2',t.pol.x*H,t.pol.y*H,.46*H)]);}
  for(const p of HZ.ppl)if(vis(p.x)){const j=p.job&&p.job.ph?p.job:null,a=j&&j.f.a;L.push([j&&!['stand','play','cook','piano'].includes(a)?j.it.y+(a==='bath'||a==='behind'?-.0005:.0005-(j.n||0)*.0002):p.y+(p.cl!=null?1:0),()=>hzPerson(g,H,p)]);}
- const d=HZ.pet;if(vis(d.x))L.push([d.y+(d.cl!=null?1:0),()=>{const k=d.mv?(Math.floor(HZ.t*6)%2?'hpup2':'hpup1'):d.mode==='bed'?'hpup3':d.mode==='eat'?'hpup4':'puppy',q=rHas(k)?k:'puppy',h={hpup3:.1}[q]||.17;g.fillStyle='rgba(60,30,10,.18)';g.beginPath();g.ellipse(d.x*H,d.y*H,H*.07,H*.01,0,0,7);g.fill();rSp(g,q,d.x*H,(d.y-(d.mode==='bed'&&!d.mv?.035:0)-(d.mv?Math.abs(Math.sin(HZ.t*12))*.008:0))*H,h*H,{flip:d.dir<0});}]);
+ const d=HZ.pet;if(vis(d.x))L.push([d.y+(d.cl!=null?1:0),()=>{hzDogDraw(g,H,d);}]);
  L.sort((a,b)=>a[0]-b[0]);for(const e of L)e[1]();
  if(HS.night){g.fillStyle=HZ.th?'rgba(22,28,84,.27)':'rgba(22,28,84,.4)';g.fillRect(HZ.cam*H,HZ.cy*H,st.W,st.H);}if(HZ.th)hzThLight(g,H);
  for(const it of HZ.items){const f=HF[it.f];if(f.glow&&!it.gone&&it.on&&vis(it.x)){const x=it.x*H,y=(it.y-f.h*f.glow)*H,z=g.createRadialGradient(x,y,0,x,y,H*.42);z.addColorStop(0,HS.night?'rgba(255,226,130,.75)':'rgba(255,235,150,.5)');z.addColorStop(1,'rgba(255,226,130,0)');g.fillStyle=z;g.fillRect(x-H*.42,y-H*.42,H*.84,H*.84);}}
@@ -5426,8 +5477,39 @@ function hzInput(cv){const at=e=>{const r=cv.getBoundingClientRect();return[(e.c
   else if(!HZ.all){HZ.to=null;HZ.follow=0;HZ.cy=Math.max(-1,Math.min(0,dn.cy-(e.clientY-dn.cY)/HZ.S));HZ.cam=hzClamp(dn.cam-m/HZ.S,HZ.cy<-.5?1:0);}}; cv.onpointerup=e=>{if(!dn||e.pointerId!==dn.id)return;const d=dn;dn=null;HZ.drag=0;if(d.mv&&!d.it&&!HZ.all){const l=d.cy<-.5?(HZ.cy>-.85?0:1):(HZ.cy<-.15?1:0);HZ.to=Object.assign(hzCamAt(0,l),{x:hzClamp(HZ.cam,l)});}
   if(HZ.th){if(!d.mv)hzThTap(d.x,d.y);return;}if(HZ.all&&!d.mv&&!(HZ.deco&&d.it)){hzEnter(d.x,d.y);return;}if(HZ.deco){if(!d.it&&!d.mv)HZ.pick=null;if(d.it&&d.mv){sfx.tap();hzSave();}return;}if(!d.mv)hzTap(d.x,d.y);};
  cv.onpointercancel=()=>{dn=null;HZ.drag=0;};}
-function hzEnter(x,y){const l=hzLv(y);if(x<0||x>HLW[l]||y<-1.02||y>1.02)return;const r=hzRoom(x,y);sfx.tap();HZ.follow=0;hzLook(hzCamAt(r.x+r.w/2,l));hzTip(HZ.deco?r.n+': drag things, or tap something new':r.n+'. Tap something for '+HZ.ppl[HZ.sel].n+' to use!');if(!HZ.deco)rSay(r.n);}
-function hzTap(x,y){const b=(HZ.bub||[]).find(b=>rD(x,y,b.x,b.y)<.06),p=HZ.ppl[HZ.sel],q=b?null:hzHitP(x,y);HZ.follow=1;
+function hzEnter(x,y){const l=hzLv(y);if(x<0||x>HLW[l]||y<-1.02||y>1.02)return;const r=hzRoom(x,y);sfx.tap();HZ.follow=0;hzLook(hzCamAt(r.x+r.w/2,l));hzTip(HZ.deco?r.n+': drag things, or tap something new':r.n+'. Tap something for '+(HZ.dog?'Puppy':HZ.ppl[HZ.sel].n)+(HZ.dog?'!':' to use!'));if(!HZ.deco)rSay(r.n);}
+/* playing as the puppy: tap a place, a person or a thing, or use the buttons */
+function hzWoof(){[0,.2].forEach(a=>{tone(430,.13,'sawtooth',.07,a,190);tone(250,.12,'triangle',.12,a,140);});}
+function hzDogSel(){HZ.dog=1;HZ.follow=1;const d=HZ.pet,v=hzView();if(!HZ.all&&(hzLv(d.y)!==hzLv(HZ.cy+.5)||d.x<HZ.cam+.15||d.x>HZ.cam+v-.15))hzLook(hzCamAt(d.x,hzLv(d.y)));hzWoof();d.act={k:'bark',t:0};hzBar();hzTip('Puppy is ready. Tap where to go!');}
+function hzDogRun(x,y,act){const d=HZ.pet;d.mode='walk';d.goal=null;d.act=null;d.th=act||null;d.t=0;HZ.ball=null;hzGo(d,x,y);}
+function hzDogDo(k){const d=HZ.pet;HZ.follow=1;const near=f=>HZ.items.filter(i=>i.f===f&&!i.gone).sort((a,b)=>Math.abs(a.x-d.x)+(hzLv(a.y)!==hzLv(d.y)?3:0)-Math.abs(b.x-d.x)-(hzLv(b.y)!==hzLv(d.y)?3:0))[0];
+  if(k==='eat'||k==='nap'){const it=near(k==='eat'?'bowl':'petbed');if(!it){if(k==='nap'){d.go=d.cl!=null?d.go:0;d.act={k:'nap',t:0};return;}hzTip('Puppy needs a dog bowl. Look in Decorate!');return;}d.act=d.th=null;HZ.ball=null;d.mode=k==='eat'?'eat':'bed';d.goal=it;d.t=0;d.go=0;rSay(k==='eat'?'Dinner time, puppy!':'Have a nap, puppy!');hzTip(k==='eat'?'Yum yum!':'Night night, puppy');return;}
+  if(d.cl!=null)return;d.mode='sit';d.goal=null;d.th=null;d.go=0;d.t=0;
+  if(k==='bark'){hzWoof();d.act={k,t:0};hzTip('Woof! Woof!');return;}
+  if(k==='trick'){d.tn=((d.tn|0)+1)%3;d.act={k:['spin','jump','roll'][d.tn],t:0};sfx.twinkle();hzTip(['What a spin!','What a jump!','Roll over! Good puppy!'][d.tn]);return;}
+  const l=hzLv(d.y),who=HZ.ppl.filter(p=>!p.go&&p.cl==null&&hzLv(p.y)===l&&!(p.job&&p.job.f.a==='sleep')).sort((a,b)=>Math.abs(a.x-d.x)-Math.abs(b.x-d.x))[0],x0=who?who.x:d.x,s=x0>HLW[l]-1.2?-1:x0<1.2?1:Math.random()<.5?-1:1,tx=Math.max(.15,Math.min(HLW[l]-.15,x0+s*(.7+Math.random()*.4))),ty=.93-l;
+  hzDogRun(tx,ty,{k:'pick',who});HZ.ball={x0,y0:who?who.y-who.h*.6:d.y-.2,x:tx,y:ty,t:0};if(who&&!who.job){who.dir=s;who.cheer=HZ.t+1;}sfx.tap();hzTip('Fetch, puppy!');}
+function hzDogTap(x,y){const d=HZ.pet,q=hzHitP(x,y),it=hzHit(x,y);HZ.follow=1;
+  if(Math.abs(x-d.x)<.1&&y<d.y+.02&&y>d.y-.26){hzDogDo('trick');return;}sfx.tap();
+  if(q){hzDogRun(q.x+(d.x<q.x?-.13:.13),hzCy(q.y,.02),{k:'lick',q});hzTip(`Puppy is running to ${q.n}!`);return;}
+  if(it&&!HF[it.f].flat){if(it.f==='bowl'||it.f==='petbed'){hzDogDo(it.f==='bowl'?'eat':'nap');d.goal=it;return;}const up={sofa:.115,bed:.15,bigbed:.15}[it.f];
+   if(up){hzDogRun(it.x+(it.f==='sofa'?.08:.06),hzCy(it.y,.02),{k:it.f==='sofa'?'up':'upnap',up,y:it.y+.004});hzTip(it.f==='sofa'?'Up on the sofa!':'Puppy is sleepy!');}
+   else{hzDogRun(it.x+(d.x<it.x?-1:1)*Math.min(.16,hzW(it)/2),hzCy(it.y,.03),{k:'sniff',it});hzTip(`Puppy wants to sniff the ${HF[it.f].n.toLowerCase()}.`);}return;}
+  hzDogRun(x,y);HZ.fx.push({e:'🐾',x,y:hzCy(y),t:1});}
+function hzDogStep(d,dt){const b=HZ.ball;if(b&&!b.held)b.t+=dt;const a=d.act;if(!a)return;a.t+=dt;d.t=0;
+  if(a.k==='sniff'&&!a.on){a.on=1;d.dir=a.it.x>=d.x?1:-1;const f=a.it.f;if(f==='toilet'){HZ.fx.push({e:'💨',x:a.it.x,y:a.it.y-.2,t:0},{e:'🙈',x:d.x,y:d.y-.2,t:-.5});hzTip('Sniff, sniff... Pooh!');}else hzTip(`Sniff, sniff! ${HF[f].n}.`);}
+  if(a.k==='lick'&&!a.on){a.on=1;const q=a.q;d.dir=q.x>=d.x?1:-1;hzWoof();for(let n=0;n<3;n++)HZ.fx.push({e:'❤️',x:(q.x+d.x)/2+(n-1)*.06,y:d.y-.22-n*.03,t:-n*.2});if(q.need)q.need.fun=Math.min(100,q.need.fun+10);if(!q.job&&!q.go)q.cheer=HZ.t+1.5;hzTip(`${q.n} loves puppy!`);hzNeeds();}
+  if(a.k==='pick'){if(b&&b.t<.9){a.t=0;return;}if(b)b.held=1;const w=a.who;d.act=null;if(w&&HZ.ppl.includes(w)&&hzLv(w.y)===hzLv(d.y)){d.mode='walk';d.th={k:'give',q:w};hzGo(d,w.x+(d.x<w.x?-.13:.13),hzCy(w.y,.02));}else d.act={k:'give',t:0};return;}
+  if(a.k==='give'&&!a.on){a.on=1;HZ.ball=null;sfx.found();const q=a.q;HZ.fx.push({e:'⚽',x:d.x,y:d.y-.1,t:0},{e:'❤️',x:d.x+.05,y:d.y-.22,t:-.2});if(q&&q.need){q.need.fun=Math.min(100,q.need.fun+15);if(!q.job&&!q.go)q.cheer=HZ.t+1.5;hzNeeds();}hzTip('Good puppy! What a clever dog!');}
+  const T={sniff:2.4,lick:1.6,bark:.9,spin:1.2,jump:1.3,roll:1.4,give:1.2,nap:9,up:1e9,upnap:1e9}[a.k]||1;if(a.t>T)d.act=null;}
+function hzDogDraw(g,H,d){const a=d.act,k0=a&&a.k,nap=k0==='nap'||k0==='upnap'&&a.t>1||d.mode==='bed'&&!d.mv,k=d.mv?(Math.floor(HZ.t*(HZ.dog?9:6))%2?'hpup2':'hpup1'):nap?'hpup3':d.mode==='eat'||k0==='sniff'?'hpup4':k0==='jump'?'hpup1':'puppy',q=rHas(k)?k:'puppy',h={hpup3:.1}[q]||.17;let x=d.x,y=d.y,o={flip:d.dir<0};
+  if(HZ.dog&&!HZ.deco&&!HZ.th&&!d.mv&&!(a&&a.up)){g.strokeStyle='#ffcf3f';g.lineWidth=H*.008;g.beginPath();g.ellipse(x*H,y*H,H*.095,H*.016,0,0,7);g.stroke();}
+  if(a&&a.up)y=a.y-a.up*Math.min(1,a.t*4)-Math.sin(Math.min(1,a.t*2.5)*Math.PI)*.05;else{g.fillStyle='rgba(60,30,10,.18)';g.beginPath();g.ellipse(x*H,y*H,H*.07,H*.01,0,0,7);g.fill();y-=(d.mode==='bed'&&!d.mv?.035:0)+(d.mv?Math.abs(Math.sin(HZ.t*12))*.008:0);}
+  if(k0==='jump')y-=Math.abs(Math.sin(a.t*4.8))*.13;if(k0==='spin'){o.flip=Math.floor(a.t*9)%2>0;y-=Math.abs(Math.sin(a.t*14))*.02;}if(k0==='sniff')x+=Math.sin(HZ.t*9)*.004;if(k0==='bark')y-=Math.abs(Math.sin(a.t*8))*.015;
+  if(k0==='roll'){const i=RI.hpup3,w=.1*H*(rHas('hpup3')?i.naturalWidth/i.naturalHeight:1.7);g.save();g.translate(x*H,(y-.055)*H);g.rotate(Math.min(1,a.t/1.1)*Math.PI*2*(d.dir<0?-1:1));if(rHas('hpup3'))g.drawImage(i,-w/2,-.05*H,w,.1*H);g.restore();}else rSp(g,q,x*H,y*H,h*H,o);
+  if(k0==='bark')rTxt(g,'Woof!',(x+.02)*H,(y-.22)*H,H*.05);if(nap){rTxt(g,'z',(x-.08)*H,(y-.14-(HZ.t%2)*.03)*H,H*.045);rTxt(g,'z',(x-.05)*H,(y-.18-(HZ.t%2)*.03)*H,H*.032);}
+  const b=HZ.ball;if(b){if(b.held)rEm(g,'⚽',(x+(d.dir<0?-1:1)*.075)*H,(y-.085)*H,H*.045);else{const u=Math.min(1,b.t/.9);rEm(g,'⚽',(b.x0+(b.x-b.x0)*u)*H,(b.y0+(b.y-.02-b.y0)*u-Math.sin(u*Math.PI)*.22)*H,H*.045);}}}
+function hzTap(x,y){if(HZ.dog&&!HZ.th){hzDogTap(x,y);return;}const b=(HZ.bub||[]).find(b=>rD(x,y,b.x,b.y)<.06),p=HZ.ppl[HZ.sel],q=b?null:hzHitP(x,y);HZ.follow=1;
  if(q&&q.guest&&(q.on||q.job||q.go)){sfx.tap();if(q.on)hzWishNow(q);return;}
  if(q&&q!==p){if(q.job||q.go){hzSel(HZ.ppl.indexOf(q));return;}hzHug(p,q);sfx.tap();hzTip(`${p.n} and ${q.n}: a big hug!`);return;}
  if(!b&&p.job&&p.job.ph&&p.job.it.f==='toilet'&&(q===p||hzHit(x,y)===p.job.it)){hzLooTap(p);return;}
@@ -5435,10 +5517,12 @@ function hzTap(x,y){const b=(HZ.bub||[]).find(b=>rD(x,y,b.x,b.y)<.06),p=HZ.ppl[H
  const it=b?b.it:hzHit(x,y);if(it&&!HF[it.f].flat){sfx.tap();p.hug=null;const was=p.job;p.job=null;if(was&&was.ph){p.x=was.it.x;p.y=hzCy(was.it.y,.035);}if(hzUse(p,it,1))hzTip(`${p.n} is going to the ${HF[it.f].n.toLowerCase()}.`);return;}
  if(q===p){sfx.tap();p.wave=HZ.t+2;const lo=HNEED.map(n=>[n,p.need[n[0]]]).sort((a,b)=>a[1]-b[1])[0];const t=lo[1]>60?'I feel great!':{food:'I am hungry!',sleep:'I am sleepy!',wash:'I need a wash!',fun:'I want to play!'}[lo[0][0]];hzSpeak(p,t);hzTip(`${p.n}: ${t}`);return;}
  if(p.job&&p.job.ph)p.y=hzCy(p.job.it.y,.035);p.job=null;p.hug=null;hzGo(p,x,y);HZ.fx.push({e:'✨',x,y:hzCy(y),t:1});}
-function hzSel(i){HZ.sel=i;HZ.follow=1;const p=HZ.ppl[i],v=hzView();if(!HZ.all&&(hzLv(p.y)!==hzLv(HZ.cy+.5)||p.x<HZ.cam+.15||p.x>HZ.cam+v-.15))hzLook(hzCamAt(p.x,hzLv(p.y)));sfx.tap();hzTip(p.n+' is ready. Tap something!');hzNeeds();}
+function hzSel(i){HZ.sel=i;if(HZ.dog){HZ.dog=0;if(HZ.pet.act&&HZ.pet.act.up)HZ.pet.act.t=1e9-20;hzBar();}HZ.follow=1;const p=HZ.ppl[i],v=hzView();if(!HZ.all&&(hzLv(p.y)!==hzLv(HZ.cy+.5)||p.x<HZ.cam+.15||p.x>HZ.cam+v-.15))hzLook(hzCamAt(p.x,hzLv(p.y)));sfx.tap();hzTip(p.n+' is ready. Tap something!');hzNeeds();}
 function hzPay(n){if(HS.coins<n){const t=`You need ${n-HS.coins} more coins. Win a learning game to get coins!`;sfx.nope();hzTip(`${n-HS.coins} more coins needed`);rSay(t);return false;}HS.coins-=n;hzTop();return true;}
 $('#housePanel').addEventListener('click',e=>{const t=e.target,q=s=>t.closest(s);let b;if(q('[data-sbook]')){closeHouse();return;}if(hzOverTap(t))return;
- if(b=q('[data-hzp]')){hzSel(+b.dataset.hzp);return;}
+ if(q('[data-hzdog]')){hzDogSel();return;}
+  if(b=q('[data-hzdo]')){hzDogDo(b.dataset.hzdo);return;}
+  if(b=q('[data-hzp]')){hzSel(+b.dataset.hzp);return;}
  if(b=q('[data-hzt]')){HZ.tab=b.dataset.hzt;sfx.tap();$('#hzbar').querySelector('.hzshop').scrollLeft=0;hzBar();hzTip(HZ.tab==='f'?'Tap a thing to put it in this room':'Tap one to change this room');return;}
  if(HZ.all&&q('.hzi')){hzTip('Tap a room first');rSay('Tap a room first.');return;}
  if(b=q('[data-hzf]')){const k=b.dataset.hzf,f=HF[k];if(HZ.items.length>=60){hzTip('The house is full! Put something away first.');return;}if(HS.box[k]>0)HS.box[k]--;else if(!hzPay(f.p))return;
@@ -5495,7 +5579,7 @@ function hzFriends(){const g=hzGuest();if(g){hzOverOff();hzTip(`${g.n} is alread
  hzOver(hzOTop('🔔 Who shall we invite?')+`<div class="eyescroll"><div class="eyegrid hzgrid">${Object.entries(HGUEST).map(([k,v])=>`<button class="mtile" data-hguest="${k}"><i>${rPic('h'+k+'1','🙂')}</i><b>${v.n}</b></button>`).join('')}</div></div>`);hzSay('amelia','Who shall we invite?');}
 function hzInvite(k){hzOverOff();const v=HGUEST[k],hall=HROOMS.find(r=>r.id==='hall'),n=RI['h'+k+'1'];const have=HWISH.filter(w=>HZ.items.some(i=>i.f===w[0])).sort(()=>Math.random()-.5).slice(0,3);
  const q={k,n:v.n,who:k,h:v.h,sh:n&&n.naturalHeight||420,guest:1,x:hall.x+.21,y:.8,need:{food:80,sleep:80,wash:80,fun:80},idle:0,dir:1,job:null,wish:have,wi:0,wt:0};
- HZ.ppl.push(q);tone(880,.3,'sine',.09);tone(660,.45,'sine',.09,.32);HZ.sel=0;HZ.follow=0;hzLook(hzCamAt(hall.x+.6,0));hzBar();
+ HZ.ppl.push(q);tone(880,.3,'sine',.09);tone(660,.45,'sine',.09,.32);HZ.sel=0;HZ.dog=0;HZ.follow=0;hzLook(hzCamAt(hall.x+.6,0));hzBar();
  const a=HZ.ppl[0];a.job=null;if(a.cl==null)hzGo(a,hall.x+.62,.93);q.quiet=1;hzTalk([['amelia','Ding dong! Someone is at the door!'],[k,v.hi]],()=>{hzGo(q,hall.x+.45,.9);q.quiet=0;hzWishNow(q);});}
 function hzWishNow(q){if(!HZ.ppl.includes(q))return;const w=q.wish[q.wi];if(!w){hzBye(q);return;}q.on=1;hzSay(q.k,w[1]);hzTip(`${q.n}: ${w[1]} Tap the ${HF[w[0]].n.toLowerCase()}!`);}
 function hzWishUse(p,it){const q=hzGuest();if(!q||!q.on||p.guest)return;const w=q.wish[q.wi];if(!w||it.f!==w[0])return;q.job=null;q.hug=null;const f=HF[it.f];
@@ -5512,7 +5596,7 @@ function hzThief(){hzOverOff();const g=hzGuest();if(g)HZ.ppl=HZ.ppl.filter(p=>p!
  for(const p of HZ.ppl){p.job=null;p.hug=null;p.go=0;p.cl=null;p.idle=0;p.leg=0;}
  const [a,m,d]=HZ.ppl;a.x=b2.x+.75;a.y=-.09;m.x=b2.x+1.02;m.y=-.1;d.x=b1.x+.5;d.y=-.08;
  HZ.th={ph:'call',n0:HS.night|0,x:kit.x+kit.w-.25,y:.84,dir:-1,n:0,t:0,got:0,nines:0,say:0,h:.44};HS.night=1;for(const i of HZ.items){i.gone=0;if(HF[i.f].glow)i.on=0;}
- HZ.sel=2;HZ.follow=0;HZ.deco=0;HZ.pick=null;hzTop();hzBar();hzLook(hzCamAll());
+ HZ.sel=2;HZ.dog=0;HZ.ball=null;if(HZ.pet)HZ.pet.act=HZ.pet.th=null;HZ.follow=0;HZ.deco=0;HZ.pick=null;hzTop();hzBar();hzLook(hzCamAll());
  hzTalk([['amelia','Dad! I can hear a funny noise downstairs!'],['dad','Stay here with Mum. I will go and look.'],['mum','Good idea. Amelia, let us call the police. Press nine, nine, nine!']],hzDial);}
 function hzDial(){if(!HZ.th)return;HZ.th.nines=0;hzOver(hzOTop('📞 Call the police','','thstop')+`<div class="hzdial"><div class="hznum" id="hznum">_ _ _</div><div class="hzkeys">${[1,2,3,4,5,6,7,8,9,'',0].map(n=>n===''?'<span></span>':`<button data-hdial="${n}">${n}</button>`).join('')}</div></div>`);$('#hzoi').textContent='Press 9 9 9';}
 function hzDialKey(n){const t=HZ.th;if(!t||t.nines>=3)return;if(n!==9){sfx.tap();$('#hzoi').textContent='Look for the number 9';hzSay('mum','Look for the number nine.');return;}
@@ -5543,7 +5627,7 @@ function hzThWin(t){if(HZ.th!==t)return;t.ph='won';const st=giveSticker('🦹 Ca
  $('#housePanel').appendChild(d);hzTop();rSay('Hooray! Dad caught the thief! '+stickerWinSay(st));}
 function hzThTap(x,y){const t=HZ.th,d=HZ.ppl[2];if(!['sneak','flee','hide','eek'].includes(t.ph)||y<-1.02||y>1.02||x<0||x>HIN)return;sfx.tap();HZ.fx.push({e:'🔦',x,y:Math.min(y,hzCy(y)),t:1});const it=hzHit(x,y);hzGo(d,it?it.x:x,it?hzCy(it.y,.02):y);}
 function hzThDraw(g,H,t){const n=t.ph==='hide'?4:['eek','got'].includes(t.ph)?5:['sorry','won'].includes(t.ph)?6:(t.go||t.cl!=null)?(Math.floor(HZ.t*(t.ph==='flee'?8:3.5))%2?3:2):1,k='hthief'+n,i=RI.hthief1,sh=rHas('hthief1')?i.naturalHeight:480;let x=t.x,y=t.y;if(t.ph==='hide'){x=t.hid.x+(t.wob?Math.sin(HZ.t*22)*.012:0);}
- const h=(rHas(k)?RI[k].naturalHeight:sh)/sh*t.h;if(t.ph==='eek'||t.ph==='got')y-=Math.abs(Math.sin(HZ.t*12))*.02;g.fillStyle='rgba(60,30,10,.18)';g.beginPath();g.ellipse(x*H,t.y*H,H*.1,H*.012,0,0,7);g.fill();if(!rSp(g,k,x*H,y*H,h*H,{flip:(n===2||n===3)&&t.dir<0}))rEm(g,'🦹',x*H,(y-h/2)*H,h*H*.8);}
+ const h=(rHas(k)?RI[k].naturalHeight:sh)/sh*t.h;if(t.ph==='eek'||t.ph==='got')y-=Math.abs(Math.sin(HZ.t*12))*.02;g.fillStyle='rgba(60,30,10,.18)';g.beginPath();g.ellipse(x*H,t.y*H,H*.1,H*.012,0,0,7);g.fill();if(!((n===2||n===3)&&hzStride(g,H,t,'thief',x,y,t.dir<0,0))&&!rSp(g,k,x*H,y*H,h*H,{flip:(n===2||n===3)&&t.dir<0}))rEm(g,'🦹',x*H,(y-h/2)*H,h*H*.8);}
 function hzThLight(g,H){const t=HZ.th,d=HZ.ppl[2],x=d.x*H,y=(d.y-(d.h*.5))*H,r=H*.55;const z=g.createRadialGradient(x,y,0,x,y,r);z.addColorStop(0,'rgba(255,240,170,.42)');z.addColorStop(1,'rgba(255,240,170,0)');g.fillStyle=z;g.fillRect(x-r,y-r,r*2,r*2);
  if(t.pol&&t.ph==='sorry'){const on=Math.sin(HZ.t*9)>0;g.fillStyle=on?'rgba(70,130,255,.12)':'rgba(255,255,255,.04)';g.fillRect(HZ.cam*H,HZ.cy*H,HZ.st.W,HZ.st.H);}
  if(t.ph==='hide'&&t.wob)rTxt(g,'hee hee!',t.hid.x*H,(t.hid.y-HF[t.hid.f].h-.05)*H,Math.max(13,H*.07));}
