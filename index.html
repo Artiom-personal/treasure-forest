@@ -552,6 +552,8 @@ button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
 .hgbk{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-evenly;background:#c98d57;padding:calc(var(--u)*1) calc(var(--u)*3)}.hgbk>div{display:flex;justify-content:space-evenly;align-items:flex-end;border-bottom:calc(var(--u)*1.5) solid #8a5530;background:rgba(74,40,20,.22);border-radius:calc(var(--u)*.8) calc(var(--u)*.8) 0 0;padding-top:calc(var(--u)*1)}
 .hgbk button{border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;font:700 calc(var(--u)*2.4)/1 var(--display);color:var(--ink);transition:transform .38s;transform-origin:50% 100%}.hgbk button b{background:#fff3c9;border-radius:99px;padding:.3em .9em;margin:calc(var(--u)*.5) 0;box-shadow:0 .1em 0 #e0c88a}.hgbk .rart{height:calc(var(--u)*20);max-width:none;margin:0}.hgbk u{display:grid;place-items:center;text-decoration:none;width:calc(var(--u)*14);height:calc(var(--u)*19);border-radius:calc(var(--u)*1);font:normal calc(var(--u)*7)/1 var(--emoji)}.hgbk button.out{transform:translateY(calc(var(--u)*-2)) scale(1.18) rotate(-3deg)}
 .hgdr{display:block;margin:calc(var(--u)*1.4) auto 0;font-size:calc(var(--u)*2.2)!important}.hgset2{margin-left:calc(var(--u)*.8)}
+.hgtog{flex:none;position:relative;display:inline-block;width:calc(var(--u)*6.4)!important;height:calc(var(--u)*3.6);border-radius:9em;background:#b9b2a6;transition:background .2s}.hgtog::after{content:"";position:absolute;left:calc(var(--u)*.4);top:calc(var(--u)*.4);width:calc(var(--u)*2.8);height:calc(var(--u)*2.8);border-radius:50%;background:#fff;transition:translate .2s}.hgsw.on .hgtog{background:#3f9a4a}.hgsw.on .hgtog::after{translate:calc(var(--u)*2.8) 0}
+.homegrid .hgsw{grid-column:span 2;flex-direction:row;justify-content:center;gap:calc(var(--u)*1.2);background:#fff;color:var(--ink);border:calc(var(--u)*.3) solid #e8dcc6;text-align:left}.homegrid .hgsw small{display:block;font:600 calc(var(--u)*1.4)/1.2 var(--body)}
 @media (orientation:portrait){.hgbk .rart{height:calc(var(--u)*33)}.hgbk button{font-size:calc(var(--u)*3)}.hgscr button{padding:calc(var(--u)*6) calc(var(--u)*.6)}.hgscr button i{font-size:calc(var(--u)*9)}}
 .sbcard{position:relative;width:94%;max-width:none;box-sizing:border-box;height:calc(var(--u)*56);max-height:none;display:flex;flex-direction:column;overflow:hidden;
   padding:calc(var(--u)*1.2) calc(var(--u)*1.6) calc(var(--u)*1.4)}
@@ -1341,6 +1343,7 @@ function renderSound(){
   <h2 class="sech">Sound</h2><div class="vols set">${slider('music','🎵','Music')}${slider('voice','🗣️','Voices')}${slider('fx','✨','Sound effects')}</div>
   <h2 class="sech">Voices</h2>${voicePicker()}
   <button class="mopt recopen" data-recopen><i>🎙️</i><span>Record our voices<small>${Object.keys(REC.urls).length} of ${REC_LINES.length} phrases recorded: Amelia, Mum and Dad say their own lines</small></span></button>
+  <h2 class="sech">Amelia's House</h2><div class="lvset">${hgSwBtn('mopt')}</div>
   <h2 class="sech">Animals</h2><div class="vols set">${aslider('count','🐇','How many',0,5,ANIM_COUNT)}${aslider('speed','🐢','Speed',1,5,ANIM_SPEED)}</div>
   <h2 class="sech">Maths and English progress</h2>${mathsReport()}
   <a class="wabtn" href="${waLink()}" target="_blank" rel="noopener">📤 Send report on WhatsApp</a>
@@ -5748,6 +5751,11 @@ function hzOverTap(t){let b;const q=s=>t.closest(s);
  if(b=q('[data-hseed]')){hzPlant(b.dataset.hseed);return true;}if(b=q('[data-hguest]')){hzInvite(b.dataset.hguest);return true;}
  if(b=q('[data-hwear]')){hzWear(+b.dataset.hwear);return true;}if(b=q('[data-hrec]')){sfx.found();hzCook(b.dataset.hrec);return true;}if(b=q('[data-hdial]')){hzDialKey(+b.dataset.hdial);return true;}return !!q('#hzplay');}
 wLoad();
+/* the round pictures over the furniture can be switched off; pressing the furniture twice still opens the game */
+let HGON=1;try{HGON=localStorage.getItem('atf-signs')==='0'?0:1;}catch(e){}
+const hgSwTxt=()=>HGON?'On: pictures show over the games':'Off: tap the furniture two times';
+const hgSwBtn=c=>`<button class="${c} hgsw${HGON?' on':''}" data-hgsw role="switch" aria-checked="${!!HGON}"><i class="hgtog"></i><span>Round pictures in the house<small>${hgSwTxt()}</small></span></button>`;
+document.addEventListener('click',e=>{if(!e.target.closest('[data-hgsw]'))return;HGON=HGON?0:1;sfx.tap();try{localStorage.setItem('atf-signs',HGON?'1':'0');}catch(err){}for(const b of document.querySelectorAll('[data-hgsw]')){b.classList.toggle('on',!!HGON);b.setAttribute('aria-checked',!!HGON);b.querySelector('small').textContent=hgSwTxt();}});
 /* ---------- the house is the way in to every game: things in the rooms open them ----------
    HGATE: what it opens and the picture on its round sign */
 HF.phone={n:'Telephone',i:'☎️',p:20,h:.4,ar:1,a:'stand',t:7,say:'Hello?'};
@@ -5796,7 +5804,7 @@ function hgPort(g,H){const o=HZ.port;if(!o||o.wait)return;const ez=a=>a*a*(3-2*a
  const p=o.p,k=o.out?1-Math.min(1,Math.max(0,(T-.2)/.75)):Math.min(1,Math.max(0,(T-.25)/(HGIN-.25)));if(k>=.995||big>0)return;
  const u=ez(k),mx=p.x,my=p.y-p.h/2,sw=Math.sin(u*Math.PI)*.12,an=u*Math.PI*2,cx=mx+(o.x-mx)*u+Math.sin(an)*sw,cy=my+(o.y-my)*u-Math.abs(Math.cos(an))*sw*.6,s=1-u*.94;
  g.save();g.translate(cx*H,cy*H);g.rotate((o.out?-1:1)*an*1.25);g.scale(s,s);g.translate(-mx*H,-my*H);hzPerson(g,H,p);g.restore();}function hgKeep(){HBACK=HZ.th||!state.started?null:{all:HZ.all,sel:HZ.sel,ppl:HZ.ppl.filter(p=>!p.guest).map(p=>({k:p.k,x:p.x,y:p.y,ok:p.cl==null})),pet:HZ.pet&&HZ.pet.cl==null?[HZ.pet.x,HZ.pet.y]:null};}
-function hgBack(){if(!state.started){hzTip('');return;}const b=HBACK;if(!b){hzTip('Tap a room to go in');rSay('Welcome to my house! Tap a room to go in. Tap a round picture two times to play a game.');return;}
+function hgBack(){if(!state.started){hzTip('');return;}const b=HBACK;if(!b){hzTip('Tap a room to go in');rSay('Welcome to my house! Tap a room to go in.'+(HGON?' Tap a round picture two times to play a game.':''));return;}
  for(const o of b.ppl){const p=HZ.ppl.find(q=>q.k===o.k);if(p&&o.ok){p.x=o.x;p.y=hzCy(o.y);}}if(b.pet){HZ.pet.x=b.pet[0];HZ.pet.y=b.pet[1];}
  HZ.sel=Math.min(b.sel,HZ.ppl.length-1);hzBar();const p=HZ.ppl[HZ.sel];if(!b.all)hzLook(hzCamAt(p.x,hzLv(p.y)),1);if(b.port){p.air=1;p.cheer=HZ.t+9;HZ.port={out:1,t:-.35,p,x:b.port.x,y:b.port.y,c:b.port.c};hgWhoosh(1);}else p.cheer=HZ.t+1.6;
  hzTip(b.all?'Tap a room to go in':'Home again!');if(Math.random()<.5)rSay('Home again! What shall we do now?');}
@@ -5812,7 +5820,7 @@ function hgBooks(){const T=[['maths','🧮','Maths','#2f8fcf'],['english','📖'
 /* round signs over the things that open a game; the ring fills while somebody is using it */
 function hgSigns(g,H,vis){if(HZ.deco||HZ.th||HZ.din||!state.started)return;const z=HZ.all?1.7:1,L=HZ.items.filter(i=>!i.gone&&(HGATE[i.f]||i.f==='wardrobe'&&PARENT.dress));if(PARENT.hunt)L.push(HGF);
  for(const it of L){if(!vis(it.x))continue;const j=(HZ.ppl.find(p=>p.job&&p.job.ph&&p.job.door&&p.job.src===it)||{}).job,r=(j?.058+Math.sin(HZ.t*5)*.006:.036)*z,x=it.x,y=(it.f==='door'?.115+(HZ.all?.09:0):it.y-HF[it.f].h-.052*z)+(j?.0:Math.sin(HZ.t*2+it.x*5)*.004);
-  HZ.bub.push({it,x,y});rCirc(g,x*H,y*H,r*1.12*H,RLINE);rCirc(g,x*H,y*H,r*H,j?'#fff3c9':'#fff');rEm(g,it.f==='wardrobe'?'👗':HGATE[it.f][1],x*H,y*H,r*1.15*H);
+  if(!HGON&&!j)continue;HZ.bub.push({it,x,y});if(HGON){rCirc(g,x*H,y*H,r*1.12*H,RLINE);rCirc(g,x*H,y*H,r*H,j?'#fff3c9':'#fff');rEm(g,it.f==='wardrobe'?'👗':HGATE[it.f][1],x*H,y*H,r*1.15*H);}
   if(j&&!j.want){const s=H*.036*z,w=s*6.2,yy=(y+r)*H+s*1.05;rRect(g,x*H-w/2-H*.005,yy-s*.85-H*.005,w+H*.01,s*1.7+H*.01,s*.9,RLINE);rRect(g,x*H-w/2,yy-s*.85,w,s*1.7,s*.85,'#ffe08a');g.fillStyle=RLINE;g.font=`700 ${s}px sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText('Tap again!',x*H,yy);}}}
 /* the album lies on a bed when there is one under it */
 function hgAlbum(g,H,it,us){const bed=HZ.items.find(i=>(i.f==='bed'||i.f==='bigbed')&&!i.gone&&Math.abs(i.x-it.x)<hzW(i)/2-.03&&Math.abs(i.y-it.y)<.07),y=bed?bed.y-.13:it.y,k=us&&rHas('h_album2')?'h_album2':'h_album';
@@ -5891,7 +5899,7 @@ function openHome(){const here=whereNow(),T=[['house','🏡','Amelia\'s House','
   T.push(['maths','🧮','Maths','#2f8fcf'],['english','📚','English','#8e5bd6'],['science','🔬','Science','#e07a2e'],['geography','🌍','Geography','#1f9fb0'],['history','🏛️','History','#a0522d'],['helpers','🚒','Helpers','#d84315'],['rescue','🚨','Rescue Town','#c62828'],['sing','🎤','Singing','#7b3fc4'],['art','🎨','Art Studio','#c2459a'],['eyes','👀','Eye games','#4b6bd6'],['stickers','📒','Stickers','#e6a817']);
   if(PARENT.dress)T.push(['dress','👗','Dress up','#e2456b']);
   $('#homecard').innerHTML=`<div class="mhead"><button class="marrow" data-homeclose aria-label="Close">✖</button><div class="mtitle"><i>🧭</i><b>Where shall we go?</b></div><button class="marrow hgset2" data-hgset="mus" aria-label="Choose music">🎵</button><button class="marrow hgset2" data-hgset="snd" aria-label="Settings">⚙️</button></div>
-    <div class="homegrid">${T.map(([k,i,n,c])=>`<button data-home="${k}" class="${k===here?'here':''}" style="background:${c}"><i>${i}</i>${n}</button>`).join('')}</div>`;
+    <div class="homegrid">${T.map(([k,i,n,c])=>`<button data-home="${k}" class="${k===here?'here':''}" style="background:${c}"><i>${i}</i>${n}</button>`).join('')}${hgSwBtn('')}</div>`;
   $('#homePanel').hidden=false;lspeak('Where shall we go?','amelia');}
 function goHome(k){
   if(window.__applyPendingUpdate&&window.__applyPendingUpdate())return;
