@@ -4970,7 +4970,7 @@ $('#rescPanel').addEventListener('click',e=>{const t=e.target;
 
 /* ---------- Rescue Town, part two: coastguard at sea, vet, mountain rescue in the snow ---------- */
 Object.assign(RV,{coast:['🛟','Lifeboat','⚓','Coastguard Amelia','#e65100','vboat','coast1','coast2'],vet:['🐾','Vet van','🐾','Vet Amelia','#2e7d32','vvet','vet1','vet2'],mount:['🚁','Rescue helicopter','🏔️','Mountain Rescue Amelia','#6a1b9a','vheli','mount1','mount2']});
-Object.assign(REM,{'🛟':'ring','🤏':'tweezers','🎀':'bandage','🦴':'bone','🐟':'ffish','🥬':'flettuce','🌻':'fseeds','🧢':'whatt','🧤':'gloves','🧣':'blanket','☕':'cocoa'});
+Object.assign(REM,{'🛟':'ring','🤏':'tweezers','🎀':'bandage','🦴':'bone','🐟':'ffish','🥬':'flettuce','🥣':'fseeds','🧢':'whatt','🧤':'gloves','🧣':'blanket','☕':'cocoa'});
 /* open sea: the seaside sky, then blue water with little cartoon waves that get bigger towards us */
 function rSea(st,g,go){const {W,H,s}=st,y0=H*.42,k=RI.wsea;if(rHas('wsea'))g.drawImage(k,0,0,k.naturalWidth,k.naturalHeight*.488,0,0,W,y0);else rSky(st,g,'#8fd6ff','#e3f6ff');
  const z=g.createLinearGradient(0,y0,0,H);z.addColorStop(0,'#62c8ea');z.addColorStop(.35,'#3cadde');z.addColorStop(1,'#2288c8');g.fillStyle=z;g.fillRect(0,y0,W,H-y0);g.lineCap='round';
@@ -5031,7 +5031,7 @@ Object.assign(RM,{
   down:rCareDown,move:rCareMove,up:rCareUp},
 
  vfeed:{svc:'vet',icon:'🐰',name:'Hungry animals',who:'👩',call:'Hello! The animals are all staying at the vet and they are very hungry. Can you help me feed them?',thanks:'All the animals are full and happy. Thank you, vet!',inst:'Give each animal the food it loves! 🐾',
-  init(st){const {W,H}=st;st.an=[['puppy','🐶','🦴','Dogs love a crunchy bone biscuit!',.34],['cat','🐱','🐟','Cats love to eat fish!',.31],['duck','🦆','🥬','Ducks love fresh green lettuce!',.27],['duckling','🐤','🌻','Little birds peck little seeds!',.19]].sort(()=>Math.random()-.5).map(([k,e,f,say,h],i)=>({k,e,f,say,h,x:W*(.17+.17*i),y:H*.7,ok:0}));
+  init(st){const {W,H}=st;st.an=[['puppy','🐶','🦴','Dogs love a crunchy bone biscuit!',.34],['cat','🐱','🐟','Cats love to eat fish!',.31],['duck','🦆','🥬','Ducks love fresh green lettuce!',.27],['duckling','🐤','🥣','Little birds peck little seeds!',.19]].sort(()=>Math.random()-.5).map(([k,e,f,say,h],i)=>({k,e,f,say,h,x:W*(.17+.17*i),y:H*.7,ok:0}));
    st.fd=st.an.map(a=>a.f).sort(()=>Math.random()-.5).map((e,i)=>({e,x:W*(.2+.2*i),y:H*.88,hx:W*(.2+.2*i),hy:H*.88,ok:0}));},
   step(st,dt){for(const f of st.fd)if(!f.ok&&f!==st.dr)rGo(f,f.hx,f.hy,st.s*90*dt);const n=st.an.filter(a=>a.ok).length;rScore(`🐾 ${n} of 4`);if(n===4&&!st.endAt){st.endAt=st.t+3.2;rInst('Munch munch! Everyone is happy! 💕');}return st.endAt&&st.t>st.endAt;},
   draw(st,g){const {W,H,s}=st;rBg(st,g,'bgclinic');rBox(g,W*.05,H*.69,W*.72,H*.045,s*1.2,'#d9a066',s*.6);
@@ -5229,7 +5229,7 @@ function hzWalk(p,sp,dt){if(p.cl!=null){p.cl+=dt/(HZ.th?.9:1.7);const k=Math.min
  if(!f.a)return false;p.job={it,f,o:o.f,n:free,ph:0,t:0,told,low:f.d&&p.need[f.d]<45};
  const w=hzW(it)/2,side=['stand','cook','lamp','piano','music','tv','bowl','petbed','play','patch'].includes(f.a);
  let x=it.x+sl[free];if(side&&!['piano','cook'].includes(f.a)){const s=p.x<it.x?-1:1;x=it.x+s*Math.min(w*.75,.2);}
- hzGo(p,x,hzCy(it.y,f.a==='behind'?-.03:.035));if(told)hzWishUse(p,o);return true;}
+ if(f.a==='patch')x=hzTall(it)||it.x;hzGo(p,x,hzCy(it.y,f.a==='patch'?-.045:f.a==='behind'?-.03:.035));if(told)hzWishUse(p,o);return true;}
 function hzStart(p){const j=p.job,{it,f}=j;j.ph=1;j.t=0;p.dir=it.x>=p.x?1:-1;
  if(j.told&&(p.say2||f.say)){hzSpeak(p,p.say2||f.say);hzTip(`${p.n}: ${p.say2||f.say}`);}p.say2='';
  if(f.a==='patch'){p.job=null;if(j.told)hzPatch(p,it);return;}
@@ -5304,7 +5304,7 @@ function hzDraw(){const st=HZ.st,g=st.g,H=HZ.S,v=st.W/H,vh=st.H/H;g.fillStyle=HS
  if(HS.night){g.fillStyle=HZ.th?'rgba(22,28,84,.27)':'rgba(22,28,84,.4)';g.fillRect(HZ.cam*H,HZ.cy*H,st.W,st.H);}if(HZ.th)hzThLight(g,H);
  for(const it of HZ.items){const f=HF[it.f];if(f.glow&&!it.gone&&it.on&&vis(it.x)){const x=it.x*H,y=(it.y-f.h*f.glow)*H,z=g.createRadialGradient(x,y,0,x,y,H*.42);z.addColorStop(0,HS.night?'rgba(255,226,130,.75)':'rgba(255,235,150,.5)');z.addColorStop(1,'rgba(255,226,130,0)');g.fillStyle=z;g.fillRect(x-H*.42,y-H*.42,H*.84,H*.84);}}
  if(!HZ.deco&&!HZ.th)for(const p of HZ.ppl){if(p.guest){if(vis(p.x))hzWishDraw(g,H,p);continue;}if(p.job||!vis(p.x)||p.go)continue;const lo=HNEED.map(q=>[q[1],p.need[q[0]]]).sort((a,b)=>a[1]-b[1])[0];if(lo[1]<45){const x=(p.x+.09)*H,y=(p.y-p.h-.05+Math.sin(HZ.t*2)*.004)*H;rCirc(g,x-H*.045,y+H*.06,H*.01,'#fff');rCirc(g,x,y,H*.05,RLINE);rCirc(g,x,y,H*.046,'#fff');rEm(g,lo[0],x,y,H*.05);}}
- for(const f of HZ.fx)if(f.t>0){g.globalAlpha=Math.min(1,(1.8-f.t)*1.5);rEm(g,f.e,f.x*H,(f.y-f.t*.07)*H,H*.055);g.globalAlpha=1;}
+ hzBubs(g,H,vis);for(const f of HZ.fx)if(f.t>0){g.globalAlpha=Math.min(1,(1.8-f.t)*1.5);rEm(g,f.e,f.x*H,(f.y-f.t*.07)*H,H*.055);g.globalAlpha=1;}
  const e=$('#hzed');if(HZ.pick){const i=HZ.pick,w=hzW(i)*H,h=HF[i.f].h*H;g.setLineDash([H*.02,H*.014]);g.strokeStyle='#7a5bd0';g.lineWidth=H*.007;g.strokeRect(i.x*H-w/2-H*.01,i.y*H-h-H*.01,w+H*.02,h+H*.02);g.setLineDash([]);
   const cv=$('#hzcv');e.hidden=!!HZ.drag;e.style.left=Math.max(st.W*.16,Math.min(st.W*.84,(i.x-HZ.cam)*H))+'px';e.style.top=(cv.offsetTop+Math.max(4,(i.y-HF[i.f].h-HZ.cy)*H-st.H*.12))+'px';}else e.hidden=true;
  if(HZ.all&&!HZ.to){const s=Math.max(11,H*.085);g.font=`700 ${s}px sans-serif`;g.textAlign='center';g.textBaseline='middle';for(const r of HROOMS){const w=Math.min(r.w*H-6,g.measureText(r.n).width+s),x=(r.x+r.w/2)*H,y=(.085-r.l)*H;rRect(g,x-w/2,y-s*.8,w,s*1.6,s*.8,'rgba(255,255,255,.88)');g.fillStyle=RLINE;g.fillText(r.n,x,y,w-s*.5);}}
@@ -5325,11 +5325,11 @@ function hzInput(cv){const at=e=>{const r=cv.getBoundingClientRect();return[(e.c
   if(HZ.th){if(!d.mv)hzThTap(d.x,d.y);return;}if(HZ.all&&!d.mv&&!(HZ.deco&&d.it)){hzEnter(d.x,d.y);return;}if(HZ.deco){if(!d.it&&!d.mv)HZ.pick=null;if(d.it&&d.mv){sfx.tap();hzSave();}return;}if(!d.mv)hzTap(d.x,d.y);};
  cv.onpointercancel=()=>{dn=null;HZ.drag=0;};}
 function hzEnter(x,y){const l=hzLv(y);if(x<0||x>HLW[l]||y<-1.02||y>1.02)return;const r=hzRoom(x,y);sfx.tap();HZ.follow=0;hzLook(hzCamAt(r.x+r.w/2,l));hzTip(HZ.deco?r.n+': drag things, or tap something new':r.n+'. Tap something for '+HZ.ppl[HZ.sel].n+' to use!');if(!HZ.deco)rSay(r.n);}
-function hzTap(x,y){const p=HZ.ppl[HZ.sel],q=hzHitP(x,y);HZ.follow=1;
+function hzTap(x,y){const b=(HZ.bub||[]).find(b=>rD(x,y,b.x,b.y)<.06),p=HZ.ppl[HZ.sel],q=b?null:hzHitP(x,y);HZ.follow=1;
  if(q&&q.guest&&(q.on||q.job||q.go)){sfx.tap();if(q.on)hzWishNow(q);return;}
  if(q&&q!==p){if(q.job||q.go){hzSel(HZ.ppl.indexOf(q));return;}hzHug(p,q);sfx.tap();hzTip(`${p.n} and ${q.n}: a big hug!`);return;}
- const d=HZ.pet;if(Math.abs(x-d.x)<.09&&y<d.y+.01&&y>d.y-.18){sfx.critter();HZ.fx.push({e:'❤️',x:d.x,y:d.y-.2,t:0});p.need.fun=Math.min(100,p.need.fun+8);hzTip(d.food<45?'Puppy is hungry. Tap the dog bowl!':'Good puppy!');hzNeeds();return;}
- const it=hzHit(x,y);if(it&&!HF[it.f].flat){sfx.tap();p.hug=null;const was=p.job;p.job=null;if(was&&was.ph){p.x=was.it.x;p.y=hzCy(was.it.y,.035);}if(hzUse(p,it,1))hzTip(`${p.n} is going to the ${HF[it.f].n.toLowerCase()}.`);return;}
+ const d=HZ.pet;if(!b&&Math.abs(x-d.x)<.09&&y<d.y+.01&&y>d.y-.18){sfx.critter();HZ.fx.push({e:'❤️',x:d.x,y:d.y-.2,t:0});p.need.fun=Math.min(100,p.need.fun+8);hzTip(d.food<45?'Puppy is hungry. Tap the dog bowl!':'Good puppy!');hzNeeds();return;}
+ const it=b?b.it:hzHit(x,y);if(it&&!HF[it.f].flat){sfx.tap();p.hug=null;const was=p.job;p.job=null;if(was&&was.ph){p.x=was.it.x;p.y=hzCy(was.it.y,.035);}if(hzUse(p,it,1))hzTip(`${p.n} is going to the ${HF[it.f].n.toLowerCase()}.`);return;}
  if(q===p){sfx.tap();p.wave=HZ.t+2;const lo=HNEED.map(n=>[n,p.need[n[0]]]).sort((a,b)=>a[1]-b[1])[0];const t=lo[1]>60?'I feel great!':{food:'I am hungry!',sleep:'I am sleepy!',wash:'I need a wash!',fun:'I want to play!'}[lo[0][0]];hzSpeak(p,t);hzTip(`${p.n}: ${t}`);return;}
  if(p.job&&p.job.ph)p.y=hzCy(p.job.it.y,.035);p.job=null;p.hug=null;hzGo(p,x,y);HZ.fx.push({e:'✨',x,y:hzCy(y),t:1});}
 function hzSel(i){HZ.sel=i;HZ.follow=1;const p=HZ.ppl[i],v=hzView();if(!HZ.all&&(hzLv(p.y)!==hzLv(HZ.cy+.5)||p.x<HZ.cam+.15||p.x>HZ.cam+v-.15))hzLook(hzCamAt(p.x,hzLv(p.y)));sfx.tap();hzTip(p.n+' is ready. Tap something!');hzNeeds();}
@@ -5364,16 +5364,24 @@ function hzMenu(){HZ.pick=null;if(HZ.deco){HZ.deco=0;hzTop();hzBar();}
  hzOver(hzOTop('🎈 What shall we do?')+`<div class="eyescroll"><div class="eyegrid hzgrid">${T.map(([k,p,i,n,s])=>`<button class="mtile" data-hx="${k}"><i>${rPic(p,i)}</i><b>${n}</b><small>${s}</small></button>`).join('')}</div></div>`);rSay('What shall we do?');}
 
 /* ---- veggie patches: plant, water twice, pick. They keep growing while the game is closed ---- */
-const HCROP={carrot:{n:'Carrots',i:'🥕',p:'pl_carrot',h:.15,k:3,g:3},tomato:{n:'Tomatoes',i:'🍅',p:'pl_tomato',h:.27,k:2,g:4},straw:{n:'Strawberries',i:'🍓',p:'pl_straw',h:.14,k:3,g:5},sun:{n:'Sunflowers',i:'🌻',p:'pl_sun',h:.4,k:2,g:2},pump:{n:'Pumpkins',i:'🎃',p:'pl_pump',h:.16,k:2,g:2}},HGROW=25000;
-function hzGrow(){const n=Date.now();for(const it of HZ.items)if(it.f==='patch'&&it.s>0&&it.s<3&&it.w&&n-(it.w||0)>HGROW){it.s++;it.w=0;if(it.s===3)sfx.twinkle();else sfx.ding();hzSave();}}
+const HCROP={carrot:{n:'Carrots',i:'🥕',p:'pl_carrot',h:.25,k:3,g:3,d:.42},tomato:{n:'Tomatoes',i:'🍅',p:'pl_tomato',h:.27,k:2,g:4,d:.08},straw:{n:'Strawberries',i:'🍓',p:'pl_straw',h:.12,k:2,g:5,d:.08},sun:{n:'Sunflowers',i:'🌻',p:'pl_sun',h:.36,k:2,g:2,d:.06},pump:{n:'Pumpkins',i:'🎃',p:'pl_pump',h:.13,k:2,g:2,d:.2}},HGROW=25000;
+function hzGrow(){const n=Date.now();for(const it of HZ.items)if(it.f==='patch'&&it.s>0&&it.s<3&&it.w&&n-(it.w||0)>HGROW){it.s++;it.w=0;if(hzTall(it))for(const p of HZ.ppl)if(!p.job&&!p.go&&p.cl==null&&!hzLv(p.y)&&Math.abs(p.x-it.x)<.14&&p.y<it.y)hzGo(p,hzTall(it),p.y);if(it.s===3)sfx.twinkle();else sfx.ding();hzSave();}}
 function hzPatch(p,it){if(!it.s){HZ.seed=[p,it];hzOver(hzOTop('🌱 What shall we plant?')+`<div class="eyescroll"><div class="eyegrid hzgrid">${Object.entries(HCROP).map(([k,c])=>`<button class="mtile" data-hseed="${k}"><i>${rPic(c.p,c.i)}</i><b>${c.n}</b></button>`).join('')}</div></div>`);hzSay('amelia','What shall we plant?');return;}
  if(it.s===3){const c=HCROP[it.c];HS.veg[it.c]=(HS.veg[it.c]|0)+c.g;HS.coins+=3;for(let n=0;n<3;n++)HZ.fx.push({e:n<2?c.i:'🪙',x:it.x+(n-1)*.09,y:it.y-.2,t:-n*.2});const t=`You picked ${c.n.toLowerCase()} from the garden!`;it.s=0;it.c='';it.w=0;sfx.found();hzSay('amelia',t);hzTip(t+(it.c==='sun'?'':' Use them when you cook.'));p.need.fun=Math.min(100,p.need.fun+20);hzTop();hzNeeds();hzSave();return;}
  if(it.w){hzTip('It has had a drink. Now wait for it to grow!');hzSay('amelia','It is growing. Come back soon!');return;}
  it.w=Date.now();it.wet=HZ.t+2;sfx.twinkle();for(let n=0;n<3;n++)HZ.fx.push({e:'💧',x:it.x+(n-1)*.08,y:it.y-.16,t:-n*.15});hzSay('amelia','Drink up, little plants!');hzTip('Watered! Plants need water, sunshine and time.');p.need.fun=Math.min(100,p.need.fun+8);hzNeeds();hzSave();}
 function hzPlant(k){const [p,it]=HZ.seed||[];hzOverOff();if(!it||!HZ.items.includes(it))return;it.c=k;it.s=1;it.w=0;sfx.found();hzSay('amelia','The seeds are in. Now they need some water!');hzTip('Planted! Tap the patch again to water it 💧');hzSave();}
-function hzPatchDraw(g,H,it){if(!it.s)return;const c=HCROP[it.c]||HCROP.carrot,k=it.s===1?'pl_sprout':it.s===2?'pl_leaf':c.p,n=it.s===3?c.k:3,h=it.s===1?.07:it.s===2?.12:c.h,w=hzW(it);
- for(let i=0;i<n;i++){const x=it.x+(n>1?(i/(n-1)-.5)*w*.62:0),y=it.y-.045+(i%2)*.008,r=Math.sin(HZ.t*1.4+i+it.x*9)*.03;if(!rSp(g,k,x*H,y*H,h*H,{rot:r}))rEm(g,it.s===3?c.i:'🌱',x*H,(y-h/2)*H,h*H);}
- if(!HZ.deco&&!HZ.th&&(it.s===3||!it.w)){const x=it.x*H,y=(it.y-(it.s===3?c.h:.12)-.13+Math.sin(HZ.t*2.4)*.006)*H;rCirc(g,x,y,H*.045,RLINE);rCirc(g,x,y,H*.041,'#fff');rEm(g,it.s===3?'🧺':'💧',x,y,H*.045);}}
+/* where to stand next to ripe tall plants, so they do not hide anybody's face; 0 for low ones */
+const hzTall=it=>it.s===3&&(HCROP[it.c]||{h:0}).h>.26?it.x+(HZ.items.some(q=>q!==it&&q.f==='patch'&&q.y>it.y+.02&&Math.abs(q.x-it.x-.22)<.16)?-.22:.22):0;
+Object.assign(REM,{'🥕':'i_carrot','🍅':'i_tomato','🍓':'i_straw','🌻':'pl_sun','🎃':'pl_pump'});
+/* plants stand in the soil: d is how much of the picture is under the ground, and nothing shows below the front board */
+const hzCrop=it=>{const c=HCROP[it.c]||HCROP.carrot;return it.s===1?{p:'pl_sprout',h:.065,k:3,d:.1}:it.s===2?{p:'pl_leaf',h:.12,k:3,d:.06}:c;},hzSoil=it=>it.y-HF.patch.h*.68;
+function hzPatchDraw(g,H,it){if(!it.s)return;const c=hzCrop(it),n=c.k,w=hzW(it),y=hzSoil(it);g.save();g.beginPath();g.rect((it.x-.5)*H,(y-1)*H,H,H);g.clip();
+ for(let i=0;i<n;i++){const x=it.x+(n>1?(i/(n-1)-.5)*w*(n>2?.6:.46):0),q=y+c.h*c.d,r=Math.sin(HZ.t*1.4+i+it.x*9)*.025;if(!rSp(g,c.p,x*H,q*H,c.h*H,{rot:r}))rEm(g,it.s===3?c.i:'🌱',x*H,(q-c.h/2)*H,c.h*H);}g.restore();}
+/* water and basket bubbles are drawn on top of everybody, and move above the head of anyone standing there */
+function hzBubs(g,H,vis){HZ.bub=[];if(HZ.deco||HZ.th)return;for(const it of HZ.items){if(it.f!=='patch'||!it.s||it.gone||!vis(it.x)||!(it.s===3||!it.w))continue;const c=hzCrop(it),y0=hzSoil(it)-c.h*(1-c.d)-.065;let up=0,sd=0;
+  for(const p of HZ.ppl){if(p.go||p.dx==null||hzLv(p.dy)||Math.abs(p.dx-it.x)>.16)continue;const top=p.dy-p.dh;if(y0>top-.16&&y0<p.dy+.03){if(p.guest?p.on:HNEED.some(q=>p.need[q[0]]<45))sd=-.075;if(y0>top-.055)up=Math.max(up,y0-top+.06);}}
+  it.bl=(it.bl||0)+(up-(it.bl||0))*.12;it.bs=(it.bs||0)+(sd-(it.bs||0))*.12;const x=it.x+it.bs,y=y0-it.bl+Math.sin(HZ.t*2.4)*.005;HZ.bub.push({it,x,y});rCirc(g,x*H,y*H,H*.045,RLINE);rCirc(g,x*H,y*H,H*.041,'#fff');rEm(g,it.s===3?'🧺':'💧',x*H,y*H,H*.045);}}
 
 /* ---- friends come to play: they ask for three things to do together ---- */
 const HGUEST={lily:{n:'Lily',h:.355,hi:'Hello! Thank you for inviting me.',bye:'I had a lovely time! Bye bye!'},sam:{n:'Sam',h:.37,hi:'Hi! Your house is so cool!',bye:'That was the best day ever! See you soon!'},gran:{n:'Grandma',h:.44,hi:'Hello, my darling! Give me a big hug!',bye:'What a lovely visit! Goodbye, my darling!'}};
@@ -5509,7 +5517,6 @@ function hzOverTap(t){let b;const q=s=>t.closest(s);
   else if(a==='thief'){const w=$('#housePanel .eyewin');if(w)w.remove();if(HZ.th)hzThEnd();hzThief();}else if(a==='thstop')hzThEnd();return true;}
  if(b=q('[data-hseed]')){hzPlant(b.dataset.hseed);return true;}if(b=q('[data-hguest]')){hzInvite(b.dataset.hguest);return true;}
  if(b=q('[data-hrec]')){sfx.found();hzCook(b.dataset.hrec);return true;}if(b=q('[data-hdial]')){hzDialKey(+b.dataset.hdial);return true;}return !!q('#hzplay');}
-
 wLoad();
 /* house ready */
 
