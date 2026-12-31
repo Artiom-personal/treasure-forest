@@ -1254,7 +1254,7 @@ $('#mcard').addEventListener('click',e=>{
 recLoad();
 /* ---------- natural voices: recorded phrases, downloaded once and kept on the tablet. Anything not recorded uses the tablet's own voice ----------
    one pack per person: 4-byte length, list of phrases {text:[start,size]}, then small sound files */
-const VN={ver:1,more:['x51','x52'],ix:{},blob:{},data:{},db:null,tok:0,src:[],gain:null,busy:'',cache:new Map(),miss:[]};
+const VN={ver:1,more:['x51','x52','x57'],ix:{},blob:{},data:{},db:null,tok:0,src:[],gain:null,busy:'',cache:new Map(),miss:[]};
 try{if(!localStorage.getItem('atf-nv')){localStorage.setItem('atf-nv','1');for(const k of ['amelia','mum','dad','teacher'])state.voices[k]='';localStorage.setItem('atf-voices',JSON.stringify(state.voices));}}catch(e){}
 const vReady=()=>!!(VN.ix.a&&VN.ix.m&&VN.ix.d);
 function vSplit(t){return t.replace(/[^\p{L}\p{N}\s,.!?']/gu,'').replace(/\s+/g,' ').trim().split(/(?<=[.!?])\s+(?=[A-Z0-9'])/).filter(x=>/[\p{L}\p{N}]/u.test(x));}
@@ -5146,7 +5146,7 @@ const HFL=.72,HNEED=[['food','🍎','Hungry'],['sleep','🛏️','Sleepy'],['was
 const HF={
  bed:{n:'Bed',i:'🛏️',p:30,h:.36,ar:1.7,a:'sleep',d:'sleep',t:9,lift:.125,say:'Night night!'},
  bigbed:{n:'Big bed',i:'🛏️',p:35,h:.38,ar:1.8,a:'sleep',d:'sleep',t:9,lift:.1,sl:[-.01,.04],say:'Night night!'},
- toilet:{n:'Toilet',i:'🚽',p:15,h:.3,ar:.7,a:'stand',d:'wash',t:4,add:15,say:'Now I must wash my hands!'},
+ toilet:{n:'Toilet',i:'🚽',p:15,h:.3,ar:.7,a:'sit',d:'wash',t:9,add:15},
  swing:{n:'Swings',i:'🎠',p:30,h:.52,ar:1.2,a:'sit',up:.075,d:'fun',t:8,e:'⭐',say:'Wheee! Higher!'},
  slide:{n:'Slide',i:'🛝',p:30,h:.46,ar:1.3,a:'play',d:'fun',t:7,e:'⭐',say:'Down I go!'},
  flowers:{n:'Flowers',i:'🌷',p:10,h:.17,ar:1.8,a:'stand',d:'fun',t:3,e:'💧',add:20,say:'Drink up, pretty flowers!'},
@@ -5297,11 +5297,26 @@ function hzStart(p){const j=p.job,{it,f}=j;j.ph=1;j.t=0;p.dir=it.x>=p.x?1:-1;
  if(f.a==='music'){HZ.dance=HZ.t+9;hzTune([523,659,784,659,587,698,880,698,523,659,784,1047],.36);for(const q of HZ.ppl)if(q!==p&&q.job&&q.job.f.a!=='sleep'&&q.job.f.a!=='bath'){q.job=null;q.go=0;}hzGive(p,'fun',30,j);p.job=null;return;}
  if(f.a==='piano')hzTune([392,440,494,523,494,440,392,330,392,440,392],.42);
  if(j.told)sfx.tap();}
+/* the toilet: sit, toot, giggle, flush, then off to wash hands */
+function hzToot(n){if(!state.vol.fx)return;const a=ac();if(!a)return;const [d,f0,f1,fl]=[[.4,170,105,30],[1,140,70,23],[.55,200,330,34],[1.5,150,58,17],[.25,270,190,42]][n],t=a.currentTime,o=a.createOscillator(),m=a.createOscillator(),mg=a.createGain(),b=a.createGain(),lp=a.createBiquadFilter(),g=a.createGain();
+  o.type='sawtooth';o.frequency.setValueAtTime(f0,t);for(let i=1;i<=8;i++)o.frequency.linearRampToValueAtTime((f0+(f1-f0)*i/8)*(.9+Math.random()*.2),t+d*i/8);m.type='square';m.frequency.setValueAtTime(fl,t);m.frequency.linearRampToValueAtTime(fl*.6,t+d);mg.gain.value=.42;b.gain.value=.55;lp.type='lowpass';lp.frequency.value=1100;lp.Q.value=4;
+  const v=.22*fxLevel();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.03);g.gain.setValueAtTime(v,t+d*.7);g.gain.exponentialRampToValueAtTime(.0001,t+d);m.connect(mg).connect(b.gain);o.connect(lp).connect(b).connect(g).connect(a.destination);o.start(t);m.start(t);o.stop(t+d+.05);m.stop(t+d+.05);}
+function hzFlush(){if(!state.vol.fx)return;const a=ac();if(!a)return;const d=2,len=a.sampleRate*d|0,B=a.createBuffer(1,len,a.sampleRate),q=B.getChannelData(0);for(let i=0;i<len;i++)q[i]=Math.random()*2-1;const t=a.currentTime,s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=B;f.type='bandpass';f.Q.value=.9;f.frequency.setValueAtTime(1700,t);f.frequency.exponentialRampToValueAtTime(380,t+d);const v=.3*fxLevel();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.15);g.gain.setValueAtTime(v,t+1);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(f).connect(g).connect(a.destination);s.start(t);}
+const HTOOT={amelia:['Oops! Excuse me!','Hee hee! That was a big one!','Pardon me!'],mum:['Oh my! Excuse me!','It was not me! It was a duck!','Pardon me!'],dad:['Better out than in!','Ha ha! Did you hear that?','Oops! That was a loud one!']};
+function hzFart(p){const j=p.job,it=j.it,c=hzMid(),near=hzLv(it.y)===c.l&&Math.abs(it.x-c.x)<hzView()/2;let n=Math.floor(Math.random()*5);if(n===j.fn)n=(n+1)%5;j.fn=n;j.ft=HZ.t+[.4,1,.55,1.5,.25][n];if(j.told||near&&!HZ.all)hzToot(n);
+  for(let i=0;i<(n===1||n===3?4:2);i++)HZ.fx.push({e:'💨',x:it.x+(i%2?1:-1)*(.1+i*.025),y:it.y-.07-i*.02,t:-i*.16});const r=hzRoom(it.x,it.y);for(const q of HZ.ppl)if(q!==p&&!q.job&&!q.go&&q.cl==null&&!q.on&&hzRoom(q.x,q.y)===r){HZ.fx.push({e:'🙈',x:q.x,y:q.y-q.h-.03,t:-.3});hzGo(q,r.x+r.w+.25,q.y);}}
+function hzLoo(p,j){const T=j.told?[1.2,3,6]:[3];j.c=j.c||0;if(!j.fl&&j.c<T.length&&j.t>T[j.c]){j.c++;hzFart(p);if(j.told&&j.c===2)j.sp=j.t+1.5;}
+  if(j.sp&&j.t>j.sp&&!j.fl){j.sp=0;const L=HTOOT[p.who];if(L){const t=rnd(L);hzSpeak(p,t);hzTip(`${p.n}: ${t}`);}}
+  if(!j.fl&&j.t>j.f.t-1.4){j.fl=1;if(j.told)hzFlush();for(let i=0;i<3;i++)HZ.fx.push({e:'💧',x:j.it.x+(i-1)*.08,y:j.it.y-.2,t:-i*.15});}}
+function hzLooTap(p){const j=p.job;if(j.fl)return;hzFart(p);j.taps=(j.taps||0)+1;j.t=Math.min(j.t,6.2);if(j.taps%3===0)j.sp=j.t+1;else hzTip('Toot! Tap again 💨');}
+/* how high each seated picture must go to rest on the seat */
+function hzSeat(p){return HS.look&&HS.look[p.who]&&!p.guest?(p.k==='girl'?.06:.045):({girl:.07,mum:.015,dad:.03}[p.k]||.05);}
 function hzTune(n,gap){n.forEach((f,i)=>tone(f,.32,'triangle',.05,i*gap));}
 function hzGive(p,k,n,j){p.need[k]=Math.min(100,p.need[k]+n);if(j&&j.told){hzWishDone(p,j.o);HZ.fx.push({e:'❤️',x:p.x,y:p.y-p.h-.03,t:0});if(j.low){HS.coins++;HZ.fx.push({e:'🪙',x:p.x+.06,y:p.y-p.h-.03,t:0});sfx.ding();hzTop();hzSave();}}hzNeeds();}
 function hzEnd(p){const j=p.job,f=j.f;p.job=null;p.idle=0;p.y=hzCy(j.it.y,.035);
  if(f.a==='cook'){for(const q of HZ.ppl){q.need.food=Math.min(100,q.need.food+40);HZ.fx.push({e:'🍝',x:q.x,y:q.y-q.h-.04,t:0});}hzGive(p,'food',10,j);}
- else if(f.d)hzGive(p,f.d,f.add||65,j);}
+ else if(f.d)hzGive(p,f.d,f.add||65,j);
+  if(j.it.f==='toilet'&&!p.go&&!p.job){const r=hzRoom(j.it.x,j.it.y),b=HZ.items.find(i=>i.f==='basin'&&!i.gone&&hzRoom(i.x,i.y)===r)||HZ.items.find(i=>i.f==='basin'&&!i.gone&&hzLv(i.y)===hzLv(j.it.y));if(j.told){const t='Now I must wash my hands!';hzSpeak(p,t);hzTip(`${p.n}: ${t}`);}if(b)hzUse(p,b,0);}}
 function hzHug(p,q){p.hug=q;hzGo(p,q.x+(p.x<q.x?-.13:.13),q.y);p.job=null;}
 function hzAuto(p){if(p.guest){if(!p.leave&&!p.join)hzGo(p,p.x+(Math.random()-.5)*.8,.86+Math.random()*.1-hzLv(p.y));return;}const low=HNEED.map(([k])=>k).sort((a,b)=>p.need[a]-p.need[b])[0],want=p.need[low]<62?low:null;
  const L=HZ.items.filter(i=>{const f=HF[i.f];return f.d&&f.a!=='music'&&(!want||f.d===want)&&!(want==null&&f.a==='sleep')&&!hzUsers(i,p).length;});
@@ -5311,7 +5326,7 @@ function hzStep(dt){HZ.t+=dt;const dn=HZ.t<HZ.dance;if(HZ.th)hzThStep(dt);if(Mat
  for(const p of HZ.ppl){
   if(!p.guest&&!HZ.th)for(const[k,,]of HNEED){const r={food:.3,sleep:.22,wash:.2,fun:.32}[k];p.need[k]=Math.max(22,p.need[k]-r*dt);}
   if(p.go||p.cl!=null){if(hzWalk(p,HZ.th?1.35:p.guest||p.k==='girl'?.55:.48,dt)){if(p.job)hzStart(p);else if(p.hug){const q=p.hug;p.hug=null;p.dir=q.x>p.x?1:-1;if(!q.job&&!q.go)q.dir=-p.dir;for(let n=0;n<3;n++)HZ.fx.push({e:'❤️',x:(p.x+q.x)/2+(n-1)*.05,y:Math.min(p.y-p.h,q.y-q.h)+.05-n*.03,t:-n*.25});p.need.fun=Math.min(100,p.need.fun+18);q.need.fun=Math.min(100,q.need.fun+18);sfx.twinkle();hzNeeds();}}}
-  else if(p.job){const j=p.job;j.t+=dt;if(j.it.f==='wardrobe'&&j.told&&!j.ask&&j.t>.9&&!p.guest&&PARENT.dress&&!HZ.th){j.ask=1;hzWard(p);return;}if(j.f.e&&Math.floor(j.t/1.6)>Math.floor((j.t-dt)/1.6))HZ.fx.push({e:j.f.e,x:p.job.it.x+(Math.random()-.5)*.12,y:j.it.y-HF[j.it.f].h-.04,t:0});if(j.t>=j.f.t)hzEnd(p);}
+  else if(p.job){const j=p.job;j.t+=dt;if(j.it.f==='wardrobe'&&j.told&&!j.ask&&j.t>.9&&!p.guest&&PARENT.dress&&!HZ.th){j.ask=1;hzWard(p);return;}if(j.it.f==='toilet')hzLoo(p,j);if(j.f.e&&Math.floor(j.t/1.6)>Math.floor((j.t-dt)/1.6))HZ.fx.push({e:j.f.e,x:p.job.it.x+(Math.random()-.5)*.12,y:j.it.y-HF[j.it.f].h-.04,t:0});if(j.t>=j.f.t)hzEnd(p);}
   else if(!dn&&!HZ.deco&&!HZ.th&&!p.quiet){p.idle+=dt;if(p.idle>(HZ.ppl[HZ.sel]===p?28:11)){p.idle=0;hzAuto(p);}}
   if(dn&&!p.job)p.need.fun=Math.min(100,p.need.fun+3*dt);}
  const d=HZ.pet;d.food=Math.max(25,d.food-.25*dt);d.t=(d.t||0)+dt;
@@ -5345,7 +5360,8 @@ function hzPerson(g,H,p){const n=hzPose(p),k='h'+p.k+n,j=p.job&&p.job.ph?p.job:n
  if(p.go)y-=Math.abs(Math.sin(HZ.t*10))*.006;
  if(j){const it=j.it,f=j.f,a=f.a;x=it.x+(f.sl?f.sl[j.n]:0);const fh=f.h;
   if(a==='sleep'){y=it.y-f.lift-(j.n?.085:0);o.flip=it.flip;}
-  else if(a==='sit'){y=it.y+.012-(f.up||0);if(f.up)x+=Math.sin(HZ.t*(f.rock?4:2.6))*.012;}
+  else if(it.f==='toilet'){y=it.y+.012-hzSeat(p);if(j.ft>HZ.t){x+=Math.sin(HZ.t*45)*.005;y-=Math.abs(Math.sin(HZ.t*22))*.012;}}
+   else if(a==='sit'){y=it.y+.012-(f.up||0);if(f.up)x+=Math.sin(HZ.t*(f.rock?4:2.6))*.012;}
   else if(a==='bath'){y=it.y-fh-.0+h/H-.13+Math.sin(HZ.t*2)*.004;clip=it.y-.05;}
   else if(a==='behind')y=it.y-.03;
   else if(a==='read'){y=it.y+.05;}
@@ -5414,7 +5430,8 @@ function hzEnter(x,y){const l=hzLv(y);if(x<0||x>HLW[l]||y<-1.02||y>1.02)return;c
 function hzTap(x,y){const b=(HZ.bub||[]).find(b=>rD(x,y,b.x,b.y)<.06),p=HZ.ppl[HZ.sel],q=b?null:hzHitP(x,y);HZ.follow=1;
  if(q&&q.guest&&(q.on||q.job||q.go)){sfx.tap();if(q.on)hzWishNow(q);return;}
  if(q&&q!==p){if(q.job||q.go){hzSel(HZ.ppl.indexOf(q));return;}hzHug(p,q);sfx.tap();hzTip(`${p.n} and ${q.n}: a big hug!`);return;}
- const d=HZ.pet;if(!b&&Math.abs(x-d.x)<.09&&y<d.y+.01&&y>d.y-.18){sfx.critter();HZ.fx.push({e:'❤️',x:d.x,y:d.y-.2,t:0});p.need.fun=Math.min(100,p.need.fun+8);hzTip(d.food<45?'Puppy is hungry. Tap the dog bowl!':'Good puppy!');hzNeeds();return;}
+ if(!b&&p.job&&p.job.ph&&p.job.it.f==='toilet'&&(q===p||hzHit(x,y)===p.job.it)){hzLooTap(p);return;}
+  const d=HZ.pet;if(!b&&Math.abs(x-d.x)<.09&&y<d.y+.01&&y>d.y-.18){sfx.critter();HZ.fx.push({e:'❤️',x:d.x,y:d.y-.2,t:0});p.need.fun=Math.min(100,p.need.fun+8);hzTip(d.food<45?'Puppy is hungry. Tap the dog bowl!':'Good puppy!');hzNeeds();return;}
  const it=b?b.it:hzHit(x,y);if(it&&!HF[it.f].flat){sfx.tap();p.hug=null;const was=p.job;p.job=null;if(was&&was.ph){p.x=was.it.x;p.y=hzCy(was.it.y,.035);}if(hzUse(p,it,1))hzTip(`${p.n} is going to the ${HF[it.f].n.toLowerCase()}.`);return;}
  if(q===p){sfx.tap();p.wave=HZ.t+2;const lo=HNEED.map(n=>[n,p.need[n[0]]]).sort((a,b)=>a[1]-b[1])[0];const t=lo[1]>60?'I feel great!':{food:'I am hungry!',sleep:'I am sleepy!',wash:'I need a wash!',fun:'I want to play!'}[lo[0][0]];hzSpeak(p,t);hzTip(`${p.n}: ${t}`);return;}
  if(p.job&&p.job.ph)p.y=hzCy(p.job.it.y,.035);p.job=null;p.hug=null;hzGo(p,x,y);HZ.fx.push({e:'✨',x,y:hzCy(y),t:1});}
