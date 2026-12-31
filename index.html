@@ -5300,15 +5300,21 @@ function hzLeg(p){const a=hzLv(p.y);if(a!==hzLv(p.fy)){p.leg=1;p.tx=a?HST.x1:HST
 /* one step; true when it gets there */
 function hzWalk(p,sp,dt){if(p.cl!=null){p.cl+=dt/(HZ.th?.9:1.7);const k=Math.min(1,p.up?p.cl:1-p.cl);p.x=HST.x0+(HST.x1-HST.x0)*k;p.y=HST.y0+(HST.y1-HST.y0)*k;p.dir=p.up?1:-1;if(p.cl>=1){p.cl=null;p.y=p.up?HST.y1:HST.y0;if(p.go)hzLeg(p);}return false;}
  if(!p.go)return false;const dx=p.tx-p.x,dy=p.ty-p.y,d=Math.hypot(dx,dy),v=sp*dt;if(Math.abs(dx)>.01)p.dir=dx>0?1:-1;
- if(d>v){p.x+=dx/d*v;p.y+=dy/d*v;return false;}p.x=p.tx;p.y=p.ty;if(p.leg){p.up=!hzLv(p.y);p.cl=0;return false;}p.go=0;return true;}function hzUse(p,it,told){let f=HF[it.f];const o=it;if(it.gone)return false;if(told)hgRoom(p,it);
+ if(d>v){p.x+=dx/d*v;p.y+=dy/d*v;return false;}p.x=p.tx;p.y=p.ty;if(p.leg){p.up=!hzLv(p.y);p.cl=0;return false;}p.go=0;return true;}/* sitting together: step aside for whoever sits down, and stay on the sofa */
+function hzAside(q,it){const s=q.x<it.x?-1:1;hzGo(q,it.x+s*(hzW(it)/2+.14),hzCy(it.y,.06));}
+function hzStay(p,j){if(!j.told||j.door||p.guest||HZ.th||!['sofa','chair'].includes(j.it.f))return 0;if(!j.gv){j.gv=1;hzGive(p,j.f.d,j.f.add||65,j);}return j.t<(HZ.ppl[HZ.sel]===p?90:45);}
+function hzSofaQ(p,q,y){const j=q&&q!==p&&q.job;return j&&j.ph&&j.it.f==='sofa'&&y>j.it.y-.2&&!(p.job&&p.job.it===j.it)&&(!j.told||hzUsers(j.it,p).length<2)?null:q;}
+function hzUse(p,it,told){let f=HF[it.f];const o=it;if(it.gone)return false;if(told)hgRoom(p,it);
  if(f.a==='tv'){const s=HZ.items.find(i=>i.f==='sofa'&&hzRoom(i.x,i.y)===hzRoom(it.x,it.y)&&hzUsers(i,p).length<2);it.on=1;it.off=HZ.t+f.t+4;if(s){p.say2=f.say;it=s;f=HF.sofa;}}
- const sl=f.sl||[0],us=hzUsers(it,p),free=sl.findIndex((_,n)=>!us.some(q=>q.job.n===n));
+ const sl=f.sl||[0],sit=f.a==='sit'&&it.f!=='toilet';let us=hzUsers(it,p);if(told&&sit&&us.length>=sl.length){const q=us.filter(q=>!q.job.told&&!q.guest).sort((a,b)=>Math.abs(a.x-HZ.tapx)-Math.abs(b.x-HZ.tapx))[0];if(q){if(q.job.ph){q.x=it.x+sl[q.job.n];q.y=hzCy(it.y,.035);}q.job=null;hzAside(q,it);us=hzUsers(it,p);}}
+ const fr=sl.map((v,n)=>n).filter(n=>!us.some(q=>q.job.n===n)),ax=told&&HZ.tapx!=null?HZ.tapx:p.x;HZ.tapx=null;if(it.f==='sofa')fr.sort((a,b)=>Math.abs(it.x+sl[a]-ax)-Math.abs(it.x+sl[b]-ax));const free=fr.length?fr[0]:-1;
  if(f.a&&free<0){if(told)hzTip('Someone is using that. Try something else!');return false;}
  if(!f.a)return false;p.job={it,f,o:o.f,src:o,door:told?hgFor(p,o):'',n:free,ph:0,t:0,told,low:f.d&&p.need[f.d]<45};
  const w=hzW(it)/2,side=['stand','cook','lamp','piano','music','tv','bowl','petbed','play','patch','cot','day'].includes(f.a);
  let x=it.x+sl[free];if(side&&!['piano','cook'].includes(f.a)){const s=p.x<it.x?-1:1;x=it.x+s*(it.f==='album'?.23:Math.min(w*.75,.2));}
  if(f.a==='patch')x=hzTall(it)||it.x;hzGo(p,x,hzCy(it.y,f.a==='patch'?-.045:f.a==='behind'?-.03:.035));if(told)hzWishUse(p,o);return true;}
 function hzStart(p){const j=p.job,{it,f}=j;j.ph=1;j.t=0;p.dir=it.x>=p.x?1:-1;
+ if(f.a==='sit'){const sx=it.x+(f.sl?f.sl[j.n]:0);for(const q of HZ.ppl)if(q!==p&&!q.job&&!q.go&&q.cl==null&&!q.quiet&&hzLv(q.y)===hzLv(it.y)&&Math.abs(q.x-sx)<.2)hzAside(q,it);}
  if(j.door)hgStart(p,j);else if(j.told&&(p.say2||f.say)){hzSpeak(p,p.say2||f.say);hzTip(`${p.n}: ${p.say2||f.say}`);}p.say2='';
  if(f.a==='patch'){p.job=null;if(j.told)hzPatch(p,it);return;}
  if(f.a==='cot'){p.job=null;if(j.told)hzCotTap(it);return;}
@@ -5337,20 +5343,20 @@ function hzSitUp(p,f){return (HSEAT[f]||.12)-(HKNEE[p.k]||.1);}
 function hzSeat(p){return HS.look&&HS.look[p.who]&&!p.guest&&!hzLookPic(p,4)?(p.k==='girl'?.06:.045):({girl:.07,mum:.015,dad:.03}[p.k]||.05);}
 function hzTune(n,gap){n.forEach((f,i)=>tone(f,.32,'triangle',.05,i*gap));}
 function hzGive(p,k,n,j){p.need[k]=Math.min(100,p.need[k]+n);if(j&&j.told){hzWishDone(p,j.o);HZ.fx.push({e:'❤️',x:p.x,y:p.y-p.h-.03,t:0});if(j.low){HS.coins++;HZ.fx.push({e:'🪙',x:p.x+.06,y:p.y-p.h-.03,t:0});sfx.ding();hzTop();hzSave();}}hzNeeds();}
-function hzEnd(p){const j=p.job,f=j.f;p.job=null;p.idle=0;p.y=hzCy(j.it.y,.035);
+function hzEnd(p){const j=p.job,f=j.f;p.job=null;p.idle=0;p.y=hzCy(j.it.y,.035);if(j.it.f==='sofa'){p.x=j.it.x+HF.sofa.sl[j.n];if(!p.guest&&!HZ.din)hzAside(p,j.it);}
  if(f.a==='cook'){for(const q of HZ.ppl){q.need.food=Math.min(100,q.need.food+40);HZ.fx.push({e:'🍝',x:q.x,y:q.y-q.h-.04,t:0});}hzGive(p,'food',10,j);}
- else if(f.d)hzGive(p,f.d,f.add||65,j);
+ else if(f.d&&!j.gv)hzGive(p,f.d,f.add||65,j);
   if(j.it.f==='toilet'&&!p.go&&!p.job){const r=hzRoom(j.it.x,j.it.y),b=HZ.items.find(i=>i.f==='basin'&&!i.gone&&hzRoom(i.x,i.y)===r)||HZ.items.find(i=>i.f==='basin'&&!i.gone&&hzLv(i.y)===hzLv(j.it.y));if(j.told){const t='Now I must wash my hands!';hzSpeak(p,t);hzTip(`${p.n}: ${t}`);}if(b)hzUse(p,b,0);}}
 function hzHug(p,q){p.hug=q;hzGo(p,q.x+(p.x<q.x?-.13:.13),q.y);p.job=null;}
 function hzAuto(p){if(p.guest){if(!p.leave&&!p.join)hzGo(p,p.x+(Math.random()-.5)*.8,.86+Math.random()*.1-hzLv(p.y));return;}const low=HNEED.map(([k])=>k).sort((a,b)=>p.need[a]-p.need[b])[0],want=p.need[low]<62?low:null;
- const L=HZ.items.filter(i=>{const f=HF[i.f];return f.d&&f.a!=='music'&&(!want||f.d===want)&&!(want==null&&f.a==='sleep')&&!hzUsers(i,p).length;});
+ const L=HZ.items.filter(i=>{const f=HF[i.f];return f.d&&f.a!=='music'&&(!want||f.d===want)&&!(want==null&&f.a==='sleep')&&hzUsers(i,p).length<(i.f==='sofa'?2:1);});
  if(want&&L.length){hzUse(p,rnd(L),0);return;}
  if(Math.random()<.45&&L.length){hzUse(p,rnd(L),0);return;}hzGo(p,p.x+(Math.random()-.5)*1.2,.84+Math.random()*.13-hzLv(p.y));}
 function hzStep(dt){HZ.t+=dt;if(HZ.port)hgPortStep(dt);const dn=HZ.t<HZ.dance;if(HZ.th)hzThStep(dt);if(HZ.din)hzDinStep(dt);if(Math.floor(HZ.t)>Math.floor(HZ.t-dt)){hzGrow();hzBabTick();}if(HZ.ppl.some(p=>p.leave&&!p.go&&p.cl==null))HZ.ppl=HZ.ppl.filter(p=>!(p.leave&&!p.go&&p.cl==null));
  for(const p of HZ.ppl){
   if(!p.guest&&!HZ.th)for(const[k,,]of HNEED){const r={food:.3,sleep:.22,wash:.2,fun:.32}[k];p.need[k]=Math.max(22,p.need[k]-r*dt);}
   if(p.go||p.cl!=null){if(hzWalk(p,HZ.th?1.35:HZ.din?.95:p.guest||p.k==='girl'?.55:.48,dt)){if(p.job)hzStart(p);else if(p.hug){const q=p.hug;p.hug=null;p.dir=q.x>p.x?1:-1;if(!q.job&&!q.go)q.dir=-p.dir;for(let n=0;n<3;n++)HZ.fx.push({e:'❤️',x:(p.x+q.x)/2+(n-1)*.05,y:Math.min(p.y-p.h,q.y-q.h)+.05-n*.03,t:-n*.25});p.need.fun=Math.min(100,p.need.fun+18);q.need.fun=Math.min(100,q.need.fun+18);sfx.twinkle();hzNeeds();}}}
-  else if(p.job){const j=p.job;j.t+=dt;if(j.door)hgStep(p,j,dt);if(j.it.f==='wardrobe'&&j.told&&!j.ask&&j.t>.9&&!p.guest&&PARENT.dress&&!HZ.th){j.ask=1;hzWard(p);return;}if(j.it.f==='toilet')hzLoo(p,j);if(j.f.e&&Math.floor(j.t/1.6)>Math.floor((j.t-dt)/1.6))HZ.fx.push({e:j.f.e,x:p.job.it.x+(Math.random()-.5)*.12,y:j.it.y-HF[j.it.f].h-.04,t:0});if(j.t>=j.f.t)hzEnd(p);}
+  else if(p.job){const j=p.job;j.t+=dt;if(j.door)hgStep(p,j,dt);if(j.it.f==='wardrobe'&&j.told&&!j.ask&&j.t>.9&&!p.guest&&PARENT.dress&&!HZ.th){j.ask=1;hzWard(p);return;}if(j.it.f==='toilet')hzLoo(p,j);if(j.f.e&&Math.floor(j.t/1.6)>Math.floor((j.t-dt)/1.6))HZ.fx.push({e:j.f.e,x:p.job.it.x+(Math.random()-.5)*.12,y:j.it.y-HF[j.it.f].h-.04,t:0});if(j.t>=j.f.t&&!hzStay(p,j))hzEnd(p);}
   else if(!dn&&!HZ.deco&&!HZ.th&&!p.quiet&&!p.air){p.idle+=dt;if(p.idle>(HZ.ppl[HZ.sel]===p?28:11)){p.idle=0;hzAuto(p);}}
   if(dn&&!p.job)p.need.fun=Math.min(100,p.need.fun+3*dt);}
  const d=HZ.pet;d.food=Math.max(25,d.food-.25*dt);d.t=(d.t||0)+dt;
@@ -5525,12 +5531,12 @@ function hzDogDraw(g,H,d){const a=d.act,k0=a&&a.k,nap=k0==='nap'||k0==='upnap'&&
   if(k0==='roll'){const i=RI.hpup3,w=.1*H*(rHas('hpup3')?i.naturalWidth/i.naturalHeight:1.7);g.save();g.translate(x*H,(y-.055)*H);g.rotate(Math.min(1,a.t/1.1)*Math.PI*2*(d.dir<0?-1:1));if(rHas('hpup3'))g.drawImage(i,-w/2,-.05*H,w,.1*H);g.restore();}else rSp(g,q,x*H,y*H,h*H,o);
   if(k0==='bark')rTxt(g,'Woof!',(x+.02)*H,(y-.22)*H,H*.05);if(nap){rTxt(g,'z',(x-.08)*H,(y-.14-(HZ.t%2)*.03)*H,H*.045);rTxt(g,'z',(x-.05)*H,(y-.18-(HZ.t%2)*.03)*H,H*.032);}
   const b=HZ.ball;if(b){if(b.held)rEm(g,'⚽',(x+(d.dir<0?-1:1)*.075)*H,(y-.085)*H,H*.045);else{const u=Math.min(1,b.t/.9);rEm(g,'⚽',(b.x0+(b.x-b.x0)*u)*H,(b.y0+(b.y-.02-b.y0)*u-Math.sin(u*Math.PI)*.22)*H,H*.045);}}}
-function hzTap(x,y){if(HZ.din&&!HZ.th){hzDinTap(x,y);return;}if(HZ.dog&&!HZ.th){hzDogTap(x,y);return;}if(hgNow(x,y)||hzWedLook(x,y)||hzBabTap(x,y))return;const b=(HZ.bub||[]).find(b=>rD(x,y,b.x,b.y)<.06),p=HZ.ppl[HZ.sel],q=b?null:hzHitP(x,y);HZ.follow=1;
+function hzTap(x,y){if(HZ.din&&!HZ.th){hzDinTap(x,y);return;}if(HZ.dog&&!HZ.th){hzDogTap(x,y);return;}if(hgNow(x,y)||hzWedLook(x,y)||hzBabTap(x,y))return;const b=(HZ.bub||[]).find(b=>rD(x,y,b.x,b.y)<.06),p=HZ.ppl[HZ.sel],q=b?null:hzSofaQ(p,hzHitP(x,y),y);HZ.follow=1;
  if(q&&q.guest&&(q.on||q.job||q.go)){sfx.tap();if(q.on)hzWishNow(q);return;}
  if(q&&q!==p){if(q.job||q.go){hzSel(HZ.ppl.indexOf(q));return;}hzHug(p,q);sfx.tap();hzTip(`${p.n} and ${q.n}: a big hug!`);return;}
  if(!b&&p.job&&p.job.ph&&p.job.it.f==='toilet'&&(q===p||hzHit(x,y)===p.job.it)){hzLooTap(p);return;}
   const d=HZ.pet;if(!b&&Math.abs(x-d.x)<.09&&y<d.y+.01&&y>d.y-.18){sfx.critter();HZ.fx.push({e:'❤️',x:d.x,y:d.y-.2,t:0});p.need.fun=Math.min(100,p.need.fun+8);hzTip(d.food<45?'Puppy is hungry. Tap the dog bowl!':'Good puppy!');hzNeeds();return;}
- let it=b?b.it:hzHit(x,y);if(!q&&(!it||HF[it.f].flat))it=hgFront(x,y)||it;if(it&&!HF[it.f].flat){sfx.tap();p.hug=null;const was=p.job;p.job=null;if(was&&was.ph){p.x=was.it.x;p.y=hzCy(was.it.y,.035);}if(hzUse(p,it,1))hzTip(`${p.n} is going to the ${HF[it.f].n.toLowerCase()}.`);return;}
+ let it=b?b.it:hzHit(x,y);if(!q&&(!it||HF[it.f].flat))it=hgFront(x,y)||it;if(it&&!HF[it.f].flat){sfx.tap();p.hug=null;const was=p.job;p.job=null;if(was&&was.ph){p.x=was.it.x+(was.it.f==='sofa'?HF.sofa.sl[was.n]:0);p.y=hzCy(was.it.y,.035);}HZ.tapx=x;if(hzUse(p,it,1))hzTip(`${p.n} is going to the ${HF[it.f].n.toLowerCase()}.`);return;}
  if(q===p){sfx.tap();p.wave=HZ.t+2;const lo=HNEED.map(n=>[n,p.need[n[0]]]).sort((a,b)=>a[1]-b[1])[0];const t=lo[1]>60?'I feel great!':{food:'I am hungry!',sleep:'I am sleepy!',wash:'I need a wash!',fun:'I want to play!'}[lo[0][0]];hzSpeak(p,t);hzTip(`${p.n}: ${t}`);return;}
  if(p.job&&p.job.ph)p.y=hzCy(p.job.it.y,.035);p.job=null;p.hug=null;hzGo(p,x,y);HZ.fx.push({e:'✨',x,y:hzCy(y),t:1});}
 function hzSel(i){HZ.sel=i;if(HZ.dog){HZ.dog=0;if(HZ.pet.act&&HZ.pet.act.up)HZ.pet.act.t=1e9-20;hzBar();}HZ.follow=1;const p=HZ.ppl[i],v=hzView();if(!HZ.all&&(hzLv(p.y)!==hzLv(HZ.cy+.5)||p.x<HZ.cam+.15||p.x>HZ.cam+v-.15))hzLook(hzCamAt(p.x,hzLv(p.y)));sfx.tap();hzTip(p.n+' is ready. Tap something!');hzNeeds();}
