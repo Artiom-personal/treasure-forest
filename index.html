@@ -5638,7 +5638,17 @@ function hzDogDraw(g,H,d){const a=d.act,k0=a&&a.k,nap=k0==='nap'||k0==='upnap'&&
   if(k0==='roll'){const i=RI.hpup3,w=.1*H*(rHas('hpup3')?i.naturalWidth/i.naturalHeight:1.7);g.save();g.translate(x*H,(y-.055)*H);g.rotate(Math.min(1,a.t/1.1)*Math.PI*2*(d.dir<0?-1:1));if(rHas('hpup3'))g.drawImage(i,-w/2,-.05*H,w,.1*H);g.restore();}else rSp(g,q,x*H,y*H,h*H,o);
   if(k0==='bark')rTxt(g,'Woof!',(x+.02)*H,(y-.22)*H,H*.05);if(nap){rTxt(g,'z',(x-.08)*H,(y-.14-(HZ.t%2)*.03)*H,H*.045);rTxt(g,'z',(x-.05)*H,(y-.18-(HZ.t%2)*.03)*H,H*.032);}
   const b=HZ.ball;if(b){if(b.held)rEm(g,'⚽',(x+(d.dir<0?-1:1)*.075)*H,(y-.085)*H,H*.045);else{const u=Math.min(1,b.t/.9);rEm(g,'⚽',(b.x0+(b.x-b.x0)*u)*H,(b.y0+(b.y-.02-b.y0)*u-Math.sin(u*Math.PI)*.22)*H,H*.045);}}}
-function hzTap(x,y){if(HZ.nt&&!HZ.th){hlNightTap(x,y);return;}if(HZ.din&&!HZ.th){hzDinTap(x,y);return;}if(HZ.dog&&!HZ.th){if(HZ.dog>1)hzBabyGo(x,y);else hzDogTap(x,y);return;}if(hgNow(x,y)||hzWedLook(x,y)||hzBabTap(x,y)||hlTap(x,y))return;const b=(HZ.bub||[]).find(b=>rD(x,y,b.x,b.y)<.06),p=HZ.ppl[HZ.sel],q=b?null:hzSofaQ(p,hzHitP(x,y),y);HZ.follow=1;
+/* somebody waits at a doorway to a game: the second press on the thing itself opens the game */
+const hgBusy=(x,y)=>{const p=HZ.ppl[HZ.sel],j=p&&p.job;return!HZ.dog&&j&&j.door&&!hzHitP(x,y)?1:0;};
+/* one tap on a person or a crawling baby takes control of them; a quick second tap and the one you had before comes for a cuddle */
+function hzTapWho(x,y){if(HZ.th||HZ.deco||HZ.port||(HZ.bub||[]).some(b=>rD(x,y,b.x,b.y)<.06))return 0;const at=(d,h)=>Math.abs(x-d.x)<.1&&y<d.y+.02&&y>d.y-h,cur=HZ.dog?null:HZ.ppl[HZ.sel],q=cur?hzSofaQ(cur,hzHitP(x,y),y):hzHitP(x,y),n=performance.now(),w=HZ.tw;
+ const bb=(HZ.bbs||[]).find(b=>b&&HZ.dog!==b.i+2&&at(b,.24));if(bb&&!(q&&q.y>bb.y)){hzBbSel(bb.i);return 1;}
+ if(!q||q.guest)return 0;if(q===cur){if(!w||w.q!==q||n-w.t>1300)return 0;HZ.tw=null;
+  if(w.p){if(q.go||q.job)return 0;hzHug(w.p,q);sfx.tap();hzTip(`${w.p.n} and ${q.n}: a big hug!`);return 1;}
+  if(w.b){if(!(HZ.bbs||[]).includes(w.b))return 0;sfx.tap();hzBbRun(w.b,q.x+(w.b.x<q.x?-.16:.16),hzCy(q.y,.02),{k:'love',q});hzTip(`Crawling to ${q.n}!`);return 1;}
+  const d=HZ.pet;sfx.tap();hzDogRun(q.x+(d.x<q.x?-.13:.13),hzCy(q.y,.02),{k:'lick',q});hzTip(`Puppy is running to ${q.n}!`);return 1;}
+ HZ.tw={q,t:n,p:cur,b:HZ.dog>1?hzBbNow():null};hzSel(HZ.ppl.indexOf(q));return 1;}
+function hzTap(x,y){if(HZ.nt&&!HZ.th){hlNightTap(x,y);return;}if(HZ.din&&!HZ.th){hzDinTap(x,y);return;}if(!hgBusy(x,y)&&hzTapWho(x,y))return;if(HZ.dog&&!HZ.th){if(HZ.dog>1)hzBabyGo(x,y);else hzDogTap(x,y);return;}if(hgNow(x,y)||hzWedLook(x,y)||hzBabTap(x,y)||hlTap(x,y))return;const b=(HZ.bub||[]).find(b=>rD(x,y,b.x,b.y)<.06),p=HZ.ppl[HZ.sel],q=b?null:hzSofaQ(p,hzHitP(x,y),y);HZ.follow=1;
  if(q&&q.guest&&(q.on||q.job||q.go)){sfx.tap();if(q.on)hzWishNow(q);return;}
  if(q&&q!==p){if(q.job||q.go){hzSel(HZ.ppl.indexOf(q));return;}hzHug(p,q);sfx.tap();hzTip(`${p.n} and ${q.n}: a big hug!`);return;}
  if(!b&&p.job&&p.job.ph&&p.job.it.f==='toilet'&&(q===p||hzHit(x,y)===p.job.it)){hzLooTap(p);return;}
